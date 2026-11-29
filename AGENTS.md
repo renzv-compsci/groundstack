@@ -6,13 +6,14 @@ Instructions for agents working in the Groundstack repository.
 
 1. [README.md](README.md)
 2. [docs/PRD.md](docs/PRD.md)
-3. [docs/AUTHORING.md](docs/AUTHORING.md)
-4. [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
-5. [docs/decisions/](docs/decisions/)
+3. [docs/DISCOVERY.md](docs/DISCOVERY.md)
+4. [docs/AUTHORING.md](docs/AUTHORING.md)
+5. [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
+6. [docs/decisions/](docs/decisions/)
 
 ## Scope
 
-Phase 1A is foundation work. Phase 1B adds exactly three skills: `host`, `probe`, and `proof`, plus evals.
+Phase 1A is foundation. Phase 1B adds `host`, `probe`, and `proof`. Phase 1C adds `readback`, `hotseat`, and `prospect`, plus evals.
 
 Do not add agents, templates, a CLI, or an npm package without explicit approval. Do not add broad domain skills such as "backend" or "Python". Skills are procedures.
 
@@ -20,8 +21,10 @@ Do not add agents, templates, a CLI, or an npm package without explicit approval
 
 - Follow [docs/AUTHORING.md](docs/AUTHORING.md) for every skill change.
 - `probe` is read-only. `proof` never claims a check it did not run.
+- `readback` waits for confirmation. `hotseat` never flatters and never produces external evidence. `prospect` sources every claim and applies the verdict rules.
+- Discovery skills are explicit-only.
 - Never edit an installed copy. Install and update per [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
-- Test skill changes in `oops` and `us-ph-behavioral-contagion` before calling them done.
+- Test development skill changes in `oops` and `us-ph-behavioral-contagion`. Test discovery skills with the fixture and live evals.
 - Test repositories are read-only.
 - Keep one job per document. Link to another doc instead of repeating it.
 - Update the relevant doc and the decision notes in [docs/decisions/](docs/decisions/) in the same change.
@@ -33,13 +36,13 @@ Do not add agents, templates, a CLI, or an npm package without explicit approval
 
 - The change matches the current phase scope.
 - The docs it touches are updated.
-- A skill change has an eval case and was tested in a real repository.
+- A skill change has an eval case and was tested at the right layer: a real repository for development skills, a fixture or live run for discovery skills.
 - `git diff --check` is clean.
 - No secrets or local paths are staged. Commit only `graphify-out/GRAPH_REPORT.md` and `graphify-out/graph.json` from the graph output.
 
 ## Commands
 
-Phase 1A has no suite. Phase 1B uses manual evals in `evals/`. The decision graph is refreshed with the graphify skill.
+Phase 1B and 1C use manual and fixture evals in `evals/`. The decision graph is refreshed with the graphify skill.
 
 ```sh
 git status
