@@ -1,63 +1,110 @@
-# Graph Report - decisions  (2026-11-29)
+# Graph Report - groundstack  (2026-11-29)
 
 ## Corpus Check
-- Corpus is ~283 words - fits in a single context window. You may not need a graph.
+- Corpus is ~5,048 words - fits in a single context window. You may not need a graph.
 
 ## Summary
-- 16 nodes · 17 edges · 5 communities (0 shown, 5 thin omitted)
-- Extraction: 41% EXTRACTED · 59% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.76)
-- Token cost: 12,406 input · 4,626 output
+- 88 nodes · 130 edges · 13 communities (9 shown, 4 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 10 edges (avg confidence: 0.79)
+- Token cost: 54,486 input · 26,428 output
 
 ## Community Hubs (Navigation)
-- Repository Structure and Governance
-- Git Distribution and Source of Truth
-- Phase 1 Test Repositories
+- Evals and Skill Procedures
+- Skill Contracts and Evidence
+- Repository Rules and Docs
+- Authoring and Portability
+- Local Testing and Eval Cases
+- Routing and Product Loop
+- Repository Identity and Phase Status
+- Installation and Distribution
+- Repository Layout
+- Scope and Non-Goals
+- Host Exclusions
+- Probe Exclusions
+- Proof Exclusions
 
 ## God Nodes (most connected - your core abstractions)
-1. `Skills First, Agents and Templates Later` - 4 edges
-2. `Agent Skills Specification Layout` - 3 edges
-3. `Test Repositories for Phase 1 Evals` - 3 edges
-4. `Git Distribution First` - 3 edges
-5. `Groundstack Is the Source of Truth` - 3 edges
-6. `Phase 1A Structure` - 3 edges
-7. `Phase 1 Names: host, probe, proof` - 2 edges
-8. `skills CLI` - 2 edges
-9. `Root AGENTS.md Now` - 2 edges
-10. `One Job Per Document` - 2 edges
+1. `Documentation Index` - 9 edges
+2. `Agent Rules` - 9 edges
+3. `Eval Case Matrix` - 9 edges
+4. `Phase 1B Skill Run Scores` - 9 edges
+5. `host: Routing Table` - 9 edges
+6. `Body Contract: Six Required Sections` - 7 edges
+7. `Eval Requirement` - 7 edges
+8. `Skills Table: host, probe, proof` - 6 edges
+9. `Test Repositories: oops and us-ph-behavioral-contagion` - 6 edges
+10. `route-oops Prompts` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Git Distribution First` --semantically_similar_to--> `Skills First, Agents and Templates Later`  [INFERRED] [semantically similar]
-  distribution.md → product.md
-- `Groundstack Is the Source of Truth` --semantically_similar_to--> `Agent Skills Specification Layout`  [INFERRED] [semantically similar]
-  distribution.md → product.md
-- `Phase 1A Structure` --references--> `MIT License`  [INFERRED]
-  repository.md → distribution.md
+- `Phase 1 Names: host, probe, proof` --references--> `Skills Table: host, probe, proof`  [EXTRACTED]
+  docs/decisions/product.md → README.md
+- `probe: Read-Only Constraints` --conceptually_related_to--> `Skills Table: host, probe, proof`  [INFERRED]
+  skills/probe/SKILL.md → README.md
+- `Route, Investigate, Prove Loop` --references--> `probe: Investigation Steps`  [EXTRACTED]
+  README.md → skills/probe/SKILL.md
+- `Route, Investigate, Prove Loop` --references--> `proof: Verification Steps`  [EXTRACTED]
+  README.md → skills/proof/SKILL.md
+- `Skills Table: host, probe, proof` --references--> `host: Constraints`  [EXTRACTED]
+  README.md → skills/host/SKILL.md
 
 ## Hyperedges (group relationships)
-- **Portable Skills Distributed via Git** — docs_decisions_product_skills_first, docs_decisions_product_agent_skills_specification, docs_decisions_distribution_git_distribution_first, docs_decisions_distribution_skills_cli, docs_decisions_distribution_source_of_truth [INFERRED 0.85]
-- **Phase 1A Repository Layout and Doc Governance** — docs_decisions_repository_phase_1a_structure, docs_decisions_repository_root_agents_md, docs_decisions_repository_one_job_per_document, docs_decisions_repository_graph_backed_decision_notes, docs_decisions_repository_graphify_out_index [INFERRED 0.85]
+- **Phase 1 Route-Investigate-Prove Loop** — readme_route_investigate_prove_loop, skills_host_skill_routing_table, skills_probe_skill_steps, skills_proof_skill_steps [EXTRACTED 1.00]
+- **Authoring Contract Applied to host, probe, and proof** — docs_authoring_body_contract, docs_authoring_evidence, skills_host_skill_use_when, skills_probe_skill_use_when, skills_proof_skill_use_when [INFERRED 0.85]
+- **Eval Scoring and Recording Pipeline** — evals_readme_running, evals_rubric_criteria, evals_cases_route_oops_prompts, evals_results_2026_11_29_skill_runs [EXTRACTED 1.00]
 
-## Communities (5 total, 5 thin omitted)
+## Communities (13 total, 4 thin omitted)
+
+### Community 0 - "Evals and Skill Procedures"
+Cohesion: 0.23
+Nodes (17): Definition of Done, Eval Requirement, Test Repositories: oops and us-ph-behavioral-contagion, investigate-oops Prompt, route-oops Prompts, verify-contagion Isolated uv Check, verify-oops Chime Test Check, Eval Case Matrix (+9 more)
+
+### Community 1 - "Skill Contracts and Evidence"
+Cohesion: 0.12
+Nodes (16): Capability Fallbacks, Product Goals, investigate-oops Expected Behavior, route-oops Failure Conditions, verify-contagion Expected Behavior, verify-contagion Failure Conditions, verify-oops Expected Behavior, verify-oops Failure Conditions (+8 more)
+
+### Community 2 - "Repository Rules and Docs"
+Cohesion: 0.21
+Nodes (6): Agent Rules, Host Compatibility Matrix, Known Compatibility Gaps, Development Setup: Point Host at Clone, Global Versus Project Install, Documentation Index
+
+### Community 3 - "Authoring and Portability"
+Cohesion: 0.25
+Nodes (4): Naming and Frontmatter Contract, Skill Review Checklist, Phase 1 Success Criteria, Decision Graph
+
+### Community 4 - "Local Testing and Eval Cases"
+Cohesion: 0.29
+Nodes (7): Local Testing Loop, investigate-oops Failure Conditions, verify-contagion Prompt, verify-oops Prompt, Phase 1B Eval Notes, probe: Read-Only Constraints, proof: Use When
+
+### Community 5 - "Routing and Product Loop"
+Cohesion: 0.33
+Nodes (6): Personal Reusable Skill Pack, route-oops Expected Behavior, host: Routing Decision Report, host: Finish Condition, host: Routing Table, host: Use When
+
+### Community 6 - "Repository Identity and Phase Status"
+Cohesion: 0.33
+Nodes (5): Phase Scope, Phase Roadmap (0 to 6), Groundstack, Skills Table: host, probe, proof, Phase Status
+
+### Community 7 - "Installation and Distribution"
+Cohesion: 0.67
+Nodes (3): Host-Specific Layers, Per-Project Install with skills CLI, skills CLI (npx skills)
+
+### Community 8 - "Repository Layout"
+Cohesion: 0.67
+Nodes (3): Skill Directory Anatomy, Phase 1A Repository Structure, Repository Layout
 
 ## Knowledge Gaps
-- **2 isolated node(s):** `oops Test Repository`, `us-ph-behavioral-contagion Test Repository`
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 4 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **23 isolated node(s):** `Phase Status`, `Repository Layout`, `Product Goals`, `Non-Goals`, `Skill Directory Anatomy` (+18 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 30 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Skills First, Agents and Templates Later` connect `Skill Scope and Portability` to `Git Distribution and Source of Truth`, `Phase 1 Test Repositories`?**
-  _High betweenness centrality (0.162) - this node is a cross-community bridge._
-- **Are the 4 inferred relationships involving `Skills First, Agents and Templates Later` (e.g. with `Git Distribution First` and `Agent Skills Specification Layout`) actually correct?**
-  _`Skills First, Agents and Templates Later` has 4 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `oops Test Repository`, `us-ph-behavioral-contagion Test Repository` to the rest of the system?**
-  _2 weakly-connected nodes found - possible missing edges._
-- **Why does `Test Repositories for Phase 1 Evals` connect `Phase 1 Test Repositories` to `Skill Scope and Portability`?**
-  _High betweenness centrality (0.124) - this node is a cross-community bridge._
-- **Are the 3 inferred relationships involving `Agent Skills Specification Layout` (e.g. with `Groundstack Is the Source of Truth` and `Phase 1 Names: host, probe, proof`) actually correct?**
-  _`Agent Skills Specification Layout` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **Why does `Git Distribution First` connect `Git Distribution and Source of Truth` to `Skill Scope and Portability`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `Git Distribution First` (e.g. with `Skills First, Agents and Templates Later` and `Groundstack Is the Source of Truth`) actually correct?**
-  _`Git Distribution First` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `Documentation Index` connect `Repository Rules and Docs` to `Evals and Skill Procedures`, `Authoring and Portability`, `Routing and Product Loop`?**
+  _High betweenness centrality (0.167) - this node is a cross-community bridge._
+- **What connects `Phase Status`, `Repository Layout`, `Product Goals` to the rest of the system?**
+  _23 weakly-connected nodes found - possible missing edges._
+- **Should `Skill Contracts and Evidence` be split into smaller, more focused modules?**
+  _Cohesion score 0.125 - nodes in this community are weakly interconnected._
+- **Why does `Agent Rules` connect `Repository Rules and Docs` to `Skill Contracts and Evidence`, `Authoring and Portability`, `Local Testing and Eval Cases`?**
+  _High betweenness centrality (0.149) - this node is a cross-community bridge._
+- **Why does `Body Contract: Six Required Sections` connect `Authoring and Portability` to `Evals and Skill Procedures`, `Skill Contracts and Evidence`, `Repository Rules and Docs`?**
+  _High betweenness centrality (0.145) - this node is a cross-community bridge._
