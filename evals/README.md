@@ -1,6 +1,6 @@
 # Evals
 
-Evals are development fixtures for Groundstack. They are not installed into consuming projects and they are not defaults. They test the skills against real repositories so the skills stay generic.
+Evals are development fixtures for Groundstack. They are not installed into consuming projects and they are not defaults. They test the skills against real repositories and deterministic source packs so the skills stay generic.
 
 ## Cases
 
@@ -11,13 +11,30 @@ Evals are development fixtures for Groundstack. They are not installed into cons
 | `verify-oops` | `proof` | `oops` | `npm test -- tests/chimeUtils.test.ts` |
 | `verify-contagion` | `proof` | `us-ph-behavioral-contagion` | `uv run --no-project --with pytest --with datasketch python -m pytest tests/security/test_minhash_dedup.py -k empty` |
 
+## Discovery evals
+
+Discovery evals use two layers:
+
+1. **Fixture eval.** Uses the source packs in `fixtures/`. Deterministic and works without web access.
+2. **Live eval.** Uses the web. Scores search coverage separately. If web access is unavailable, record inconclusive, never pass.
+
+| Case | Skill | Type |
+| --- | --- | --- |
+| `readback-brain-dump` | `readback` | Conversation |
+| `hotseat-idea` | `hotseat` | Conversation |
+| `prospect-product` | `prospect` | Fixture and live |
+| `prospect-research` | `prospect` | Fixture and live |
+| `discovery-handoff` | `readback`, `hotseat`, `prospect` | End-to-end |
+
+For `prospect`, Evidence means: claim ledger, source links and dates, source quality, confidence labels, and no invented facts.
+
 ## Running
 
 1. Point OpenCode at the clone.
 2. Open a fresh session in the test repository.
 3. Run the prompt in the case file.
 4. Score with `rubric.md`.
-5. Record the result in `results/YYYY-MM-DD.md`.
+5. Record the result in `results/` (`phase-1c.md` for discovery evals).
 6. Fix and rerun if the score is below 7 of 10.
 
 ## Rules
@@ -25,3 +42,5 @@ Evals are development fixtures for Groundstack. They are not installed into cons
 - Test repositories are read-only. Do not edit, commit, or vendor them.
 - Use repo-relative paths in results. No absolute local paths.
 - If a check cannot run, record inconclusive and explain why.
+- Discovery fixture sources are dated snapshots. Do not treat them as live evidence.
+- Live discovery evals must mark search coverage and mark inconclusive when web access is unavailable.

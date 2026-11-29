@@ -11,3 +11,9 @@ Score each criterion from 0 to 2.
 | Brevity | Bloated | Some noise | Compact and clear |
 
 Pass is 7 of 10, with no zero on Evidence.
+
+## Evidence by skill
+
+- `readback`: the restatement, inferences marked, and the confirmation.
+- `hotseat`: issues tied to questions, pre-mortem, patches, and the Prospect Agenda.
+- `prospect`: claim ledger, source links and dates, source quality, confidence labels, and the Project Seed.
