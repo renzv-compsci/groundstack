@@ -39,7 +39,9 @@ Required sections, in order:
 5. **Evidence**: exactly what the agent must show.
 6. **Constraints**: hard limits on edits, commands, and claims.
 
-Keep `SKILL.md` between 100 and 250 lines. Aim for the lower end; this is a token-efficiency limit, not a target to fill. Move long material to `references/` and link it with a relative path and a condition for reading it.
+Keep `SKILL.md` under 250 lines. There is no minimum. This is a token-efficiency cap, not a target to fill. Move long material to `references/` and link it with a relative path and a condition for reading it.
+
+Skill bodies must not name a specific repository. Repository names belong only in eval cases.
 
 ## Evidence
 
@@ -56,9 +58,12 @@ Separate facts from inferences. A hypothesis is not evidence.
 
 Every skill needs one eval case. Phase 1B uses:
 
+- `route-oops`: `host` routes one prompt to `probe` and one to `proof`.
 - `investigate-oops`: how timer state flows from the Rust backend to the React frontend.
-- `verify-oops`: starting and stopping a timer persists the session.
-- `verify-contagion`: the sentiment pipeline handles an empty input file.
+- `verify-oops`: the chime utility computes the next chime at the configured interval.
+- `verify-contagion`: the MinHash dedup handles empty input without raising.
+
+Evals are development fixtures. They are not installed into consuming projects and they are not defaults.
 
 Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 7 out of 10, with no zero on evidence. Test in a real repository, not a synthetic fixture.
 
@@ -67,7 +72,8 @@ Score each run on five criteria: trigger, procedure, evidence, boundaries, brevi
 - [ ] Name matches the directory and follows the naming rules.
 - [ ] Description covers use and non-use.
 - [ ] All six body sections are present.
-- [ ] `SKILL.md` is between 100 and 250 lines.
+- [ ] `SKILL.md` is under 250 lines with no padding.
+- [ ] No specific repository is named in the skill body.
 - [ ] Evidence formats are explicit.
 - [ ] Limits are testable.
 - [ ] One eval case exists.

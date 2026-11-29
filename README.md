@@ -2,7 +2,7 @@
 
 Groundstack is a personal skill pack for AI-assisted development. It gives an agent a small, repeatable loop: route the task, investigate the code, prove the change.
 
-Phase 1A is foundation only: docs, rules, decision graph, and repository hygiene. Phase 1B adds three skills and their evals.
+Phase 1A is foundation. Phase 1B ships the three skills and their evals.
 
 ## Skills
 
@@ -19,15 +19,13 @@ Phase 1A is foundation only: docs, rules, decision graph, and repository hygiene
 | Phase | Scope | State |
 | --- | --- | --- |
 | 0 | Decisions | Locked in [docs/decisions/](docs/decisions/) |
-| 1A | Foundation: docs, rules, decisions | This change |
-| 1B | First loop: `host`, `probe`, `proof`, evals | Next |
+| 1A | Foundation: docs, rules, decisions | Merged |
+| 1B | First loop: `host`, `probe`, `proof`, evals | This change |
 | 2–6 | Core workflow, agents, templates, distribution, CLI | Later |
 
 ## Quick start
 
-Nothing to install in Phase 1A. Phase 1B ships the three skills.
-
-For the future per-project install and the clone-based development setup, read [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+Phase 1B ships the three skills. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Documentation
 
@@ -38,6 +36,8 @@ For the future per-project install and the clone-based development setup, read [
 | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | What works in OpenCode, Claude Code, and Codex |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Global versus project install, local testing, updates |
 | [docs/decisions/](docs/decisions/) | Decision notes and rationale |
+| [evals/README.md](evals/README.md) | Eval cases, rubric, and manual results |
+| [evals/results/2026-11-29.md](evals/results/2026-11-29.md) | Phase 1B eval results |
 | [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) | Generated decision graph report |
 | [AGENTS.md](AGENTS.md) | Rules for agents working in this repository |
 
@@ -53,6 +53,15 @@ groundstack/
 ├─ LICENSE
 ├─ README.md
 ├─ AGENTS.md
+├─ skills/
+│  ├─ host/SKILL.md
+│  ├─ probe/SKILL.md
+│  └─ proof/SKILL.md
+├─ evals/
+│  ├─ README.md
+│  ├─ rubric.md
+│  ├─ cases/
+│  └─ results/
 ├─ graphify-out/
 │  ├─ GRAPH_REPORT.md
 │  └─ graph.json

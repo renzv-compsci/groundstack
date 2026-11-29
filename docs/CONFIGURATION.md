@@ -30,7 +30,7 @@ Point OpenCode at the clone so every project uses the live copy:
 
 ## Per-project install
 
-Once the skills ship:
+Install into a project:
 
 ```sh
 npx skills add renzv-compsci/groundstack -a opencode
@@ -49,7 +49,7 @@ Update with `npx skills update`. No npm package or custom CLI in Phase 1.
 1. Install or point the host at the clone.
 2. Open a fresh session in `oops` or `us-ph-behavioral-contagion`.
 3. Run the eval prompt for the skill.
-4. Record the result in `evals/results/` once Phase 1B adds the runner.
+4. Record the result manually in `evals/results/YYYY-MM-DD.md`.
 5. Fix the skill and rerun if it fails.
 
 Host support and portability rules live in [COMPATIBILITY.md](COMPATIBILITY.md).

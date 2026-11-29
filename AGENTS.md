@@ -22,6 +22,7 @@ Do not add agents, templates, a CLI, or an npm package without explicit approval
 - `probe` is read-only. `proof` never claims a check it did not run.
 - Never edit an installed copy. Install and update per [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 - Test skill changes in `oops` and `us-ph-behavioral-contagion` before calling them done.
+- Test repositories are read-only.
 - Keep one job per document. Link to another doc instead of repeating it.
 - Update the relevant doc and the decision notes in [docs/decisions/](docs/decisions/) in the same change.
 - Use Conventional Commits with the `docs`, `skills`, `evals`, and `repo` scopes. No AI attribution.
@@ -38,7 +39,7 @@ Do not add agents, templates, a CLI, or an npm package without explicit approval
 
 ## Commands
 
-There is no build or test suite in Phase 1A. The decision graph is refreshed with the graphify skill.
+Phase 1A has no suite. Phase 1B uses manual evals in `evals/`. The decision graph is refreshed with the graphify skill.
 
 ```sh
 git status

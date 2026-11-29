@@ -54,7 +54,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - All three skills load by ID in OpenCode.
 - Each skill triggers on its eval prompt and stays quiet on an unrelated prompt.
 - Each skill produces inspectable evidence.
-- Every `SKILL.md` stays between 100 and 250 lines.
+- No `SKILL.md` exceeds 250 lines.
 - The loop is tested in `oops` and `us-ph-behavioral-contagion`.
 - Decision context is queryable through `graphify-out/`.
 - The repository is documented and has a readable commit history.

@@ -17,3 +17,7 @@ Use the Agent Skills layout and frontmatter, not an OpenCode-only format, so the
 ## Test repositories
 
 Use oops and us-ph-behavioral-contagion for Phase 1 evals. Both are read-only test subjects: no vendoring and no submodules.
+
+## Skill length
+
+Hard cap 250 lines. No minimum. The cap is for token efficiency, not a target to fill.
