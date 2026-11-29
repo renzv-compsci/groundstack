@@ -1,0 +1,80 @@
+---
+name: host
+description: Route a request to the right Groundstack skill. Use at the start of a non-trivial task when the next action is not obvious. Do not use for trivial questions, direct commands, or tasks where the user already named the skill.
+license: MIT
+metadata:
+  version: "0.1.0"
+---
+
+# Host
+
+Route the request. Do not do the work.
+
+## Use when
+
+- A task is non-trivial or the next action is not obvious.
+- The request could be investigation or verification.
+- The user has not named a skill.
+- The task needs a finish condition before work starts.
+
+## Do not use when
+
+- The question is trivial or answerable in one step.
+- The user already named a skill, such as `@probe` or `@proof`.
+- The user gave a direct command with a clear finish condition.
+- The task is only a status check or a request for information already in the conversation.
+
+## Finish condition
+
+The request is routed and ready to start when:
+
+- The request is restated in one sentence.
+- The task shape is classified.
+- The finish condition is stated in observable terms.
+- One primary skill is loaded, or the absence of a matching skill is stated.
+- The evidence required is named.
+
+## Steps
+
+1. Restate the request in one sentence.
+2. Classify the task shape with the routing table below.
+3. If the user already named a skill, load it and skip classification.
+4. State the finish condition before any work starts.
+5. Load one primary skill.
+6. Hand off. Do not perform the work yourself.
+7. At the end, confirm that the loaded skill produced the evidence it promised.
+
+## Routing table
+
+| Request shape | Route |
+| --- | --- |
+| Understand how something works | `probe` |
+| Find the cause of a bug | `probe` |
+| Locate the files a change will touch | `probe` |
+| Map data flow, control flow, or state | `probe` |
+| Prove a change works | `proof` |
+| Confirm a fix holds | `proof` |
+| Check a behavior on the real artifact | `proof` |
+| Plan, build, debug, review, or ship | No Phase 1 skill. State the gap and fall back to the base procedure. |
+
+## Evidence
+
+Report the routing decision in this shape:
+
+| Field | Value |
+| --- | --- |
+| Request | One sentence |
+| Route | `host`, `probe`, `proof`, or no matching skill |
+| Finish condition | Observable state |
+| Evidence required | What the skill must show |
+
+If no skill matches, say so explicitly. Do not invent a skill that is not installed.
+
+## Constraints
+
+- Do not edit files.
+- Do not run the verification yourself.
+- Do not load more than one primary skill.
+- Do not skip the finish condition.
+- Do not route a trivial task.
+- Do not pretend a Phase 2 skill exists.
