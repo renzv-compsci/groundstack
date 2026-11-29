@@ -1,8 +1,8 @@
 # Groundstack
 
-Groundstack is a personal skill pack for AI-assisted development. It gives an agent a small, repeatable loop: route the task, investigate the code, prove the change.
+Groundstack is a personal skill pack for AI-assisted development. It runs discovery before the project exists, then routes the task, investigates the code, and proves the change.
 
-Phase 1A is foundation. Phase 1B ships the three skills and their evals.
+Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the discovery loop.
 
 ## Skills
 
@@ -11,8 +11,22 @@ Phase 1A is foundation. Phase 1B ships the three skills and their evals.
 | `host` | Router | Reads the request, states the finish condition, and loads the right skill. |
 | `probe` | Investigator | Reads code without changing it and reports evidence with `path:line` references. |
 | `proof` | Verifier | Runs the check that proves the change on the real artifact and reports pass, fail, or inconclusive. |
+| `readback` | Alignment | Restates a brain dump and waits for confirmation. |
+| `hotseat` | Challenge | Asks one hard question at a time, finds loopholes, and writes patches. |
+| `prospect` | Discovery | Gathers sourced evidence and writes the Prospect Brief and Project Seed. |
 
-`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check.
+`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check. Discovery skills are explicit-only.
+
+## Discovery
+
+Discovery is the loop before the project exists. Read [docs/DISCOVERY.md](docs/DISCOVERY.md) for the full guide.
+
+| You have | Start with |
+| --- | --- |
+| A messy brain dump | `@readback` |
+| A clear idea that needs challenge | `@hotseat` |
+| A challenged idea that needs evidence | `@prospect` |
+| A validated idea ready to build | `host` |
 
 ## Status
 
@@ -20,12 +34,13 @@ Phase 1A is foundation. Phase 1B ships the three skills and their evals.
 | --- | --- | --- |
 | 0 | Decisions | Locked in [docs/decisions/](docs/decisions/) |
 | 1A | Foundation: docs, rules, decisions | Merged |
-| 1B | First loop: `host`, `probe`, `proof`, evals | This change |
+| 1B | First loop: `host`, `probe`, `proof`, evals | Merged |
+| 1C | Discovery: `readback`, `hotseat`, `prospect`, evals | This change |
 | 2–6 | Core workflow, agents, templates, distribution, CLI | Later |
 
 ## Quick start
 
-Phase 1B ships the three skills. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+Phase 1C ships the discovery loop, and Phase 1B ships the development loop. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Documentation
 
@@ -35,9 +50,11 @@ Phase 1B ships the three skills. Use the clone-based setup or the per-project in
 | [docs/AUTHORING.md](docs/AUTHORING.md) | How to write and review a skill |
 | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | What works in OpenCode, Claude Code, and Codex |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Global versus project install, local testing, updates |
+| [docs/DISCOVERY.md](docs/DISCOVERY.md) | The discovery loop and its artifacts |
 | [docs/decisions/](docs/decisions/) | Decision notes and rationale |
 | [evals/README.md](evals/README.md) | Eval cases, rubric, and manual results |
 | [evals/results/2026-11-29.md](evals/results/2026-11-29.md) | Phase 1B eval results |
+| [evals/results/phase-1c.md](evals/results/phase-1c.md) | Phase 1C eval results |
 | [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) | Generated decision graph report |
 | [AGENTS.md](AGENTS.md) | Rules for agents working in this repository |
 
@@ -56,11 +73,15 @@ groundstack/
 ├─ skills/
 │  ├─ host/SKILL.md
 │  ├─ probe/SKILL.md
-│  └─ proof/SKILL.md
+│  ├─ proof/SKILL.md
+│  ├─ readback/SKILL.md
+│  ├─ hotseat/SKILL.md
+│  └─ prospect/SKILL.md
 ├─ evals/
 │  ├─ README.md
 │  ├─ rubric.md
 │  ├─ cases/
+│  ├─ fixtures/
 │  └─ results/
 ├─ graphify-out/
 │  ├─ GRAPH_REPORT.md
@@ -70,10 +91,12 @@ groundstack/
    ├─ AUTHORING.md
    ├─ COMPATIBILITY.md
    ├─ CONFIGURATION.md
+   ├─ DISCOVERY.md
    └─ decisions/
       ├─ product.md
       ├─ distribution.md
-      └─ repository.md
+      ├─ repository.md
+      └─ discovery.md
 ```
 
 ## License

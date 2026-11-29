@@ -63,6 +63,16 @@ Every skill needs one eval case. Phase 1B uses:
 - `verify-oops`: the chime utility computes the next chime at the configured interval.
 - `verify-contagion`: the MinHash dedup handles empty input without raising.
 
+Phase 1C adds:
+
+- `readback-brain-dump`: restate a brain dump and wait for confirmation.
+- `hotseat-idea`: one question at a time, pre-mortem, patches, and a Prospect Agenda.
+- `prospect-product`: sourced product brief, scorecard, claim ledger, and Project Seed.
+- `prospect-research`: sourced research brief, data access, baseline, and Project Seed.
+- `discovery-handoff`: end-to-end `readback -> hotseat -> prospect`.
+
+Discovery skills are explicit-only. A skill that uses web access must state what to do when access is unavailable. `hotseat` must name at least one serious issue. `prospect` must apply the verdict rules and must not soften a drop.
+
 Evals are development fixtures. They are not installed into consuming projects and they are not defaults.
 
 Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 7 out of 10, with no zero on evidence. Test in a real repository, not a synthetic fixture.
@@ -78,4 +88,5 @@ Score each run on five criteria: trigger, procedure, evidence, boundaries, brevi
 - [ ] Limits are testable.
 - [ ] One eval case exists.
 - [ ] `metadata.version` is set.
+- [ ] Explicit-only skills declare `disable-model-invocation: true`.
 - [ ] No host-specific assumption in required behavior.
