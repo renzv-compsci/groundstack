@@ -21,3 +21,7 @@ Use oops and us-ph-behavioral-contagion for Phase 1 evals. Both are read-only te
 ## Skill length
 
 Hard cap 250 lines. No minimum. The cap is for token efficiency, not a target to fill.
+
+## Questions are dynamic, not prewritten
+
+Skills that ask questions generate them from the user's input. Coverage areas prevent gaps, but they are not a script.

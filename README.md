@@ -1,8 +1,8 @@
 # Groundstack
 
-Groundstack is a personal skill pack for AI-assisted development. It runs discovery before the project exists, then routes the task, investigates the code, and proves the change.
+Groundstack is a personal skill pack for AI-assisted development. It runs discovery, designs the system, plans the build, then routes the task, investigates the code, and proves the change.
 
-Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the discovery loop.
+Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the discovery loop. Phase 1C.1 makes every skill explicit-only. Phase 1D ships system design.
 
 ## Skills
 
@@ -14,12 +14,15 @@ Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the 
 | `readback` | Alignment | Restates a brain dump and waits for confirmation. |
 | `hotseat` | Challenge | Asks one hard question at a time, finds loopholes, and writes patches. |
 | `prospect` | Discovery | Gathers sourced evidence and writes the Prospect Brief and Project Seed. |
+| `orbit` | System design | Designs the system from your draft. |
+| `prune` | Design review | Scores the design, patches it, and creates initial and final diagrams. |
+| `season` | Roadmap | Plans phases, estimates, priorities, tags, and issues. |
 
-`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check.
+`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check. `orbit` waits for your draft. `prune` owns the diagrams. `season` never creates issues without approval.
 
 ## Invocation
 
-All skills are explicit. Use `@host`, `@probe`, `@proof`, `@readback`, `@hotseat`, or `@prospect`. The model will not auto-select a skill.
+All skills are explicit. Use `@host`, `@probe`, `@proof`, `@readback`, `@hotseat`, `@prospect`, `@orbit`, `@prune`, or `@season`. The model will not auto-select a skill.
 
 ## Discovery
 
@@ -30,7 +33,15 @@ Discovery is the loop before the project exists. Read [docs/DISCOVERY.md](docs/D
 | A messy brain dump | `@readback` |
 | A clear idea that needs challenge | `@hotseat` |
 | A challenged idea that needs evidence | `@prospect` |
-| A validated idea ready to build | `host` |
+| A validated idea ready to design | `@orbit` |
+
+## System design
+
+System design is the loop after discovery. Read [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md) for the full guide.
+
+```text
+@prospect -> @orbit -> @prune -> @season -> @host
+```
 
 ## Status
 
@@ -41,11 +52,12 @@ Discovery is the loop before the project exists. Read [docs/DISCOVERY.md](docs/D
 | 1B | First loop: `host`, `probe`, `proof`, evals | Merged |
 | 1C | Discovery: `readback`, `hotseat`, `prospect`, evals | Merged |
 | 1C.1 | Explicit-only policy for every skill | This change |
+| 1D | System design: `orbit`, `prune`, `season`, evals | This change |
 | 2–6 | Core workflow, agents, templates, distribution, CLI | Later |
 
 ## Quick start
 
-Phase 1C ships the discovery loop, and Phase 1B ships the development loop. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+Phase 1D ships system design, Phase 1C ships discovery, and Phase 1B ships the development loop. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Documentation
 
@@ -56,10 +68,12 @@ Phase 1C ships the discovery loop, and Phase 1B ships the development loop. Use 
 | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) | What works in OpenCode, Claude Code, and Codex |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Global versus project install, local testing, updates |
 | [docs/DISCOVERY.md](docs/DISCOVERY.md) | The discovery loop and its artifacts |
+| [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md) | The system design loop and its artifacts |
 | [docs/decisions/](docs/decisions/) | Decision notes and rationale |
 | [evals/README.md](evals/README.md) | Eval cases, rubric, and manual results |
 | [evals/results/2026-11-29.md](evals/results/2026-11-29.md) | Phase 1B eval results |
 | [evals/results/phase-1c.md](evals/results/phase-1c.md) | Phase 1C eval results |
+| [evals/results/phase-1d.md](evals/results/phase-1d.md) | Phase 1C.1 and 1D eval results |
 | [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) | Generated decision graph report |
 | [AGENTS.md](AGENTS.md) | Rules for agents working in this repository |
 
@@ -81,7 +95,11 @@ groundstack/
 │  ├─ proof/SKILL.md
 │  ├─ readback/SKILL.md
 │  ├─ hotseat/SKILL.md
-│  └─ prospect/SKILL.md
+│  ├─ prospect/SKILL.md
+│  ├─ orbit/SKILL.md
+│  ├─ prune/SKILL.md
+│  ├─ prune/references/diagram-style.md
+│  └─ season/SKILL.md
 ├─ evals/
 │  ├─ README.md
 │  ├─ rubric.md
@@ -97,11 +115,13 @@ groundstack/
    ├─ COMPATIBILITY.md
    ├─ CONFIGURATION.md
    ├─ DISCOVERY.md
+   ├─ SYSTEM_DESIGN.md
    └─ decisions/
       ├─ product.md
       ├─ distribution.md
       ├─ repository.md
-      └─ discovery.md
+      ├─ discovery.md
+      └─ system-design.md
 ```
 
 ## License

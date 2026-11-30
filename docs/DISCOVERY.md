@@ -52,6 +52,7 @@ The loop is invoked step by step:
 
 - Invoke each step explicitly.
 - Discovery skills do not auto-trigger.
+- `hotseat` questions are generated from your readback, not a fixed list.
 - Do not skip `hotseat` unless the idea is already strong and challenged.
 - Do not run `prospect` without a Hotseat Report or a clear idea brief.
 - If web access is unavailable, use a source pack or mark the brief incomplete.
