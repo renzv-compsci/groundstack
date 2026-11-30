@@ -24,9 +24,9 @@ Primary sources score 2, secondary sources score 1, listicles score 0. Every cla
 
 `prospect` ends with a Project Seed: pitch, target user, first milestone, smallest test, non-goals, AGENTS.md seed, and first issue. This is the handoff to `host`.
 
-## Explicit-only discovery skills
+## Explicit-only skills
 
-Discovery is a deliberate mode. The skills do not auto-trigger.
+Discovery is a deliberate mode. The skills do not auto-trigger. Every skill now follows the same rule.
 
 ## Web access failure is inconclusive
 

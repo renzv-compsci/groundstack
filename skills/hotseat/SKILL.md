@@ -71,17 +71,36 @@ The idea is hotseated when:
 10. Recommend proceed to prospect, patch first, or drop.
 11. Wait for explicit confirmation. Do not start `prospect`, `host`, or code.
 
-## Question branches
+## Coverage areas
 
-| Branch | Product or OSS | Research or ML |
-| --- | --- | --- |
-| Problem | Who has it, how often, and what do they do now? | What is the gap, and who cares? |
-| User | Who is the smallest segment, and where do they gather? | Who consumes the result? |
-| Solution | What is the mechanism, and what is the smallest version? | What is the method, and what is the baseline? |
-| Differentiation | What exists, and why will they not copy you? | What is the closest paper, and what is novel? |
-| Feasibility | Time, money, skills, access, and distribution? | Data, compute, labels, evaluation, and access? |
-| Sustainability | Who maintains it, and is it open source or paid? | Who reproduces it, and who funds compute? |
-| Risk | Pre-mortem and cheapest test? | Ethics, privacy, reproducibility, and scoop risk? |
+Use these areas to make sure nothing is missed. Do not turn them into a fixed question list.
+
+| Area | What to cover |
+| --- | --- |
+| Problem | Who feels it, how often, what they do now, and what it costs |
+| User | Smallest segment, where they gather, why they switch |
+| Solution | Mechanism, smallest version, key assumption |
+| Differentiation | Existing alternatives, why they will not copy, wedge |
+| Feasibility | Time, money, skills, access, distribution |
+| Sustainability | Maintenance, license, funding, support |
+| Risk | Pre-mortem, failure modes, cheapest test |
+
+## Dynamic questions
+
+Generate each question from the Readback Summary and the user's answers.
+
+- Reference the user's own words, constraints, or claims.
+- Ask one question at a time.
+- Give a recommended answer based on the specific context.
+- Adapt the next question to the previous answer.
+- If a question could apply to any project, rewrite it until it is specific to this one.
+
+Example:
+
+- Generic: "What happens at scale?"
+- Specific: "You said streaks should work without accounts. How does a student prove a streak to a friend if there is no identity?"
+
+The example is an illustration, not a script.
 
 ## Hotseat Report
 
@@ -110,6 +129,7 @@ The idea is hotseated when:
 - No flattery.
 - No yes man. Name at least one serious issue, or the strongest remaining risk.
 - One question at a time.
+- No fixed question list. Every question must be specific to this idea.
 - Recommend an answer before asking.
 - Wait for the answer before moving on.
 - Do not ask the user for facts you can check.

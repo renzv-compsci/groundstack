@@ -29,13 +29,26 @@ Discovery evals use two layers:
 
 For `prospect`, Evidence means: claim ledger, source links and dates, source quality, confidence labels, and no invented facts.
 
+## System design evals
+
+System design evals chain the three skills on the study timer fixtures:
+
+| Case | Skill | Type |
+| --- | --- | --- |
+| `orbit-system` | `orbit` | Fixture chain |
+| `prune-design` | `prune` | Fixture chain |
+| `season-issues` | `season` | Fixture chain |
+| `season-approval` | `season` | Approval gate |
+
+The fixture chain uses `fixtures/prospect-brief-study-timer.md` and `fixtures/project-seed-study-timer.md`.
+
 ## Running
 
 1. Point OpenCode at the clone.
 2. Open a fresh session in the test repository.
 3. Run the prompt in the case file.
 4. Score with `rubric.md`.
-5. Record the result in `results/` (`phase-1c.md` for discovery evals).
+5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals).
 6. Fix and rerun if the score is below 7 of 10.
 
 ## Rules
@@ -45,3 +58,4 @@ For `prospect`, Evidence means: claim ledger, source links and dates, source qua
 - If a check cannot run, record inconclusive and explain why.
 - Discovery fixture sources are dated snapshots. Do not treat them as live evidence.
 - Live discovery evals must mark search coverage and mark inconclusive when web access is unavailable.
+- System design evals enforce the specificity gate in `rubric.md`: every `hotseat`, `prune`, and `orbit` question must reference the user's input, a component, a number, or a named assumption.

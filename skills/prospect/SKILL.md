@@ -86,7 +86,9 @@ The idea is prospected when:
 - Name the improvement axis: performance, cost, latency, robustness, domain, evaluation, or new data.
 - Check ethics, privacy, and reproducibility.
 
-## Red team
+## Red-team checks
+
+Turn each check into a question only when it is specific to the evidence you found. Do not use a fixed question list.
 
 - Fatal flaw: what kills it outright.
 - Weakest assumption: what must be true.

@@ -76,11 +76,31 @@ Phase 1C adds:
 - `prospect-research`: sourced research brief, data access, baseline, and Project Seed.
 - `discovery-handoff`: end-to-end `readback -> hotseat -> prospect`.
 
-Discovery skills are explicit-only. A skill that uses web access must state what to do when access is unavailable. `hotseat` must name at least one serious issue. `prospect` must apply the verdict rules and must not soften a drop.
+Phase 1C.1 and 1D add:
+
+- `explicit-invocation`: no auto-load, then explicit load by ID.
+- `orbit-system`: design from a draft.
+- `prune-design`: score, patch, and diagram.
+- `season-issues`: roadmap and Issue Plan.
+- `season-approval`: issue creation gate.
+
+All skills are explicit-only. A skill that uses web access must state what to do when access is unavailable. `hotseat` must name at least one serious issue. `prospect` must apply the verdict rules and must not soften a drop. Skills that create side effects must state the approval gate in the body.
 
 Evals are development fixtures. They are not installed into consuming projects and they are not defaults.
 
 Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 7 out of 10, with no zero on evidence. Test in a real repository, not a synthetic fixture.
+
+## Dynamic questioning
+
+Skills that ask questions must generate them from the user's specific input. Do not read a fixed question list.
+
+- Use coverage areas to make sure no dimension is missed, not as a script.
+- Each question must reference the user's own words, a specific component, a specific number, or a specific assumption.
+- Ask one question at a time.
+- Give a recommended answer based on the specific context.
+- Adapt the next question to the previous answer.
+- If a question could apply to any project, rewrite it until it is specific to this one.
+- Generic questions are a failure.
 
 ## Review checklist
 
@@ -93,5 +113,6 @@ Score each run on five criteria: trigger, procedure, evidence, boundaries, brevi
 - [ ] Limits are testable.
 - [ ] One eval case exists.
 - [ ] `metadata.version` is set.
-- [ ] Explicit-only skills declare `disable-model-invocation: true`.
+- [ ] `disable-model-invocation: true` is set.
+- [ ] Side-effect skills state the approval gate.
 - [ ] No host-specific assumption in required behavior.
