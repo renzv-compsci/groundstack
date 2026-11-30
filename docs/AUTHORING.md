@@ -20,6 +20,7 @@ description: Verify a change on the real artifact. Use when a change exists and 
 license: MIT
 metadata:
   version: "0.1.0"
+disable-model-invocation: true
 ---
 ```
 
@@ -27,6 +28,10 @@ metadata:
 - `description` says what the skill does, when to use it, and when not to. Keep it under 1024 characters. This is the trigger text.
 - Keep required frontmatter portable. Put host-specific metadata in the body.
 - Bump `metadata.version` when behavior changes.
+
+## Invocation
+
+All Groundstack skills are explicit-only. Every `SKILL.md` sets `disable-model-invocation: true`. The user invokes a skill by ID, such as `@host` or `@probe`. The model must not auto-select a skill.
 
 ## Body contract
 

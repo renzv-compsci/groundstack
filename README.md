@@ -15,7 +15,11 @@ Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the 
 | `hotseat` | Challenge | Asks one hard question at a time, finds loopholes, and writes patches. |
 | `prospect` | Discovery | Gathers sourced evidence and writes the Prospect Brief and Project Seed. |
 
-`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check. Discovery skills are explicit-only.
+`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check.
+
+## Invocation
+
+All skills are explicit. Use `@host`, `@probe`, `@proof`, `@readback`, `@hotseat`, or `@prospect`. The model will not auto-select a skill.
 
 ## Discovery
 
@@ -35,7 +39,8 @@ Discovery is the loop before the project exists. Read [docs/DISCOVERY.md](docs/D
 | 0 | Decisions | Locked in [docs/decisions/](docs/decisions/) |
 | 1A | Foundation: docs, rules, decisions | Merged |
 | 1B | First loop: `host`, `probe`, `proof`, evals | Merged |
-| 1C | Discovery: `readback`, `hotseat`, `prospect`, evals | This change |
+| 1C | Discovery: `readback`, `hotseat`, `prospect`, evals | Merged |
+| 1C.1 | Explicit-only policy for every skill | This change |
 | 2–6 | Core workflow, agents, templates, distribution, CLI | Later |
 
 ## Quick start

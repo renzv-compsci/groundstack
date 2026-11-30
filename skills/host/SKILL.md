@@ -4,6 +4,7 @@ description: Route a request to the right Groundstack skill. Use at the start of
 license: MIT
 metadata:
   version: "0.1.0"
+disable-model-invocation: true
 ---
 
 # Host
