@@ -23,6 +23,7 @@ Do not add agents, templates, a CLI, or an npm package without explicit approval
 - `probe` is read-only. `proof` never claims a check it did not run.
 - `readback` waits for confirmation. `hotseat` never flatters and never produces external evidence. `prospect` sources every claim and applies the verdict rules.
 - Discovery skills are explicit-only.
+- All skills are explicit-only. Do not auto-load a skill.
 - Never edit an installed copy. Install and update per [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 - Test development skill changes in `oops` and `us-ph-behavioral-contagion`. Test discovery skills with the fixture and live evals.
 - Test repositories are read-only.

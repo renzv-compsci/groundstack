@@ -8,8 +8,10 @@ Discovery is the loop before the project exists. It answers three questions in o
 
 ## The loop
 
+The loop is invoked step by step:
+
 ```text
-brain dump -> readback -> hotseat -> prospect -> host
+@readback -> @hotseat -> @prospect -> @host
 ```
 
 | Step | Skill | Output |
@@ -48,7 +50,8 @@ brain dump -> readback -> hotseat -> prospect -> host
 
 ## Rules
 
-- Discovery skills are explicit-only.
+- Invoke each step explicitly.
+- Discovery skills do not auto-trigger.
 - Do not skip `hotseat` unless the idea is already strong and challenged.
 - Do not run `prospect` without a Hotseat Report or a clear idea brief.
 - If web access is unavailable, use a source pack or mark the brief incomplete.
