@@ -4,6 +4,7 @@ description: Investigate a codebase without changing it. Use when you need to un
 license: MIT
 metadata:
   version: "0.1.0"
+disable-model-invocation: true
 ---
 
 # Probe
