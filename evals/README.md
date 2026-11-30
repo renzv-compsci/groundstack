@@ -10,6 +10,7 @@ Evals are development fixtures for Groundstack. They are not installed into cons
 | `investigate-oops` | `probe` | `oops` | Read-only flow map |
 | `verify-oops` | `proof` | `oops` | `npm test -- tests/chimeUtils.test.ts` |
 | `verify-contagion` | `proof` | `us-ph-behavioral-contagion` | `uv run --no-project --with pytest --with datasketch python -m pytest tests/security/test_minhash_dedup.py -k empty` |
+| `explicit-invocation` | All skills | Conversation | Confirms no auto-load and explicit load by ID |
 
 ## Discovery evals
 
