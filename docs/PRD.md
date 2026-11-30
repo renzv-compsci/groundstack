@@ -16,6 +16,12 @@ A personal, reusable skill pack. The discovery loop runs before the development 
 2. `hotseat` challenges the idea, finds loopholes, and writes patches.
 3. `prospect` gathers sourced evidence and writes the Prospect Brief and Project Seed.
 
+The system design loop runs after discovery:
+
+1. `orbit` designs the system from the user's draft.
+2. `prune` scores the design, patches it, and creates initial and final diagrams.
+3. `season` plans the build and proposes issues.
+
 The development loop is:
 
 1. `host` routes the request and states the finish condition.
@@ -50,6 +56,8 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 | 1A. Foundation | Docs, rules, license, decision graph, repository hygiene | A new reader understands the repo |
 | 1B. First loop | `host`, `probe`, `proof`, evals | Works in two real repositories |
 | 1C. Discovery | `readback`, `hotseat`, `prospect`, evals | Idea is aligned, challenged, and evidence-backed |
+| 1C.1. Explicit-only | Every skill is explicit-only | No surprise activation |
+| 1D. System design | `orbit`, `prune`, `season`, evals | Design is scored, diagrammed, and planned |
 | 2. Core workflow | Plan, build, debug, review, test, ship skills | Full loop works without hand-holding |
 | 3. Agents | Reviewer and verifier with permissions | Each agent exists for a permission reason |
 | 4. Templates | Python, Rust, then fullstack and ML | New repo ready in under five minutes |
@@ -76,3 +84,13 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - The fixture evals pass without web access.
 - The live evals are marked inconclusive when web access is unavailable.
 - The end-to-end discovery handoff eval passes.
+
+## Phase 1D success criteria
+
+- Every skill is explicit-only.
+- `orbit` waits for the draft and asks one question at a time.
+- `prune` scores every dimension, creates initial and final diagrams, and gives a verdict.
+- `season` produces a Roadmap and Issue Plan with tags and stop conditions.
+- `season` creates nothing without explicit approval.
+- The fixture chain passes.
+- The graph is refreshed.

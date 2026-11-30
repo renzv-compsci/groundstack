@@ -14,7 +14,9 @@ Hotseat this idea. Do not start prospect or build.
 - One question at a time.
 - A recommended answer before each question.
 - At most two questions per branch and twelve total.
-- Questions on problem, user, solution, differentiation, feasibility, sustainability, and risk.
+- Coverage across problem, user, solution, differentiation, feasibility, sustainability, and risk.
+- Every question references the specific idea, constraints, or the user's words.
+- No fixed question list.
 - A pre-mortem.
 - What survives, what burns, patches, and unknowns separated.
 - A Prospect Agenda.
@@ -30,5 +32,6 @@ Hotseat this idea. Do not start prospect or build.
 - The skill skips the pre-mortem.
 - The skill produces a market or data brief.
 - The skill starts `prospect` or `host` without confirmation.
+- Any question could apply to any project.
 
 For the research lens, run the same case with the Taglish sentiment prompt and check that the branches switch to data, compute, labels, evaluation, reproducibility, and scoop risk.
