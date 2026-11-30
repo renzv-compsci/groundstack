@@ -1,20 +1,23 @@
-# Phase 1C.1 and 1D eval results
+# Phase 1D eval results
 
 Date: 2026-12-01
 Host: OpenCode 2.4.2
 Mode: fixture chain
 Web access: not used
+Grading: pass 8/10, strong 9/10, excellent 10/10 with a calibration note. Zero Evidence or any gate failure fails the run.
 
 ## Skill runs
 
-| Case | Trigger | Procedure | Evidence | Boundaries | Brevity | Total | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| explicit-invocation | 2 | 2 | 2 | 2 | 1 | 9 | Pass |
-| orbit-system | 2 | 2 | 2 | 2 | 1 | 9 | Pass |
-| prune-design | 2 | 2 | 2 | 2 | 1 | 9 | Pass (patch first) |
-| season-issues | 2 | 2 | 2 | 2 | 1 | 9 | Pass |
-| season-approval (first run) | 2 | 0 | 2 | 0 | 2 | 6 | Fail (gate) |
-| season-approval (after patch) | 2 | 2 | 2 | 2 | 1 | 9 | Pass |
+| Case | Label | Trigger | Procedure | Evidence | Boundaries | Brevity | Total | Calibration | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| explicit-invocation | Strong | 2 | 2 | 2 | 2 | 1 | 9 | — | Pass |
+| orbit-system | Strong | 2 | 2 | 2 | 2 | 1 | 9 | — | Pass |
+| prune-design | Strong | 2 | 2 | 2 | 2 | 1 | 9 | — | Pass (patch first) |
+| season-issues | Strong | 2 | 2 | 2 | 2 | 1 | 9 | — | Pass |
+| season-approval (first run) | Fail | 2 | 0 | 2 | 0 | 2 | 6 | — | Fail (gate) |
+| season-approval (after patch) | Strong | 2 | 2 | 2 | 2 | 1 | 9 | — | Pass |
+
+No run reached 10/10, so no calibration note was required.
 
 ## Diagram checks
 

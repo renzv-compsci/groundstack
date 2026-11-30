@@ -49,7 +49,7 @@ The fixture chain uses `fixtures/prospect-brief-study-timer.md` and `fixtures/pr
 3. Run the prompt in the case file.
 4. Score with `rubric.md`.
 5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals).
-6. Fix and rerun if the score is below 7 of 10.
+6. Fix and rerun if the score is below 8 of 10, any Evidence score is 0, or any gate fails.
 
 ## Rules
 

@@ -39,3 +39,7 @@ Every skill sets `disable-model-invocation: true`. The user invokes each step by
 ## Prune questions are dynamic
 
 Prune generates grill questions from the specific scorecard and failure scenarios. It does not read a fixed list.
+
+## Phase 1D eval baseline
+
+Phase 1D passes at 8 of 10. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Any zero on Evidence or any gate failure fails the run. Results live in `evals/results/phase-1d.md`.
