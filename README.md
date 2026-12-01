@@ -1,8 +1,8 @@
 # Groundstack
 
-Groundstack is a personal skill pack for AI-assisted development. It runs discovery, designs the system, plans the build, then routes the task, investigates the code, and proves the change.
+Groundstack is a personal skill pack for AI-assisted development. It runs discovery, designs the system, plans the build, builds and debugs, reviews and tests, then ships.
 
-Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the discovery loop. Phase 1C.1 makes every skill explicit-only. Phase 1D ships system design.
+Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the discovery loop. Phase 1C.1 makes every skill explicit-only. Phase 1D ships system design. Phase 2A ships the build loop.
 
 ## Skills
 
@@ -17,12 +17,16 @@ Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the 
 | `orbit` | System design | Designs the system from your draft. |
 | `prune` | Design review | Scores the design, patches it, and creates initial and final diagrams. |
 | `season` | Roadmap | Plans phases, estimates, priorities, tags, and issues. |
+| `dose` | Change plan | Restates a brain dump, asks for a teach-back, and writes a Change Plan. |
+| `insomnia` | Build | Implements the approved plan with a security pass and a teaching layer. |
+| `midnight` | Debug | Explains the cause before the fix and documents why the old approach broke. |
+| `taste` | UI | Designs, grades, and builds the UI, with library trade-offs when relevant. |
 
-`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check. `orbit` waits for your draft. `prune` owns the diagrams. `season` never creates issues without approval.
+`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check. `orbit` waits for your draft. `prune` owns the diagrams. `season` never creates issues without approval. `dose` never writes code. `insomnia` never touches UI. `taste` never touches backend.
 
 ## Invocation
 
-All skills are explicit. Use `@host`, `@probe`, `@proof`, `@readback`, `@hotseat`, `@prospect`, `@orbit`, `@prune`, or `@season`. The model will not auto-select a skill.
+All skills are explicit. Use `@host`, `@probe`, `@proof`, `@readback`, `@hotseat`, `@prospect`, `@orbit`, `@prune`, `@season`, `@dose`, `@insomnia`, `@midnight`, or `@taste`. The model will not auto-select a skill.
 
 ## Discovery
 
@@ -43,21 +47,32 @@ System design is the loop after discovery. Read [docs/SYSTEM_DESIGN.md](docs/SYS
 @prospect -> @orbit -> @prune -> @season -> @host
 ```
 
+## Build loop
+
+The build loop runs after routing and before proof. Read [docs/BUILD_LOOP.md](docs/BUILD_LOOP.md) for the full guide.
+
+```text
+@host -> @dose -> @insomnia or @taste -> @midnight -> @proof
+```
+
 ## Status
 
 | Phase | Scope | State |
 | --- | --- | --- |
 | 0 | Decisions | Locked in [docs/decisions/](docs/decisions/) |
 | 1A | Foundation: docs, rules, decisions | Merged |
-| 1B | First loop: `host`, `probe`, `proof`, evals | Merged |
+| 1B | Development loop: `host`, `probe`, `proof`, evals | Merged |
 | 1C | Discovery: `readback`, `hotseat`, `prospect`, evals | Merged |
-| 1C.1 | Explicit-only policy for every skill | This change |
-| 1D | System design: `orbit`, `prune`, `season`, evals | This change |
-| 2–6 | Core workflow, agents, templates, distribution, CLI | Later |
+| 1C.1 | Explicit-only policy for every skill | Merged |
+| 1D | System design: `orbit`, `prune`, `season`, evals | Merged |
+| 2A | Build loop: `dose`, `insomnia`, `midnight`, `taste`, evals | This change |
+| 2B | Quality loop: `roast`, `sip`, `drop` | Later |
+| 2R | Research loop: `frame`, `pilot`, `data`, `paper` | Later |
+| 3–6 | Agents, templates, distribution, CLI | Later |
 
 ## Quick start
 
-Phase 1D ships system design, Phase 1C ships discovery, and Phase 1B ships the development loop. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+Phase 2A ships the build loop, Phase 1D ships system design, Phase 1C ships discovery, and Phase 1B ships the development loop. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Documentation
 
@@ -69,11 +84,13 @@ Phase 1D ships system design, Phase 1C ships discovery, and Phase 1B ships the d
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Global versus project install, local testing, updates |
 | [docs/DISCOVERY.md](docs/DISCOVERY.md) | The discovery loop and its artifacts |
 | [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md) | The system design loop and its artifacts |
+| [docs/BUILD_LOOP.md](docs/BUILD_LOOP.md) | The build loop and its artifacts |
 | [docs/decisions/](docs/decisions/) | Decision notes and rationale |
 | [evals/README.md](evals/README.md) | Eval cases, rubric, and manual results |
 | [evals/results/2026-11-29.md](evals/results/2026-11-29.md) | Phase 1B eval results |
 | [evals/results/phase-1c.md](evals/results/phase-1c.md) | Phase 1C eval results |
 | [evals/results/phase-1d.md](evals/results/phase-1d.md) | Phase 1C.1 and 1D eval results |
+| [evals/results/phase-2a.md](evals/results/phase-2a.md) | Phase 2A eval results |
 | [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) | Generated decision graph report |
 | [AGENTS.md](AGENTS.md) | Rules for agents working in this repository |
 
@@ -99,7 +116,11 @@ groundstack/
 │  ├─ orbit/SKILL.md
 │  ├─ prune/SKILL.md
 │  ├─ prune/references/diagram-style.md
-│  └─ season/SKILL.md
+│  ├─ season/SKILL.md
+│  ├─ dose/SKILL.md
+│  ├─ insomnia/SKILL.md
+│  ├─ midnight/SKILL.md
+│  └─ taste/SKILL.md
 ├─ evals/
 │  ├─ README.md
 │  ├─ rubric.md
@@ -116,12 +137,14 @@ groundstack/
    ├─ CONFIGURATION.md
    ├─ DISCOVERY.md
    ├─ SYSTEM_DESIGN.md
+   ├─ BUILD_LOOP.md
    └─ decisions/
       ├─ product.md
       ├─ distribution.md
       ├─ repository.md
       ├─ discovery.md
-      └─ system-design.md
+      ├─ system-design.md
+      └─ build-loop.md
 ```
 
 ## License

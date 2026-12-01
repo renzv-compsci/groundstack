@@ -8,13 +8,14 @@ Instructions for agents working in the Groundstack repository.
 2. [docs/PRD.md](docs/PRD.md)
 3. [docs/DISCOVERY.md](docs/DISCOVERY.md)
 4. [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)
-5. [docs/AUTHORING.md](docs/AUTHORING.md)
-6. [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
-7. [docs/decisions/](docs/decisions/)
+5. [docs/BUILD_LOOP.md](docs/BUILD_LOOP.md)
+6. [docs/AUTHORING.md](docs/AUTHORING.md)
+7. [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
+8. [docs/decisions/](docs/decisions/)
 
 ## Scope
 
-Phase 1A is foundation. Phase 1B adds `host`, `probe`, and `proof`. Phase 1C adds `readback`, `hotseat`, and `prospect`, plus evals. Phase 1C.1 makes every skill explicit-only. Phase 1D adds `orbit`, `prune`, and `season`, plus evals.
+Phase 1A is foundation. Phase 1B adds `host`, `probe`, and `proof`. Phase 1C adds `readback`, `hotseat`, and `prospect`, plus evals. Phase 1C.1 makes every skill explicit-only. Phase 1D adds `orbit`, `prune`, and `season`, plus evals. Phase 2A adds `dose`, `insomnia`, `midnight`, and `taste`, plus evals.
 
 Do not add agents, templates, a CLI, or an npm package without explicit approval. Do not add broad domain skills such as "backend" or "Python". Skills are procedures.
 
@@ -24,9 +25,10 @@ Do not add agents, templates, a CLI, or an npm package without explicit approval
 - `probe` is read-only. `proof` never claims a check it did not run.
 - `readback` waits for confirmation. `hotseat` never flatters and never produces external evidence. `prospect` sources every claim and applies the verdict rules.
 - `orbit` waits for the user's draft. `prune` owns the initial and final diagrams. `season` never creates issues, labels, milestones, or project boards without explicit approval.
+- `dose` never writes code. `insomnia` never touches UI. `taste` never touches backend. `midnight` states the cause before editing.
 - All skills are explicit-only. Do not auto-load a skill.
 - Never edit an installed copy. Install and update per [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
-- Test development skill changes in `oops` and `us-ph-behavioral-contagion`. Test discovery and system design skills with the fixture and live evals.
+- Test development skill changes in `oops` and `us-ph-behavioral-contagion` where the skill applies. Test build-loop, discovery, and system design skills with sandbox or fixture evals.
 - Test repositories are read-only.
 - Keep one job per document. Link to another doc instead of repeating it.
 - Update the relevant doc and the decision notes in [docs/decisions/](docs/decisions/) in the same change.
@@ -38,13 +40,13 @@ Do not add agents, templates, a CLI, or an npm package without explicit approval
 
 - The change matches the current phase scope.
 - The docs it touches are updated.
-- A skill change has an eval case and was tested at the right layer: a real repository for development skills, a fixture or live run for discovery and system design skills.
+- A skill change has an eval case and was tested at the right layer: a real repository for development skills where applicable, a sandbox for build-loop skills, and a fixture or live run for discovery and system design skills.
 - `git diff --check` is clean.
 - No secrets or local paths are staged. Commit only `graphify-out/GRAPH_REPORT.md` and `graphify-out/graph.json` from the graph output.
 
 ## Commands
 
-Phase 1C.1 and 1D use explicit and fixture evals in `evals/`. The decision graph is refreshed with the graphify skill.
+Phase 2A uses sandbox and fixture evals in `evals/`. The decision graph is refreshed with the graphify skill.
 
 ```sh
 git status

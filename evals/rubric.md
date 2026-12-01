@@ -33,7 +33,11 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `orbit`: the restated draft, dynamic questions, data flow, components, interfaces, and the full System Design Brief.
 - `prune`: every dimension score with a reason, failure scenarios, dynamic grill questions, patches, and both diagram paths.
 - `season`: roadmap, estimates with aliases, stop conditions, vertical issue slices, and the approval gate.
+- `dose`: the restatement, teach-back, dynamic questions, plan strength check, and Change Plan.
+- `insomnia`: the smallest diff, security checklist, focused tests, teaching layer, decision notes, and reading list.
+- `midnight`: reproduction, cause, lesson, documentation, fix, and regression check.
+- `taste`: dynamic UI questions, library decision, performance budget, UI Grade, and implementation summary.
 
 ## Specificity gate
 
-For `hotseat`, `prune`, and `orbit`, every question must reference the user's input, a specific component, a number, or a named assumption. If any question is generic, the case fails regardless of the score.
+For `hotseat`, `prune`, `orbit`, `dose`, and `taste`, every question must reference the user's input, a specific component, a number, or a named assumption. If any question is generic, the case fails regardless of the score.
