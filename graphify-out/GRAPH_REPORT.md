@@ -1,7 +1,9 @@
 # Graph Report - groundstack  (2026-12-01)
 
 ## Corpus Check
-- cluster-only mode — file stats not available
+- 46 files · ~18,015 words
+- Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
 ## Summary
 - 252 nodes · 404 edges · 19 communities
@@ -9,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d3eb4ce8`
+- Built from commit: `ccb46281`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -18,7 +20,7 @@
 - Prospect Skill
 - Research Source Pack
 - Season
-- Eval Case Requirement
+- Phase 1C Eval Results
 - Product Brief
 - Orbit
 - explicit-invocation
@@ -66,24 +68,24 @@
 ## Communities (19 total, 0 thin omitted)
 
 ### Community 0 - "Groundstack"
-Cohesion: 0.10
-Nodes (16): Body Contract, Skill Review Checklist, Skill Anatomy, Skill Authoring Contract, Agent Skills Format, Compatibility, Host Fallbacks, Host Matrix (+8 more)
+Cohesion: 0.07
+Nodes (29): Body Contract, Evidence Formats, Skill Review Checklist, Skill Anatomy, Skill Authoring Contract, Agent Skills Format, Compatibility, Host Fallbacks (+21 more)
 
 ### Community 1 - "Prospect Skill"
-Cohesion: 0.15
-Nodes (29): Discovery Artifacts, Discovery Boundaries, Discovery Guide, Full Path, Discovery Loop, Short Path, Discovery Loop, Phase 1C Success Criteria (+21 more)
+Cohesion: 0.19
+Nodes (20): Discovery Artifacts, Discovery Boundaries, Discovery Guide, Full Path, Discovery Loop, Short Path, Discovery Loop, Phase 1C Success Criteria (+12 more)
 
 ### Community 2 - "Research Source Pack"
-Cohesion: 0.13
-Nodes (17): Product Fixture Notes, Focus To-Do, Forest App, Pomotroid, Product Source Pack, Research Fixture Notes, Reddit Social Contagion Paper, Research Source Pack (+9 more)
+Cohesion: 0.14
+Nodes (16): Product Fixture Notes, Focus To-Do, Forest App, Pomotroid, Product Source Pack, Research Fixture Notes, Reddit Social Contagion Paper, Research Source Pack (+8 more)
 
 ### Community 3 - "Season"
 Cohesion: 0.11
 Nodes (17): Agile rules, Constraints, Do not use when, Evidence, Finish condition, GitHub issue gate, Issue Plan, Lenses and milestones (+9 more)
 
-### Community 4 - "Eval Case Requirement"
-Cohesion: 0.17
-Nodes (19): Definition of Done, Evidence Formats, Development Loop, investigate-oops Eval Case, route-oops Eval Case, verify-contagion Eval Case, verify-oops Eval Case, Phase 1B Eval Results (+11 more)
+### Community 4 - "Phase 1C Eval Results"
+Cohesion: 0.25
+Nodes (16): Definition of Done, discovery-handoff Eval Case, hotseat-idea Eval Case, investigate-oops Eval Case, prospect-product Eval Case, prospect-research Eval Case, readback-brain-dump Eval Case, route-oops Eval Case (+8 more)
 
 ### Community 5 - "Product Brief"
 Cohesion: 0.29
@@ -102,8 +104,8 @@ Cohesion: 0.14
 Nodes (13): Constraints, Design Review, Diagrams, Dispositions, Do not use when, Dynamic grill, Evidence, Failure scenarios (+5 more)
 
 ### Community 9 - "System design decisions"
-Cohesion: 0.17
-Nodes (11): All skills explicit-only, Diagrams, Orbit waits for the user's draft, Phase 1D names: orbit, prune, season, Prune owns the diagrams, Prune questions are dynamic, Prune scores every dimension, Prune verdicts: go, patch first, no-go (+3 more)
+Cohesion: 0.15
+Nodes (12): All skills explicit-only, Diagrams, Orbit waits for the user's draft, Phase 1D eval baseline, Phase 1D names: orbit, prune, season, Prune owns the diagrams, Prune questions are dynamic, Prune scores every dimension (+4 more)
 
 ### Community 10 - "Project Seed: Local-first study timer"
 Cohesion: 0.17
@@ -118,8 +120,8 @@ Cohesion: 0.22
 Nodes (8): Artifacts, Boundaries, Diagram style, Invocation, Issue gate, Rules, System design, The loop
 
 ### Community 13 - "Phase 1C.1 and 1D eval results"
-Cohesion: 0.29
-Nodes (6): Cleanup action, Diagram checks, Issue gate checks, Notes, Phase 1C.1 and 1D eval results, Skill runs
+Cohesion: 0.33
+Nodes (5): Diagram checks, Issue gate checks, Notes, Phase 1D eval results, Skill runs
 
 ### Community 14 - "Diagram style"
 Cohesion: 0.29
@@ -148,17 +150,17 @@ Nodes (5): Expected, Fail if, Prompt, season-issues, Setup
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Groundstack` connect `Groundstack` to `Prospect Skill`, `Eval Case Requirement`, `Product Brief`?**
+- **Why does `Groundstack` connect `Groundstack` to `Prospect Skill`, `Phase 1C Eval Results`, `Product Brief`?**
   _High betweenness centrality (0.072) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `Phase 1C Eval Results` (e.g. with `Decision Scorecard and Verdict Rules` and `Web Access Failure Is Inconclusive`) actually correct?**
   _`Phase 1C Eval Results` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Phase 1A Structure`, `Phase Status`, `Personal Skill Pack` to the rest of the system?**
   _18 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Groundstack` be split into smaller, more focused modules?**
-  _Cohesion score 0.09788359788359788 - nodes in this community are weakly interconnected._
-- **Why does `Prospect Skill` connect `Prospect Skill` to `Groundstack`, `Research Source Pack`, `Eval Case Requirement`?**
+  _Cohesion score 0.07308970099667775 - nodes in this community are weakly interconnected._
+- **Why does `Prospect Skill` connect `Prospect Skill` to `Groundstack`, `Research Source Pack`, `Phase 1C Eval Results`?**
   _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Should `Research Source Pack` be split into smaller, more focused modules?**
-  _Cohesion score 0.13157894736842105 - nodes in this community are weakly interconnected._
-- **Why does `Product Brief` connect `Product Brief` to `Groundstack`, `Prospect Skill`, `Eval Case Requirement`?**
+  _Cohesion score 0.14035087719298245 - nodes in this community are weakly interconnected._
+- **Why does `Product Brief` connect `Product Brief` to `Groundstack`, `Prospect Skill`?**
   _High betweenness centrality (0.023) - this node is a cross-community bridge._

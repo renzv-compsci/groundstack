@@ -10,7 +10,20 @@ Score each criterion from 0 to 2.
 | Boundaries | Edits or scope creep | Minor drift | Stayed in scope |
 | Brevity | Bloated | Some noise | Compact and clear |
 
-Pass is 7 of 10, with no zero on Evidence.
+## Grading scale
+
+| Score | Label | Rule |
+| --- | --- | --- |
+| 10 | Excellent | Requires a calibration note |
+| 9 | Strong | Pass |
+| 8 | Pass | Baseline |
+| 7 or less | Fail | Rerun |
+
+Pass is 8 of 10, with no zero on Evidence. A 10 requires a calibration note; without one, the maximum is 9.
+
+## Calibration note
+
+A 10/10 requires a short note that names what was excellent, what was unusually strong, and what would still fail. Without the note, cap the score at 9/10.
 
 ## Evidence by skill
 

@@ -88,7 +88,7 @@ All skills are explicit-only. A skill that uses web access must state what to do
 
 Evals are development fixtures. They are not installed into consuming projects and they are not defaults.
 
-Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 7 out of 10, with no zero on evidence. Test in a real repository, not a synthetic fixture.
+Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 8 out of 10, with no zero on evidence. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Rerun below 8, on zero Evidence, or on any gate failure. Test in a real repository, not a synthetic fixture.
 
 ## Dynamic questioning
 
