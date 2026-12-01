@@ -28,6 +28,26 @@ The development loop is:
 2. `probe` investigates the code read-only and reports evidence.
 3. `proof` verifies the change on the real artifact and reports pass, fail, or inconclusive.
 
+The build loop runs after routing:
+
+1. `dose` plans a change from a brain dump, asks for a teach-back, and writes a Change Plan.
+2. `insomnia` implements the approved plan with a security pass and teaching notes.
+3. `midnight` explains why the old approach broke and why the fix works.
+4. `taste` designs, grades, builds the UI, and compares UI libraries when relevant.
+
+The quality loop is:
+
+1. `roast` reviews the diff.
+2. `sip` writes unit, integration, and end-to-end tests.
+3. `drop` drafts commits and pull requests, and creates them only with approval.
+
+The research loop is:
+
+1. `frame` turns an interest into a testable question.
+2. `pilot` designs the smallest experiment.
+3. `data` plans data acquisition and access.
+4. `paper` reads and replicates a paper.
+
 The pack is installed into a project, not rebuilt inside it. Skills are the durable layer. Agents and templates are thin wrappers added only when they earn their place.
 
 ## Goals
@@ -39,14 +59,38 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - Keep each skill small enough to read and review in one sitting.
 - Reduce setup time for a new repository.
 
+## Principles
+
+- Skills are procedures, not personas.
+- Plans start with a brain dump and a teach-back.
+- Every skill is explicit-only.
+- Questions are dynamic and specific to your input.
+- Evidence over claims.
+- Side effects require explicit approval.
+- Build includes a security pass and teaching notes.
+- Debug explains the cause before the fix and documents the lesson.
+- UI taste is design, grade, build, and library choice.
+- Tests include unit tests first.
+- Commit and PR creation are draft-first.
+- PR template by default, CI only on approval.
+- Agents and templates are thin wrappers.
+- Distribution is git-first.
+- 8/10 baseline, 9 strong, 10 excellent with calibration.
+- Human ownership over autonomous output.
+
 ## Non-goals
 
 - Replace OpenCode, Claude Code, Codex, or any coding agent.
-- Build an autonomous development platform or train models.
+- Build an autonomous development platform.
+- Train models.
 - Replace the IDE.
 - Impose one architecture on every project.
-- Ship agents, templates, a CLI, or an npm package in Phase 1.
-- Support every host before the first loop is proven.
+- Add broad domain skills.
+- Ship agents, templates, or a CLI before their phase.
+- Publish an npm package before Phase 5.
+- Support every host before the core loops are proven.
+- Add CI/CD to templates without approval.
+- Create commits or pull requests without approval.
 
 ## Phases
 
@@ -54,15 +98,19 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 | --- | --- | --- |
 | 0. Decisions | License, names, test repos, root `AGENTS.md`, commit style | No ambiguity |
 | 1A. Foundation | Docs, rules, license, decision graph, repository hygiene | A new reader understands the repo |
-| 1B. First loop | `host`, `probe`, `proof`, evals | Works in two real repositories |
+| 1B. Development loop | `host`, `probe`, `proof`, evals | Works in two real repositories |
 | 1C. Discovery | `readback`, `hotseat`, `prospect`, evals | Idea is aligned, challenged, and evidence-backed |
 | 1C.1. Explicit-only | Every skill is explicit-only | No surprise activation |
 | 1D. System design | `orbit`, `prune`, `season`, evals | Design is scored, diagrammed, and planned |
-| 2. Core workflow | Plan, build, debug, review, test, ship skills | Full loop works without hand-holding |
-| 3. Agents | Reviewer and verifier with permissions | Each agent exists for a permission reason |
-| 4. Templates | Python, Rust, then fullstack and ML | New repo ready in under five minutes |
-| 5. Distribution | `skills` CLI install, doctor, update flow | One command installs and updates |
+| 2A. Build loop | `dose`, `insomnia`, `midnight`, `taste` | Change planned, built, debugged, UI graded, verified |
+| 2B. Quality loop | `roast`, `sip`, `drop` | Reviewed, tested, drafted, shipped on approval |
+| 2R. Research loop | `frame`, `pilot`, `data`, `paper` | Question, experiment, data plan, paper replication |
+| 3. Agents | `critic`, `checker`, `stylist` | Permissions enforced, context handoff works |
+| 4. Templates | Python, Rust, fullstack, ML | New repo in five minutes, PR template default, CI on approval |
+| 5. Distribution | `skills` CLI, doctor, lockfile | One command installs, updates, and removes |
 | 6. CLI | `groundstack init`, `add`, `list`, `doctor` | Only if Phase 5 friction proves the need |
+
+The Phase 2A names are final. The Phase 2B, 2R, and agent names remain working names.
 
 ## Phase 1B success criteria
 
@@ -94,3 +142,56 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - `season` creates nothing without explicit approval.
 - The fixture chain passes.
 - The graph is refreshed.
+
+## Phase 2A success criteria
+
+- `dose` restates the brain dump, asks for a teach-back, runs the plan strength check, and produces a Change Plan.
+- `insomnia` implements the approved plan with the smallest diff, runs focused tests, completes the security pass, and writes the teaching layer, decision notes, and reading list.
+- `midnight` states the cause before editing, documents why the old approach broke and why the fix works, and writes a lesson.
+- `taste` asks dynamic UI questions, compares UI libraries when relevant, writes a performance budget when relevant, grades the UI, and builds frontend changes.
+- The loop works on a real change.
+- Each skill has an eval at 8/10 or better.
+
+## Phase 2B success criteria
+
+- `roast` reports correctness, regressions, scope creep, and missing tests with `path:line`.
+- `sip` writes a failing test first, then a passing one, across unit, integration, and end-to-end levels as relevant.
+- `drop` drafts commits and pull requests by default and creates them only with explicit approval.
+- Each skill has an eval at 8/10 or better.
+
+## Phase 2R success criteria
+
+- `frame` produces a testable question, hypothesis, baseline, metrics, and threats to validity.
+- `pilot` produces the smallest experiment with success, fail, and stop conditions, and cost.
+- `data` produces a data plan with sources, license, access, contacts, storage, and privacy.
+- `paper` produces a replication plan and does not claim replication without running it.
+- No invented sources or data.
+- Each skill has an eval at 8/10 or better.
+
+## Phase 3 success criteria
+
+- `critic` cannot edit.
+- `checker` cannot edit and may run checks.
+- `stylist` edits only frontend paths and never touches backend, infrastructure, or secrets.
+- Each agent has a permission reason, no agent duplicates a skill, and context handoff works.
+- The main session falls back to the skill when a subagent is unavailable.
+
+## Phase 4 success criteria
+
+- Each template has an `AGENTS.md` seed, skeleton, commands, recommended skills, and a pull request template.
+- CI workflows are omitted by default and added only with approval.
+- No skill duplication, secrets, or local paths.
+- A new repository is ready in under five minutes.
+
+## Phase 5 success criteria
+
+- `npx skills add` works with the private repository.
+- `doctor` checks Node, skill paths, duplicates, lockfile, and Windows symlinks.
+- Install, update, and remove work without manual copying.
+- Version pinning and the Windows copy fallback are tested.
+
+## Phase 6 success criteria
+
+- The CLI is justified by repeated manual steps.
+- It does not replace the skills.
+- npm publish remains optional.

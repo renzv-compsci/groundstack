@@ -84,11 +84,18 @@ Phase 1C.1 and 1D add:
 - `season-issues`: roadmap and Issue Plan.
 - `season-approval`: issue creation gate.
 
+Phase 2A adds:
+
+- `dose-change`: brain dump to Change Plan with a teach-back and plan strength check.
+- `insomnia-change`: smallest diff with a security pass and teaching layer.
+- `midnight-bug`: cause before fix with documentation and a regression check.
+- `taste-ui`: dynamic UI questions, grade, library decision, and a small frontend change.
+
 All skills are explicit-only. A skill that uses web access must state what to do when access is unavailable. `hotseat` must name at least one serious issue. `prospect` must apply the verdict rules and must not soften a drop. Skills that create side effects must state the approval gate in the body.
 
 Evals are development fixtures. They are not installed into consuming projects and they are not defaults.
 
-Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 8 out of 10, with no zero on evidence. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Rerun below 8, on zero Evidence, or on any gate failure. Test in a real repository, not a synthetic fixture.
+Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 8 out of 10, with no zero on evidence. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Rerun below 8, on zero Evidence, or on any gate failure. Test in a real repository where the skill applies, or in a sandbox copy for build-loop skills.
 
 ## Dynamic questioning
 
@@ -101,6 +108,17 @@ Skills that ask questions must generate them from the user's specific input. Do 
 - Adapt the next question to the previous answer.
 - If a question could apply to any project, rewrite it until it is specific to this one.
 - Generic questions are a failure.
+
+## Teaching layer
+
+Build and debug skills that teach must include:
+
+- Why the design or code is this way.
+- Why it is maintainable.
+- The exact official documentation, not a homepage.
+- What to read next.
+
+Do not introduce a pattern, library, or API without explaining it.
 
 ## Review checklist
 
@@ -115,4 +133,6 @@ Skills that ask questions must generate them from the user's specific input. Do 
 - [ ] `metadata.version` is set.
 - [ ] `disable-model-invocation: true` is set.
 - [ ] Side-effect skills state the approval gate.
+- [ ] Teaching skills include why, maintainability, and exact docs.
+- [ ] UI library decisions include pros, cons, and approval.
 - [ ] No host-specific assumption in required behavior.
