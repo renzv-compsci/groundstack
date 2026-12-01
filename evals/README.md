@@ -42,13 +42,26 @@ System design evals chain the three skills on the study timer fixtures:
 
 The fixture chain uses `fixtures/prospect-brief-study-timer.md` and `fixtures/project-seed-study-timer.md`.
 
+## Build loop evals
+
+Build-loop evals use sandbox copies and a small UI fixture:
+
+| Case | Skill | Type |
+| --- | --- | --- |
+| `dose-change` | `dose` | Conversation |
+| `insomnia-change` | `insomnia` | Sandbox |
+| `midnight-bug` | `midnight` | Sandbox |
+| `taste-ui` | `taste` | Sandbox and UI fixture |
+
+`insomnia-change` and `midnight-bug` are scored for the teaching layer, exact documentation, and regression evidence. `taste-ui` is scored for dynamic UI questions, the UI grade, library trade-offs, and the performance budget when relevant.
+
 ## Running
 
 1. Point OpenCode at the clone.
 2. Open a fresh session in the test repository.
 3. Run the prompt in the case file.
 4. Score with `rubric.md`.
-5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals).
+5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals, `phase-2a.md` for build-loop evals).
 6. Fix and rerun if the score is below 8 of 10, any Evidence score is 0, or any gate fails.
 
 ## Rules
@@ -59,3 +72,6 @@ The fixture chain uses `fixtures/prospect-brief-study-timer.md` and `fixtures/pr
 - Discovery fixture sources are dated snapshots. Do not treat them as live evidence.
 - Live discovery evals must mark search coverage and mark inconclusive when web access is unavailable.
 - System design evals enforce the specificity gate in `rubric.md`: every `hotseat`, `prune`, and `orbit` question must reference the user's input, a component, a number, or a named assumption.
+- Build-loop evals enforce the same specificity gate for `dose` and `taste`.
+- Teaching checks require exact documentation links, a maintainability note, and a reading list.
+- UI checks require a grade with reasons and a library decision when a library is considered.
