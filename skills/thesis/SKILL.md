@@ -221,5 +221,5 @@ Adapt the sections to the paper type: empirical, systems, review, or theoretical
 - Data access: `source`.
 - Existing paper reading or replication: `paper`.
 - Opportunity unvalidated: `prospect`.
-- Software artifact: `season` or `host`.
+- Software artifact: `season` or `groundstack`.
 - Submission: the user only.

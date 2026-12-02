@@ -1,0 +1,23 @@
+{
+  "name": "groundstack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Groundstack CLI and skill pack",
+  "license": "MIT",
+  "bin": {
+    "groundstack": "./bin/groundstack.mjs"
+  },
+  "files": [
+    "bin",
+    "cli",
+    "templates",
+    ".opencode/agents"
+  ],
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "start": "node bin/groundstack.mjs"
+  }
+}

@@ -16,7 +16,7 @@ Put the idea in the hot seat. Do not flatter it.
 - A Readback Summary exists and the user wants the idea challenged.
 - The idea sounds too easy, too broad, or too good.
 - The user says "hotseat this", "challenge this", "stress-test this", or "find the holes".
-- The user wants to know what must be true before `prospect` or `host`.
+- The user wants to know what must be true before `prospect` or `groundstack`.
 - The user wants a patch list for a weak idea.
 
 ## Do not use when
@@ -69,7 +69,7 @@ The idea is hotseated when:
 8. For each serious issue, propose a patch or the test that would resolve it.
 9. Write the Hotseat Report.
 10. Recommend proceed to prospect, patch first, or drop.
-11. Wait for explicit confirmation. Do not start `prospect`, `host`, or code.
+11. Wait for explicit confirmation. Do not start `prospect`, `groundstack`, or code.
 
 ## Coverage areas
 

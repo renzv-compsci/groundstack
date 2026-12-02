@@ -32,7 +32,7 @@ TypeScript, React + Vite, Fastify, SQLite, npm workspaces, Vitest, Biome.
 
 ## Groundstack
 
-Start with `@host`.
+Start with `@groundstack`.
 
 Recommended skills:
 - Discovery: `readback`, `hotseat`, `prospect`

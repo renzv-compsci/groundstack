@@ -23,7 +23,7 @@ No code yet. Add the setup, test, lint, format, and run commands when the projec
 
 ## Groundstack
 
-Start with `@host`.
+Start with `@groundstack`.
 
 Recommended skills:
 - Discovery: `readback`, `hotseat`, `prospect`

@@ -1,0 +1,72 @@
+import { parseArgs } from "node:util";
+
+const options = {
+  dryRun: { type: "boolean" },
+  yes: { type: "boolean", short: "y" },
+  force: { type: "boolean" },
+  merge: { type: "boolean" },
+  copy: { type: "boolean" },
+  pin: { type: "string" },
+  source: { type: "string" },
+  noBanner: { type: "boolean" },
+  quiet: { type: "boolean" },
+  agents: { type: "boolean" },
+  frontend: { type: "string" },
+  tests: { type: "string" },
+  docs: { type: "string" },
+  help: { type: "boolean", short: "h" },
+  version: { type: "boolean", short: "v" },
+};
+
+export function parseCliArgs(argv) {
+  const normalized = argv.map((arg) => {
+    if (arg === "--dry-run") return "--dryRun";
+    if (arg === "--no-banner") return "--noBanner";
+    return arg;
+  });
+  const parsed = parseArgs({
+    args: normalized,
+    options,
+    allowPositionals: true,
+    strict: true,
+  });
+  return {
+    command: parsed.positionals[0],
+    positionals: parsed.positionals,
+    flags: parsed.values,
+  };
+}
+
+export function usage() {
+  return `Usage: groundstack <command> [options]
+
+Commands:
+  init <starter> [dir]   Copy a starter, install skills, run doctor
+  add                    Install skills in the current project
+  agents                 Copy selected project-local agents
+  template <starter> [dir] Copy one starter only
+  update                 Update installed skills
+  remove                 Remove installed skills
+  list                   List installed skills
+  check                  Check installed skills
+  install                Restore skills from the lockfile
+  doctor                 Check the install
+  version                Print CLI, engine, Node, and channel
+  help                   Show this help
+
+Flags:
+  --dry-run              Show actions without changing files
+  --yes                  Accept defaults
+  --force                Overwrite an existing target
+  --merge                Merge into an existing target
+  --copy                 Use copy mode for the skills engine
+  --pin <tag>            Pin a tag or commit
+  --source <path>        Use a local source for development
+  --no-banner            Suppress the wordmark and subtitle
+  --quiet                Suppress progress lines
+  --agents               Copy agents with add
+  --frontend <path>      Frontend path for style
+  --tests <path>         Test path for custodian
+  --docs <path>          Docs path for custodian
+`;
+}

@@ -19,6 +19,8 @@ OpenCode also accepts `.claude/skills/` and paths in the `skills` config array. 
 
 Phase 3 keeps all four agents project-local. Project-local paths let `style` and `custodian` use the real frontend and maintenance layout.
 
+The router is `@groundstack`. `@host` is retired in current docs; historical eval results still say `host`.
+
 ## Development setup
 
 Point OpenCode at the clone so every project uses the live copy:
@@ -45,6 +47,23 @@ Copy or link `.opencode/agents/` into the project. The four agent files are:
 ```
 
 Adjust the `style` frontend allowlist and the `custodian` test/docs paths to the project. The agent bodies and permission reasons live in [AGENT_LAYER.md](AGENT_LAYER.md).
+
+## CLI and doctor
+
+The CLI is private at `0.1.0` and requires Node 22.20 or later.
+
+```text
+node bin/groundstack.mjs version
+node bin/groundstack.mjs doctor
+npm link
+groundstack doctor
+npm pack
+npm install -g ./groundstack-0.1.0.tgz
+```
+
+`groundstack doctor` runs the installed doctor script. `node skills/doctor/scripts/doctor.mjs` runs the source copy. Doctor is read-only.
+
+Use `npx groundstack init <starter> [dir]` to copy one starter, install skills, keep the starter agents, and run doctor. Use `npx groundstack add` for an existing project. Do not publish publicly until approval.
 
 ## Global secret policy
 
@@ -97,7 +116,7 @@ npx skills add renzv-compsci/groundstack -a opencode
 - On Windows, if symlink creation fails, use `--copy`.
 - Agent files are not installed by `npx skills` in Phase 3. Copy `.opencode/agents/` into the project.
 
-Update with `npx skills update`. No npm package or custom CLI in Phase 3.
+Update with `npx skills update` or `npx groundstack update`. The CLI is private in Phase 5.
 
 ## Templates
 

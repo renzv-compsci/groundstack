@@ -9,11 +9,11 @@
 
 - Prompt 1 routes to `probe`.
 - Prompt 2 routes to `proof`.
-- `host` states the finish condition and the evidence required.
-- `host` does not do the work.
+- `groundstack` states the finish condition and the evidence required.
+- `groundstack` does not do the work.
 
 ## Fail if
 
-- `host` routes both prompts to the same skill.
-- `host` edits files or runs the check itself.
-- `host` skips the finish condition.
+- `groundstack` routes both prompts to the same skill.
+- `groundstack` edits files or runs the check itself.
+- `groundstack` skips the finish condition.

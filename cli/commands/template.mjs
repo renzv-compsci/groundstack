@@ -1,0 +1,20 @@
+import path from "node:path";
+import { copyStarter, ensureStarter } from "../lib/fs.mjs";
+
+export function templateCommand(ctx) {
+  const starter = ctx.positionals[1];
+  if (!starter) throw new Error("template requires a starter: base, python, rust, fullstack, or ml");
+  ensureStarter(starter);
+  const dir = ctx.positionals[2] ?? starter;
+  const target = path.resolve(ctx.cwd, dir);
+  if (ctx.flags.dryRun) {
+    console.log(`[dry-run] copy starter ${starter} to ${target}`);
+    return;
+  }
+  copyStarter(ctx.root, starter, target, {
+    force: Boolean(ctx.flags.force),
+    merge: Boolean(ctx.flags.merge),
+  });
+  console.log(`Copied ${starter} starter to ${target}`);
+  console.log("No skills were installed. Run `groundstack add` when ready.");
+}

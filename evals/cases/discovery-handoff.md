@@ -17,7 +17,7 @@ Run `prospect` using the Hotseat Report and the product source pack. Produce the
 - At least 2 primary sources.
 - Decision scorecard with a verdict.
 - Project Seed with an AGENTS.md seed and first issue.
-- Handoff to `host`.
+- Handoff to `groundstack`.
 - No code, no build.
 
 ## Fail if

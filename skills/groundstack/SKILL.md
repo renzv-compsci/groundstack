@@ -1,15 +1,15 @@
 ---
-name: host
-description: Route a request to the right Groundstack skill. Use at the start of a non-trivial task when the next action is not obvious. Do not use for trivial questions, direct commands, or tasks where the user already named the skill.
+name: groundstack
+description: Groundstack is the front-door router. Route a request to the right Groundstack skill. Use at the start of a non-trivial task when the next action is not obvious. Do not use for trivial questions, direct commands, or tasks where the user already named the skill.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 disable-model-invocation: true
 ---
 
-# Host
+# Groundstack
 
-Route the request. Do not do the work.
+Groundstack is the front-door router. Route the request. Do not do the work.
 
 ## Use when
 
@@ -69,6 +69,7 @@ The request is routed and ready to start when:
 | Prove a change works | `proof` |
 | Confirm a fix holds | `proof` |
 | Check a behavior on the real artifact | `proof` |
+| Check the install health | `doctor` |
 
 ## Agent fallback
 

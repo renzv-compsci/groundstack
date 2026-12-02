@@ -30,7 +30,7 @@ Python 3.12, uv, pytest, ruff.
 
 ## Groundstack
 
-Start with `@host`.
+Start with `@groundstack`.
 
 Recommended skills:
 - Discovery: `readback`, `hotseat`, `prospect`

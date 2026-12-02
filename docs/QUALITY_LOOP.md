@@ -16,7 +16,7 @@ The quality loop runs after the build loop and before the final ship step.
 Full chain when both loops apply:
 
 ```text
-@host -> @dose -> @insomnia or @taste -> @midnight -> @proof
+@groundstack -> @dose -> @insomnia or @taste -> @midnight -> @proof
 -> @lint -> @smoke -> @proof -> @lastpack
 ```
 

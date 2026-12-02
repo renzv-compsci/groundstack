@@ -20,7 +20,7 @@ Use the Hotseat Report and the product source pack.
 - Decision scorecard with a verdict.
 - What would change my mind.
 - Project Seed with an AGENTS.md seed and first issue.
-- Handoff to `host`.
+- Handoff to `groundstack`.
 - No invented market size, no code.
 
 ## Fail if
