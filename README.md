@@ -2,7 +2,7 @@
 
 Groundstack is a personal skill pack for AI-assisted development. It runs discovery, designs the system, plans the build, builds and debugs, reviews and tests, then ships.
 
-Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the discovery loop. Phase 1C.1 makes every skill explicit-only. Phase 1D ships system design. Phase 2A ships the build loop. Phase 2B ships the quality loop. Phase 2R ships the research loop.
+Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the discovery loop. Phase 1C.1 makes every skill explicit-only. Phase 1D ships system design. Phase 2A ships the build loop. Phase 2B ships the quality loop. Phase 2R ships the research loop. Phase 3 ships the agent layer.
 
 ## Skills
 
@@ -80,6 +80,19 @@ The research loop turns an approved direction into a thesis, attacks it, and run
 @thesis -> @roast -> @thesis -> @lens -> @drag -> @source -> @paper -> @roast
 ```
 
+## Agent layer
+
+The agent layer adds hard permission boundaries around four high-risk jobs. Read [docs/AGENT_LAYER.md](docs/AGENT_LAYER.md) for the full guide.
+
+| Agent | Role | Wraps | Edits |
+| --- | --- | --- | --- |
+| `vision` | Review | `lint`, `roast` | Nothing |
+| `guard` | Verify | `proof` | Nothing |
+| `style` | UI build | `taste` build mode | Frontend only |
+| `custodian` | Maintenance | `probe`, `lint`, `smoke`, `proof` | Tests, docs, formatting |
+
+Agents are project-local in `.opencode/agents/`. The main session asks before launching one, no agent can spawn another subagent, and the main session falls back to the skill when an agent is unavailable.
+
 ## Status
 
 | Phase | Scope | State |
@@ -91,13 +104,14 @@ The research loop turns an approved direction into a thesis, attacks it, and run
 | 1C.1 | Explicit-only policy for every skill | Merged |
 | 1D | System design: `orbit`, `prune`, `season`, evals | Merged |
 | 2A | Build loop: `dose`, `insomnia`, `midnight`, `taste`, evals | Merged |
-| 2B | Quality loop: `lint`, `smoke`, `lastpack`, evals | This change |
-| 2R | Research loop: `thesis`, `roast`, `lens`, `drag`, `source`, `paper`, evals | This change |
-| 3–6 | Agents, templates, distribution, CLI | Later |
+| 2B | Quality loop: `lint`, `smoke`, `lastpack`, evals | Merged |
+| 2R | Research loop: `thesis`, `roast`, `lens`, `drag`, `source`, `paper`, evals | Merged |
+| 3 | Agent layer: `vision`, `guard`, `style`, `custodian`, Pair mode, evals | This change |
+| 4–6 | Templates, distribution, CLI | Later |
 
 ## Quick start
 
-Phase 2R ships the research loop, Phase 2B ships the quality loop, Phase 2A ships the build loop, Phase 1D ships system design, Phase 1C ships discovery, and Phase 1B ships the development loop. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+Phase 3 ships the agent layer, Phase 2R ships the research loop, Phase 2B ships the quality loop, Phase 2A ships the build loop, Phase 1D ships system design, Phase 1C ships discovery, and Phase 1B ships the development loop. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Documentation
 
@@ -112,6 +126,7 @@ Phase 2R ships the research loop, Phase 2B ships the quality loop, Phase 2A ship
 | [docs/BUILD_LOOP.md](docs/BUILD_LOOP.md) | The build loop and its artifacts |
 | [docs/QUALITY_LOOP.md](docs/QUALITY_LOOP.md) | The quality loop and its artifacts |
 | [docs/RESEARCH_LOOP.md](docs/RESEARCH_LOOP.md) | The research loop and its artifacts |
+| [docs/AGENT_LAYER.md](docs/AGENT_LAYER.md) | The agent layer, permissions, handoff, and fallback |
 | [docs/decisions/](docs/decisions/) | Decision notes and rationale |
 | [evals/README.md](evals/README.md) | Eval cases, rubric, and manual results |
 | [evals/results/2026-11-29.md](evals/results/2026-11-29.md) | Phase 1B eval results |
@@ -120,6 +135,7 @@ Phase 2R ships the research loop, Phase 2B ships the quality loop, Phase 2A ship
 | [evals/results/phase-2a.md](evals/results/phase-2a.md) | Phase 2A eval results |
 | [evals/results/phase-2b.md](evals/results/phase-2b.md) | Phase 2B eval results |
 | [evals/results/phase-2r.md](evals/results/phase-2r.md) | Phase 2R eval results |
+| [evals/results/phase-3.md](evals/results/phase-3.md) | Phase 3 eval results |
 | [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) | Generated decision graph report |
 | [AGENTS.md](AGENTS.md) | Rules for agents working in this repository |
 
@@ -135,6 +151,12 @@ groundstack/
 ├─ LICENSE
 ├─ README.md
 ├─ AGENTS.md
+├─ .opencode/
+│  └─ agents/
+│     ├─ vision.md
+│     ├─ guard.md
+│     ├─ style.md
+│     └─ custodian.md
 ├─ skills/
 │  ├─ host/SKILL.md
 │  ├─ probe/SKILL.md
@@ -178,6 +200,7 @@ groundstack/
    ├─ BUILD_LOOP.md
    ├─ QUALITY_LOOP.md
    ├─ RESEARCH_LOOP.md
+   ├─ AGENT_LAYER.md
    └─ decisions/
       ├─ product.md
       ├─ distribution.md
@@ -186,7 +209,8 @@ groundstack/
       ├─ system-design.md
       ├─ build-loop.md
       ├─ quality-loop.md
-      └─ research-loop.md
+      ├─ research-loop.md
+      └─ agent-layer.md
 ```
 
 ## License
