@@ -99,6 +99,28 @@ npx skills add renzv-compsci/groundstack -a opencode
 
 Update with `npx skills update`. No npm package or custom CLI in Phase 3.
 
+## Templates
+
+Templates are plain project folders under `templates/`. Copy the starter you need; do not install it as a dependency.
+
+PowerShell:
+
+```powershell
+Copy-Item -Recurse templates/python ../my-project
+Set-Location ../my-project
+```
+
+POSIX:
+
+```sh
+cp -R templates/python ../my-project
+cd ../my-project
+```
+
+Then follow the starter README and the rename checklist in `templates/README.md`.
+
+No starter includes CI. Add CI only with explicit approval. The fullstack starter uses `.npmrc` with `legacy-peer-deps=true` so npm 10 can resolve the workspace peers.
+
 ## Local testing
 
 1. Install or point the host at the clone.
@@ -107,5 +129,6 @@ Update with `npx skills update`. No npm package or custom CLI in Phase 3.
 4. Record the result manually in `evals/results/YYYY-MM-DD.md`.
 5. Fix the skill and rerun if it fails.
 6. For agents, use a sandbox copy with the agent files and check the permission boundary, the handoff report, and the skill fallback.
+7. For templates, copy the starter to a temp directory and run its setup, test, lint, and build commands.
 
 Host support and portability rules live in [COMPATIBILITY.md](COMPATIBILITY.md).
