@@ -21,8 +21,8 @@ Find the cause. Explain it. Document it. Then fix it.
 ## Do not use when
 
 - The task is a new feature. Use `dose` and `insomnia`.
-- The task is a review. Use `roast`.
-- The task is shipping. Use `drop`.
+- The task is a review. Use `lint`.
+- The task is shipping. Use `lastpack`.
 - The failure is already understood and the fix is trivial.
 
 ## Finish condition
@@ -93,8 +93,8 @@ For the failure and the fix, provide:
 
 ## Constraints
 
-- No review. That is `roast`.
-- No ship. That is `drop`.
+- No review. That is `lint`.
+- No ship. That is `lastpack`.
 - No broad refactor. Keep the fix focused.
 - Do not guess the cause.
 - Cite official, version-specific docs where possible.
