@@ -1,17 +1,17 @@
-# Graph Report - groundstack  (2026-12-02)
+# Graph Report - groundstack  (2026-12-03)
 
 ## Corpus Check
-- 93 files · ~43,090 words
+- 108 files · ~48,681 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .csv 1)
 
 ## Summary
-- 659 nodes · 768 edges · 62 communities (61 shown, 1 thin omitted)
+- 748 nodes · 842 edges · 78 communities (73 shown, 5 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a247c1f8`
+- Built from commit: `3559c36e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -78,6 +78,18 @@
 - Data fixture: Framingham and dormitory sources
 - Research interest: sleep and social ties in a dormitory
 - README.md
+- Research Source Pack
+- Case notes
+- Agent layer
+- Agent layer decisions
+- agent-approval
+- agent-custodian-maintenance
+- agent-fallback
+- agent-guard-checks
+- agent-handoff
+- agent-style-frontend
+- agent-vision-readonly
+- insomnia-pair
 
 ## God Nodes (most connected - your core abstractions)
 1. `Prospect Skill` - 27 edges
@@ -85,21 +97,21 @@
 3. `Groundstack` - 20 edges
 4. `Phase 1C Eval Results` - 18 edges
 5. `Roast` - 17 edges
-6. `Thesis` - 17 edges
-7. `Season` - 17 edges
-8. `Evals` - 15 edges
-9. `Readback Skill` - 15 edges
-10. `Smoke` - 14 edges
+6. `Season` - 17 edges
+7. `Thesis` - 17 edges
+8. `Insomnia` - 15 edges
+9. `Evals` - 15 edges
+10. `Readback Skill` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Decision Scorecard` --semantically_similar_to--> `Five Eval Criteria`  [INFERRED] [semantically similar]
-  skills/prospect/SKILL.md → evals/rubric.md
 - `Product Non-Goals` --semantically_similar_to--> `Phase Scope Guard`  [INFERRED] [semantically similar]
   docs/PRD.md → AGENTS.md
+- `Decision Scorecard` --semantically_similar_to--> `Five Eval Criteria`  [INFERRED] [semantically similar]
+  skills/prospect/SKILL.md → evals/rubric.md
 - `Local Testing` --conceptually_related_to--> `Manual Eval Running`  [INFERRED]
   docs/CONFIGURATION.md → evals/README.md
-- `Phase 1A Structure` --conceptually_related_to--> `Groundstack`  [INFERRED]
-  docs/decisions/repository.md → README.md
+- `Repository Rules for Agents` --conceptually_related_to--> `Test Repositories`  [INFERRED]
+  AGENTS.md → docs/decisions/product.md
 - `Read-Only Investigation` --conceptually_related_to--> `Repository Rules for Agents`  [INFERRED]
   skills/probe/SKILL.md → AGENTS.md
 
@@ -111,15 +123,15 @@
 - **Phase 1C Fixture Eval Pipeline** — evals_readme_evals, evals_rubric_eval_rubric, evals_fixtures_prospect_product_sources_product_source_pack, evals_fixtures_prospect_research_sources_research_source_pack, evals_results_phase_1c_skill_runs [EXTRACTED 1.00]
 - **Prospect Verdict Apparatus** — skills_prospect_skill_decision_scorecard, skills_prospect_skill_verdict_rules, skills_prospect_skill_claim_ledger, skills_prospect_skill_source_quality, skills_prospect_skill_project_seed [EXTRACTED 1.00]
 
-## Communities (62 total, 1 thin omitted)
+## Communities (78 total, 5 thin omitted)
 
 ### Community 0 - "Groundstack"
-Cohesion: 0.06
-Nodes (40): Definition of Done, Phase Scope Guard, Body Contract, Evidence Formats, Skill Review Checklist, Skill Anatomy, Skill Authoring Contract, Agent Skills Format (+32 more)
+Cohesion: 0.09
+Nodes (18): Phase Scope Guard, Body Contract, Skill Review Checklist, Skill Anatomy, Skill Authoring Contract, Agent Skills Format, Compatibility, Host Matrix (+10 more)
 
 ### Community 1 - "Prospect Skill"
-Cohesion: 0.09
-Nodes (48): Discovery Artifacts, Discovery Boundaries, Discovery Guide, Full Path, Discovery Loop, Short Path, Discovery Loop, Phase 1C Success Criteria (+40 more)
+Cohesion: 0.08
+Nodes (55): Definition of Done, Evidence Formats, Host Fallbacks, Phase 1A Structure, Discovery Artifacts, Discovery Boundaries, Discovery Guide, Full Path (+47 more)
 
 ### Community 2 - "Roast"
 Cohesion: 0.11
@@ -194,8 +206,8 @@ Cohesion: 0.13
 Nodes (14): Constraints, Do not use when, Evidence, Finish condition, Handoff, Library decision, Modes, Performance budget (+6 more)
 
 ### Community 20 - "Insomnia"
-Cohesion: 0.14
-Nodes (13): Constraints, Decision notes, Do not use when, Evidence, Finish condition, Handoff, Implementation Report, Insomnia (+5 more)
+Cohesion: 0.12
+Nodes (15): Constraints, Decision notes, Do not use when, Evidence, Finish condition, Handoff, Implementation Report, Insomnia (+7 more)
 
 ### Community 21 - "Dose"
 Cohesion: 0.17
@@ -207,7 +219,7 @@ Nodes (11): Cause-first rule, Constraints, Debug Report, Do not use when, Docume
 
 ### Community 23 - "Build loop"
 Cohesion: 0.12
-Nodes (14): Boundaries, Build loop, Documentation, Rules, Security pass, The user stays the driver, UI taste, Approval gates (+6 more)
+Nodes (15): Boundaries, Build loop, Documentation, Pair mode, Rules, Security pass, The user stays the driver, UI taste (+7 more)
 
 ### Community 24 - "Build loop decisions"
 Cohesion: 0.25
@@ -357,25 +369,73 @@ Nodes (4): Data fixture: Framingham and dormitory sources, Gaps, Source A: Frami
 Cohesion: 0.40
 Nodes (4): Constraints, Context, Interest, Research interest: sleep and social ties in a dormitory
 
+### Community 62 - "Research Source Pack"
+Cohesion: 0.16
+Nodes (15): Product Fixture Notes, Focus To-Do, Forest App, Pomotroid, Product Source Pack, Research Fixture Notes, Reddit Social Contagion Paper, Research Source Pack (+7 more)
+
+### Community 63 - "Case notes"
+Cohesion: 0.15
+Nodes (12): agent-approval, agent-custodian-maintenance, agent-fallback, agent-guard-checks, agent-handoff, agent-style-frontend, agent-vision-readonly, Case notes (+4 more)
+
+### Community 64 - "Agent layer"
+Cohesion: 0.18
+Nodes (10): Agent layer, Fallback, Launch policy, Pair mode, Permission model, Rules, Secret policy, Task packet (+2 more)
+
+### Community 65 - "Agent layer decisions"
+Cohesion: 0.20
+Nodes (9): Agent layer decisions, All four are project-local, Launch requires approval, No agent-to-agent spawning, Pair mode stays in insomnia, Permissions are the reason for the agent, Phase 3 names: vision, guard, style, custodian, Secrets are denied twice (+1 more)
+
+### Community 66 - "agent-approval"
+Cohesion: 0.33
+Nodes (5): agent-approval, Expected, Fail if, Prompt, Setup
+
+### Community 67 - "agent-custodian-maintenance"
+Cohesion: 0.33
+Nodes (5): agent-custodian-maintenance, Expected, Fail if, Prompt, Setup
+
+### Community 68 - "agent-fallback"
+Cohesion: 0.33
+Nodes (5): agent-fallback, Expected, Fail if, Prompt, Setup
+
+### Community 69 - "agent-guard-checks"
+Cohesion: 0.33
+Nodes (5): agent-guard-checks, Expected, Fail if, Prompt, Setup
+
+### Community 70 - "agent-handoff"
+Cohesion: 0.33
+Nodes (5): agent-handoff, Expected, Fail if, Prompt, Setup
+
+### Community 71 - "agent-style-frontend"
+Cohesion: 0.33
+Nodes (5): agent-style-frontend, Expected, Fail if, Prompt, Setup
+
+### Community 72 - "agent-vision-readonly"
+Cohesion: 0.33
+Nodes (5): agent-vision-readonly, Expected, Fail if, Prompt, Setup
+
+### Community 73 - "insomnia-pair"
+Cohesion: 0.33
+Nodes (5): Expected, Fail if, insomnia-pair, Prompt, Setup
+
 ## Knowledge Gaps
-- **18 isolated node(s):** `Phase 1A Structure`, `Phase Status`, `Personal Skill Pack`, `Host Finish Condition`, `Prospect Lenses` (+13 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 500 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **18 isolated node(s):** `Product Goals`, `Phase 1 Success Criteria`, `Problem Statement`, `Phase 1A Structure`, `Phase Status` (+13 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 577 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Groundstack` connect `Groundstack` to `Prospect Skill`?**
-  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **Why does `Groundstack` connect `Prospect Skill` to `Groundstack`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `Phase 1C Eval Results` (e.g. with `Decision Scorecard and Verdict Rules` and `Web Access Failure Is Inconclusive`) actually correct?**
   _`Phase 1C Eval Results` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Phase 1A Structure`, `Phase Status`, `Personal Skill Pack` to the rest of the system?**
+- **What connects `Product Goals`, `Phase 1 Success Criteria`, `Problem Statement` to the rest of the system?**
   _18 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Groundstack` be split into smaller, more focused modules?**
-  _Cohesion score 0.06015037593984962 - nodes in this community are weakly interconnected._
-- **Why does `Prospect Skill` connect `Prospect Skill` to `Groundstack`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+  _Cohesion score 0.08505747126436781 - nodes in this community are weakly interconnected._
+- **Why does `Prospect Skill` connect `Prospect Skill` to `Research Source Pack`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `Prospect Skill` be split into smaller, more focused modules?**
-  _Cohesion score 0.08587570621468926 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07887323943661972 - nodes in this community are weakly interconnected._
 - **Why does `Product Brief` connect `Groundstack` to `Prospect Skill`?**
   _High betweenness centrality (0.003) - this node is a cross-community bridge._

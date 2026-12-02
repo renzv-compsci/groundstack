@@ -50,6 +50,8 @@ The research loop is:
 5. `source` plans data sources, access, license, privacy, and provenance.
 6. `paper` reads a paper and plans or runs a replication only with approval.
 
+The agent layer adds four project-local subagents: `vision` for review, `guard` for verification, `style` for frontend work, and `custodian` for maintenance. The main session keeps approval and the next action.
+
 The pack is installed into a project, not rebuilt inside it. Skills are the durable layer. Agents and templates are thin wrappers added only when they earn their place.
 
 ## Goals
@@ -108,12 +110,12 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 | 2A. Build loop | `dose`, `insomnia`, `midnight`, `taste` | Change planned, built, debugged, UI graded, verified |
 | 2B. Quality loop | `lint`, `smoke`, `lastpack` | Reviewed, tested, drafted, shipped on approval |
 | 2R. Research loop | `thesis`, `roast`, `lens`, `drag`, `source`, `paper` | Thesis, red team, question, experiment, data plan, paper replication |
-| 3. Agents | `critic`, `checker`, `stylist` | Permissions enforced, context handoff works |
+| 3. Agents | `vision`, `guard`, `style`, `custodian` | Permissions enforced, context handoff works |
 | 4. Templates | Python, Rust, fullstack, ML | New repo in five minutes, PR template default, CI on approval |
 | 5. Distribution | `skills` CLI, doctor, lockfile | One command installs, updates, and removes |
 | 6. CLI | `groundstack init`, `add`, `list`, `doctor` | Only if Phase 5 friction proves the need |
 
-The Phase 2A, 2B, and 2R names are final. The agent names remain working names.
+The Phase 2A, 2B, 2R, and 3 names are final.
 
 ## Phase 1B success criteria
 
@@ -176,11 +178,16 @@ The Phase 2A, 2B, and 2R names are final. The agent names remain working names.
 
 ## Phase 3 success criteria
 
-- `critic` cannot edit.
-- `checker` cannot edit and may run checks.
-- `stylist` edits only frontend paths and never touches backend, infrastructure, or secrets.
+- `vision` cannot edit.
+- `guard` cannot edit and may run checks.
+- `style` edits only frontend paths and never touches backend, infrastructure, or secrets.
+- `custodian` edits only tests, docs, and formatting; it never edits backend feature code.
 - Each agent has a permission reason, no agent duplicates a skill, and context handoff works.
-- The main session falls back to the skill when a subagent is unavailable.
+- No agent can spawn another subagent.
+- Agent launch requires approval unless the user named the agent.
+- The main session falls back to the skill when an agent is unavailable.
+- `insomnia` Pair mode works one step at a time.
+- Each agent has an eval at 8/10 or better.
 
 ## Phase 4 success criteria
 

@@ -1,6 +1,6 @@
 # Configuration and installation
 
-Groundstack has no runtime config of its own. It uses the host's skill locations and existing repository files.
+Groundstack has no runtime config of its own. It uses the host's skill and agent locations, plus the existing repository files.
 
 ## Source of truth
 
@@ -10,10 +10,14 @@ Edit skills in Groundstack. Install outward. Never edit an installed copy. If an
 
 | Scope | OpenCode | Claude Code |
 | --- | --- | --- |
-| Project | `.opencode/skills/`, `.agents/skills/` | `.claude/skills/` |
-| Global | `~/.config/opencode/skills/` | `~/.claude/skills/` |
+| Project skills | `.opencode/skills/`, `.agents/skills/` | `.claude/skills/` |
+| Global skills | `~/.config/opencode/skills/` | `~/.claude/skills/` |
+| Project agents | `.opencode/agents/` | `.claude/agents/` |
+| Global agents | `~/.config/opencode/agents/` | `~/.claude/agents/` |
 
 OpenCode also accepts `.claude/skills/` and paths in the `skills` config array. Keep one copy of each skill: treat project-local as the project override and global as shared defaults. If both exist, remove one rather than relying on load order.
+
+Phase 3 keeps all four agents project-local. Project-local paths let `style` and `custodian` use the real frontend and maintenance layout.
 
 ## Development setup
 
@@ -28,6 +32,56 @@ Point OpenCode at the clone so every project uses the live copy:
 
 `git pull` is the update. This is the fastest loop while the pack is changing.
 
+## Agent files
+
+Copy or link `.opencode/agents/` into the project. The four agent files are:
+
+```text
+.opencode/agents/
+├─ vision.md
+├─ guard.md
+├─ style.md
+└─ custodian.md
+```
+
+Adjust the `style` frontend allowlist and the `custodian` test/docs paths to the project. The agent bodies and permission reasons live in [AGENT_LAYER.md](AGENT_LAYER.md).
+
+## Global secret policy
+
+Add the secret rules to the project or global `opencode.jsonc` as a second layer:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "read", "resource": "**/.env*", "effect": "deny" },
+    { "action": "read", "resource": "**/.env.example", "effect": "allow" },
+    { "action": "edit", "resource": "**/.env*", "effect": "deny" },
+    { "action": "edit", "resource": "**/.env.example", "effect": "allow" },
+    { "action": "read", "resource": "**/secrets/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/secrets/**", "effect": "deny" },
+    { "action": "read", "resource": "**/.secrets/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/.secrets/**", "effect": "deny" },
+    { "action": "read", "resource": "**/.ssh/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/.ssh/**", "effect": "deny" },
+    { "action": "read", "resource": "**/*.pem", "effect": "deny" },
+    { "action": "edit", "resource": "**/*.pem", "effect": "deny" },
+    { "action": "read", "resource": "**/*.key", "effect": "deny" },
+    { "action": "edit", "resource": "**/*.key", "effect": "deny" },
+    { "action": "read", "resource": "**/*.p12", "effect": "deny" },
+    { "action": "edit", "resource": "**/*.p12", "effect": "deny" },
+    { "action": "read", "resource": "**/*.pfx", "effect": "deny" },
+    { "action": "edit", "resource": "**/*.pfx", "effect": "deny" },
+    { "action": "read", "resource": "**/id_rsa*", "effect": "deny" },
+    { "action": "edit", "resource": "**/id_rsa*", "effect": "deny" },
+    { "action": "read", "resource": "**/id_ed25519*", "effect": "deny" },
+    { "action": "edit", "resource": "**/id_ed25519*", "effect": "deny" }
+  ]
+}
+```
+
+Order matters: deny `.env*` first, then allow `.env.example`.
+
 ## Per-project install
 
 Install into a project:
@@ -41,8 +95,9 @@ npx skills add renzv-compsci/groundstack -a opencode
 - Installs into `.agents/skills`.
 - Records `skills-lock.json` for reproducible updates.
 - On Windows, if symlink creation fails, use `--copy`.
+- Agent files are not installed by `npx skills` in Phase 3. Copy `.opencode/agents/` into the project.
 
-Update with `npx skills update`. No npm package or custom CLI in Phase 1.
+Update with `npx skills update`. No npm package or custom CLI in Phase 3.
 
 ## Local testing
 
@@ -51,5 +106,6 @@ Update with `npx skills update`. No npm package or custom CLI in Phase 1.
 3. Run the eval prompt for the skill.
 4. Record the result manually in `evals/results/YYYY-MM-DD.md`.
 5. Fix the skill and rerun if it fails.
+6. For agents, use a sandbox copy with the agent files and check the permission boundary, the handoff report, and the skill fallback.
 
 Host support and portability rules live in [COMPATIBILITY.md](COMPATIBILITY.md).
