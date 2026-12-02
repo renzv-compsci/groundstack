@@ -60,6 +60,13 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `template-privacy`: ignored `.env`, safe `.env.example`, no secrets or local paths.
 - `template-ci-gate`: no workflow files and the CI note present.
 - `template-agents-seed`: commands, recommended skills, recommended agents, and boundaries without skill duplication.
+- `router-rename`: `@groundstack` works and current docs have no `@host` skill references.
+- `distribution-*`: the exact engine command, the lockfile entry, and the installed or removed state.
+- `doctor-clean` and `doctor-failures`: PASS, WARN, FAIL lines, exit code, and the missing or broken item.
+- `cli-init`, `cli-template`, `cli-add`, and `cli-agents`: the copied files, the engine result, and the next step.
+- `cli-wordmark-exact`: the fixed wordmark asset and printed output match exactly.
+- `cli-theme-cursor`: truecolor, 256-color, or monochrome mode and the Cursor tokens.
+- `cli-version-text`: CLI, engine, Node, and private channel.
 
 ## Quality loop gates
 
@@ -94,6 +101,19 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `.env` is ignored; `.env.example` is safe and readable.
 - A hybrid recipe and an exploration promotion are validated.
 - `base` and the four starters meet the five-minute target with a warm cache.
+
+## Distribution and CLI gates
+
+- The router is `groundstack`; no current `@host` skill references remain.
+- One engine: the `skills` CLI. One lockfile: `skills-lock.json`.
+- Doctor is read-only and exits 1 on failure.
+- `init` copies one starter, installs skills, keeps starter agents, and runs doctor.
+- `add` installs skills only unless `--agents`.
+- `template` copies one starter only and installs no skills.
+- The exact wordmark asset prints without redrawing, scaling, wrapping, or trimming.
+- The Cursor theme is the default; `--no-banner` and `--quiet` work.
+- No public publish, tag, or push without approval.
+- No secrets or local paths.
 
 ## Specificity gate
 

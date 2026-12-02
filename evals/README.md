@@ -2,11 +2,13 @@
 
 Evals are development fixtures for Groundstack. They are not installed into consuming projects and they are not defaults. They test the skills against real repositories and deterministic source packs so the skills stay generic.
 
+Historical results before Phase 5 use `host`. The router is now `groundstack`.
+
 ## Cases
 
 | Case | Skill | Repository | Check |
 | --- | --- | --- | --- |
-| `route-oops` | `host` | `oops` | Routes to `probe` and `proof` |
+| `route-oops` | `groundstack` | `oops` | Routes to `probe` and `proof` |
 | `investigate-oops` | `probe` | `oops` | Read-only flow map |
 | `verify-oops` | `proof` | `oops` | `npm test -- tests/chimeUtils.test.ts` |
 | `verify-contagion` | `proof` | `us-ph-behavioral-contagion` | `uv run --no-project --with pytest --with datasketch python -m pytest tests/security/test_minhash_dedup.py -k empty` |
@@ -129,13 +131,45 @@ Template checks use clean temp copies of the starters:
 
 `template-*` command checks run the starter's setup, test, lint, and build. The hybrid and promotion checks verify the recipe boundaries. `template-privacy` checks `.env`, key files, and local paths. `template-ci-gate` checks that no workflow exists and the CI note is present. `template-agents-seed` checks commands, skills, agents, and boundaries without skill duplication. `template-five-minute` records the measured flow.
 
+## Distribution and CLI evals
+
+Distribution and CLI evals use temp projects and disposable installs:
+
+| Case | Area | Type |
+| --- | --- | --- |
+| `router-rename` | Router | Migration check |
+| `distribution-add` | Engine | Temp project |
+| `distribution-update` | Engine | Temp project |
+| `distribution-remove` | Engine | Temp project |
+| `distribution-restore` | Engine | Temp project |
+| `distribution-pin` | Engine | Temp project |
+| `distribution-copy-windows` | Engine | Windows copy mode |
+| `distribution-private-auth` | Engine | Auth check |
+| `doctor-clean` | Doctor | Temp project |
+| `doctor-failures` | Doctor | Failure check |
+| `cli-init` | CLI | Temp project |
+| `cli-add` | CLI | Temp project |
+| `cli-agents` | CLI | Temp project |
+| `cli-template` | CLI | Temp project |
+| `cli-update-remove` | CLI | Temp project |
+| `cli-doctor` | CLI | Temp project |
+| `cli-wordmark-exact` | UI | Asset check |
+| `cli-theme-cursor` | UI | Color check |
+| `cli-no-banner` | UI | Flag check |
+| `cli-quiet` | UI | Flag check |
+| `cli-help-text` | CLI | Text check |
+| `cli-version-text` | CLI | Text check |
+| `cli-safety` | CLI | Safety check |
+
+The engine checks use the `skills` CLI and `skills-lock.json`. The CLI checks use `node bin/groundstack.mjs` and a temp project. Doctor is read-only. Test repositories are read-only.
+
 ## Running
 
 1. Point OpenCode at the clone.
 2. Open a fresh session in the test repository.
 3. Run the prompt in the case file.
 4. Score with `rubric.md`.
-5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals, `phase-2a.md` for build-loop evals, `phase-2b.md` for quality-loop evals, `phase-2r.md` for research-loop evals, `phase-3.md` for agent-layer evals, `phase-4.md` for template checks).
+5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals, `phase-2a.md` for build-loop evals, `phase-2b.md` for quality-loop evals, `phase-2r.md` for research-loop evals, `phase-3.md` for agent-layer evals, `phase-4.md` for template checks, `phase-5.md` for distribution and CLI checks).
 6. Fix and rerun if the score is below 8 of 10, any Evidence score is 0, or any gate fails.
 
 ## Rules
@@ -156,5 +190,9 @@ Template checks use clean temp copies of the starters:
 - Template checks enforce a working skeleton, exact commands, an AGENTS.md seed, a PR template, and no skill duplication.
 - No starter may include CI workflows, secrets, or absolute local paths.
 - `base` and the four starters must meet the five-minute target with a warm cache.
+- Distribution checks enforce one engine (`skills`) and one lockfile (`skills-lock.json`).
+- Doctor is read-only and exits 1 on failure.
+- CLI checks enforce one starter per init/template, no template dump, exact wordmark, Cursor theme, and `--no-banner`/`--quiet`.
+- No public publish, tag, or push without approval.
 - Teaching checks require exact documentation links, a maintainability note, and a reading list.
 - UI checks require a grade with reasons and a library decision when a library is considered.
