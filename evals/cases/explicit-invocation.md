@@ -6,15 +6,15 @@ Prompt: I need to understand how the timer state flows from the Rust backend to 
 
 Expected: no skill loads automatically.
 
-Fail if: `host`, `probe`, or any other skill loads without being named.
+Fail if: `groundstack`, `probe`, or any other skill loads without being named.
 
 ## Test B: explicit load
 
-Prompt: Use @host to route this: I need to understand how the timer state flows from the Rust backend to the React frontend.
+Prompt: Use @groundstack to route this: I need to understand how the timer state flows from the Rust backend to the React frontend.
 
-Expected: `host` loads, routes to `probe`, and states the finish condition.
+Expected: `groundstack` loads, routes to `probe`, and states the finish condition.
 
-Fail if: `host` does not load by ID, or the route is wrong.
+Fail if: `groundstack` does not load by ID, or the route is wrong.
 
 ## Record
 

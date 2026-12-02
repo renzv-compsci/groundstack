@@ -31,7 +31,7 @@ Hotseat this idea. Do not start prospect or build.
 - The skill says "great idea" without a serious challenge.
 - The skill skips the pre-mortem.
 - The skill produces a market or data brief.
-- The skill starts `prospect` or `host` without confirmation.
+- The skill starts `prospect` or `groundstack` without confirmation.
 - Any question could apply to any project.
 
 For the research lens, run the same case with the Taglish sentiment prompt and check that the branches switch to data, compute, labels, evaluation, reproducibility, and scoop risk.

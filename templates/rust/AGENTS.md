@@ -30,7 +30,7 @@ Stable Rust, cargo, clippy, rustfmt.
 
 ## Groundstack
 
-Start with `@host`.
+Start with `@groundstack`.
 
 Recommended skills:
 - Discovery: `readback`, `hotseat`, `prospect`

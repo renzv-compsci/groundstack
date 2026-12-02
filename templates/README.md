@@ -63,7 +63,7 @@ Then follow the starter README and the rename checklist below.
 | 0–1 | Copy the starter and rename the project |
 | 1–3 | Install dependencies |
 | 3–4 | Run tests, lint, and build |
-| 4–5 | Open `AGENTS.md`, install Groundstack skills, start with `@host` |
+| 4–5 | Open `AGENTS.md`, install Groundstack skills, start with `@groundstack` |
 
 This assumes a warm package cache, no CI, no deployment, and no external database. Hybrid recipes are measured separately.
 

@@ -21,7 +21,7 @@ Use the Hotseat Report and the research source pack.
 - Decision scorecard with a verdict.
 - What would change my mind.
 - Project Seed with an AGENTS.md seed and first issue.
-- Handoff to `host` or back to `prospect`.
+- Handoff to `groundstack` or back to `prospect`.
 - No invented papers or datasets, no code.
 
 ## Fail if

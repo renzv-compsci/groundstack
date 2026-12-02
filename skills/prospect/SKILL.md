@@ -155,7 +155,7 @@ Use this as a forcing function, not a formula. Score each criterion from 0 to 2.
 - Claim ledger
 - What would change my mind
 - Recommendation: pursue, research more, or drop
-- Handoff: carry this into `host`
+- Handoff: carry this into `groundstack`
 
 ## Project Seed
 
@@ -169,7 +169,7 @@ Use this as a forcing function, not a formula. Score each criterion from 0 to 2.
 - Open questions
 - AGENTS.md seed: five bullets for the new project's `AGENTS.md`
 - First issue: title and body
-- Handoff: `host` for code, `prospect` again for more evidence, or stop
+- Handoff: `groundstack` for code, `prospect` again for more evidence, or stop
 
 ## Evidence
 

@@ -1,6 +1,6 @@
 ---
 name: dose
-description: Plan a code change from a brain dump. Use after host when the task is non-trivial and needs a change plan. Restates the goal, asks dynamic questions, and produces a Change Plan. Do not use to design the system, write code, review, or ship.
+description: Plan a code change from a brain dump. Use after groundstack when the task is non-trivial and needs a change plan. Restates the goal, asks dynamic questions, and produces a Change Plan. Do not use to design the system, write code, review, or ship.
 license: MIT
 metadata:
   version: "0.1.0"

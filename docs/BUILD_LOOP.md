@@ -3,7 +3,7 @@
 The build loop runs after routing and before proof.
 
 ```text
-@host -> @dose -> @insomnia or @taste -> @midnight -> @proof
+@groundstack -> @dose -> @insomnia or @taste -> @midnight -> @proof
 ```
 
 | Step | Skill | Output |

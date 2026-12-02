@@ -9,7 +9,7 @@ System design is the loop after discovery and before the build. It answers:
 ## The loop
 
 ```text
-@prospect -> @orbit -> @prune -> @season -> @host
+@prospect -> @orbit -> @prune -> @season -> @groundstack
 ```
 
 | Step | Skill | Output |
@@ -17,7 +17,7 @@ System design is the loop after discovery and before the build. It answers:
 | Design | `orbit` | System Design Brief |
 | Review | `prune` | Design Review and initial/final diagrams |
 | Plan | `season` | Roadmap and Issue Plan |
-| Build | `host` | Development loop |
+| Build | `groundstack` | Development loop |
 
 ## Invocation
 
