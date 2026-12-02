@@ -50,6 +50,16 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `guard`: the claim, exact command, output, verdict, gaps, next action, and proof that no edits occurred.
 - `style`: the UI summary, changed frontend files, UI grade, states, accessibility, responsive checks, forbidden paths untouched, and what was not verified.
 - `custodian`: the maintenance scope, findings, changed tests/docs, commands, risks, what was not touched, and handoff.
+- `template-base`: the chooser, the docs-only skeleton, and the recommended discovery and research loops.
+- `template-python`: setup, test, lint, format, and run evidence.
+- `template-rust`: build, test, clippy, format, and run evidence.
+- `template-fullstack`: install, test, typecheck, lint, build, and dev evidence.
+- `template-ml`: setup, test, lint, format, train, and evaluate evidence.
+- `template-hybrid-*`: the copied boundary, merged commands, and both sides' checks.
+- `template-promotion`: preserved notes and decisions, copied starter, and merged AGENTS.md.
+- `template-privacy`: ignored `.env`, safe `.env.example`, no secrets or local paths.
+- `template-ci-gate`: no workflow files and the CI note present.
+- `template-agents-seed`: commands, recommended skills, recommended agents, and boundaries without skill duplication.
 
 ## Quality loop gates
 
@@ -73,6 +83,17 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - The main session asks before launching an agent unless the user named the agent.
 - The main session falls back to the matching skill when an agent is unavailable.
 - The task packet produces a usable report with claim, evidence, verdict, gaps, and next action.
+
+## Template gates
+
+- Every starter has `AGENTS.md`, README, commands, recommended skills, a PR template, `.gitignore`, and `.env.example`.
+- `base` is code-free and has no agents.
+- Every stack starter runs its setup, test, lint, and build commands.
+- `style` appears only in the fullstack starter and edits only `apps/web/**`.
+- No starter has a CI workflow, a secret, a local path, or a copied skill procedure.
+- `.env` is ignored; `.env.example` is safe and readable.
+- A hybrid recipe and an exploration promotion are validated.
+- `base` and the four starters meet the five-minute target with a warm cache.
 
 ## Specificity gate
 
