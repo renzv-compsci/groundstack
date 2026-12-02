@@ -1,9 +1,9 @@
 ---
 name: insomnia
-description: Implement an approved change plan with the smallest diff, a security pass, and a teaching layer. Use after dose when the plan is approved. Do not use to investigate, review, verify, or ship.
+description: Implement an approved change plan with the smallest diff, a security pass, and a teaching layer. Use Build mode for the approved plan or Pair mode for one approved step at a time. Do not use to investigate, review, verify, or ship.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 disable-model-invocation: true
 ---
 
@@ -49,6 +49,39 @@ The implementation is ready when:
 6. Write the teaching layer, decision notes, and reading list.
 7. Write the Implementation Report.
 8. Hand off to `midnight` or `proof`.
+
+## Modes
+
+| Mode | Job | Output |
+| --- | --- | --- |
+| Build | Implement the approved plan | Implementation Report |
+| Pair | Work one small step at a time with the user | Pairing Report |
+
+## Pair mode
+
+Use when the user wants to drive the change step by step.
+
+1. State who is driving and who is navigating.
+2. Pick one small step.
+3. Explain what will change and why before editing.
+4. Wait for approval. If approval is unavailable, stop and report the proposed step. Do not assume approval.
+5. Make the smallest edit.
+6. Run the focused check.
+7. Ask the user to explain the change back.
+8. Write the step into a Pairing Report.
+9. Stop. Do not continue without approval.
+
+Pairing Report:
+
+- Step
+- Files changed
+- Why
+- Test run
+- What the user should understand
+- Open question
+- Next step
+
+Do not write the whole feature in one pass.
 
 ## Security pass
 

@@ -41,6 +41,10 @@ The build loop runs after routing and before proof.
 
 `taste` has three modes: design, grade, build.
 
+## Pair mode
+
+`insomnia` has Build and Pair modes. Pair mode works one small step at a time: explain the change, wait for approval, make the smallest edit, run the focused check, ask for a teach-back, and write a Pairing Report. It does not write the whole feature in one pass.
+
 ## Rules
 
 - All skills are explicit-only.

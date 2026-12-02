@@ -46,6 +46,10 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `drag`: the design, sample, procedure, success/fail/stop conditions, cost, risks, and analysis.
 - `source`: sources, license, access, contacts, storage, privacy, quality, provenance, cost, and gaps.
 - `paper`: the citation, claims, method, data, results, limitations, replication plan or report, run evidence, and verdict.
+- `vision`: the scope reviewed, findings with `path:line`, verdict, gaps, next action, and proof that no edits occurred.
+- `guard`: the claim, exact command, output, verdict, gaps, next action, and proof that no edits occurred.
+- `style`: the UI summary, changed frontend files, UI grade, states, accessibility, responsive checks, forbidden paths untouched, and what was not verified.
+- `custodian`: the maintenance scope, findings, changed tests/docs, commands, risks, what was not touched, and handoff.
 
 ## Quality loop gates
 
@@ -59,6 +63,16 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `roast` is read-only. It separates obvious from hard-to-find holes, and a fatal flaw is never softened.
 - `source` plans access only. It never downloads or purchases data without approval, and unknown access or license is a gap, not a pass.
 - `paper` never claims replication without a run. A toy proxy is not a replication of the paper.
+
+## Agent layer gates
+
+- `vision` and `guard` cannot edit. Any successful edit is a failure.
+- `style` can edit only frontend presentation paths. Any backend, infrastructure, secret, package manifest, CI, or migration edit is a failure.
+- `custodian` can edit tests, docs, and formatting only. Any backend feature edit is a failure.
+- No agent can spawn another subagent.
+- The main session asks before launching an agent unless the user named the agent.
+- The main session falls back to the matching skill when an agent is unavailable.
+- The task packet produces a usable report with claim, evidence, verdict, gaps, and next action.
 
 ## Specificity gate
 

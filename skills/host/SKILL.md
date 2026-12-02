@@ -3,7 +3,7 @@ name: host
 description: Route a request to the right Groundstack skill. Use at the start of a non-trivial task when the next action is not obvious. Do not use for trivial questions, direct commands, or tasks where the user already named the skill.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 disable-model-invocation: true
 ---
 
@@ -69,6 +69,19 @@ The request is routed and ready to start when:
 | Prove a change works | `proof` |
 | Confirm a fix holds | `proof` |
 | Check a behavior on the real artifact | `proof` |
+
+## Agent fallback
+
+If the user names an agent, hand off to that agent. If the agent is unavailable, route to the matching skill:
+
+| Agent | Fallback |
+| --- | --- |
+| `vision` | `lint` or `roast` |
+| `guard` | `proof` |
+| `style` | `taste` |
+| `custodian` | `probe`, `lint`, `smoke`, or `proof` |
+
+Do not require an agent for the workflow. The skill is the source of truth.
 
 ## Evidence
 

@@ -1,12 +1,12 @@
 # Compatibility
 
-Groundstack targets the Agent Skills format. OpenCode is the Phase 1 host of record. Claude Code and Codex are compatibility targets, not yet validated.
+Groundstack targets the Agent Skills format. OpenCode is the host of record for the agent layer. Claude Code and Codex are compatibility targets, not yet validated.
 
 ## Host matrix
 
-| Host | Skill format | Agent format | Phase 1 status |
+| Host | Skill format | Agent format | Status |
 | --- | --- | --- | --- |
-| OpenCode | Agent Skills | Markdown | Primary target |
+| OpenCode | Agent Skills | Markdown | Primary target; four project-local agents |
 | Claude Code | Agent Skills | Markdown | Best-effort, not yet tested |
 | Codex | Agent Skills support depends on version | TOML | Not validated |
 
@@ -31,18 +31,21 @@ Skills must not:
 
 ## Host-specific layers
 
-- **Agents.** OpenCode and Claude Code use Markdown. Codex uses TOML. Keep the procedure in a skill and wrap it in a thin agent only when permissions or model choice justify it.
+- **Agents.** OpenCode and Claude Code use Markdown. Codex uses TOML. Keep the procedure in a skill and wrap it in a thin agent only when permissions or model choice justify it. Phase 3 ships four project-local OpenCode agents in `.opencode/agents/`: `vision`, `guard`, `style`, and `custodian`.
 - **Config.** OpenCode reads its config file (`opencode.jsonc` or `opencode.json`) and the `skills` array. Claude Code and Codex have their own config. Do not put host config in a skill.
 - **Discovery.** OpenCode treats the directory path as the skill ID and `name` as a label. Keep them identical anyway.
 
 ## Known gaps
 
 - Windows symlinks may fail. Use the `--copy` install mode.
-- Claude Code and Codex are not tested in Phase 1.
+- Claude Code and Codex are not tested for the agent layer.
 - The same skill name in two locations can load the wrong copy. Keep one source of truth.
+- Frontend path globs are project-specific. Adjust `style` per project.
+- Shell permissions are not a perfect sandbox. Deny broad shell or require approval.
 
 ## Fallbacks
 
-- No subagents: `host` tells the user which skill to use next.
+- No subagents: the main session uses `@lint`, `@proof`, `@taste`, or `@smoke` directly.
+- No agent installed: the main session uses the matching skill.
 - No shell: `proof` marks the verdict incomplete and lists the missing check.
 - No file search: `probe` asks for paths or narrows with file reads.
