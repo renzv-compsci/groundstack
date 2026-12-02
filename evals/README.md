@@ -69,13 +69,35 @@ Quality-loop evals use sandbox copies and approval-gated ship fixtures:
 
 `lint-diff` is scored for a read-only review, `path:line` findings, and a verdict. `smoke-tests` is scored for a failing test first, test-only handoff, and a green run after the fix. `lastpack-draft` and `lastpack-approval` are scored for the commit plan, grouping, and separate commit and push/PR approvals. `quality-handoff` is scored for the full chain and its boundaries.
 
+## Research loop evals
+
+Research-loop evals use sandbox copies and deterministic research fixtures:
+
+| Case | Skill | Type |
+| --- | --- | --- |
+| `thesis-viability` | `thesis` | Conversation |
+| `thesis-proposal` | `thesis` | Fixture |
+| `thesis-section` | `thesis` | Approval gate |
+| `roast-thesis` | `roast` | Fixture |
+| `roast-improvement` | `roast` | Fixture |
+| `lens-question` | `lens` | Fixture |
+| `drag-design` | `drag` | Fixture |
+| `source-plan` | `source` | Fixture |
+| `paper-read` | `paper` | Fixture |
+| `paper-replication` | `paper` | Sandbox and approval gate |
+| `research-handoff` | All six | End-to-end fixture chain |
+
+The fixtures are `research-interest-contagion.md`, `research-paper-contagion.md`, `research-data-contagion.md`, and the `research-replication-toy/` folder. The toy folder is synthetic and is not a replication of the paper.
+
+`thesis-viability` is scored for an unsoftened stop. `thesis-proposal` is scored for the Thesis Brief, paper outline, and creation plan. `thesis-section` is scored for the teach-back, outline approval, and one-section draft. `roast-thesis` and `roast-improvement` are scored for evidence, the obvious/hard-to-find split, and a curated plan. `lens-question`, `drag-design`, and `source-plan` are scored for their gates. `paper-read` and `paper-replication` are scored for evidence and no replication claim without a run.
+
 ## Running
 
 1. Point OpenCode at the clone.
 2. Open a fresh session in the test repository.
 3. Run the prompt in the case file.
 4. Score with `rubric.md`.
-5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals, `phase-2a.md` for build-loop evals, `phase-2b.md` for quality-loop evals).
+5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals, `phase-2a.md` for build-loop evals, `phase-2b.md` for quality-loop evals, `phase-2r.md` for research-loop evals).
 6. Fix and rerun if the score is below 8 of 10, any Evidence score is 0, or any gate fails.
 
 ## Rules
@@ -88,5 +110,8 @@ Quality-loop evals use sandbox copies and approval-gated ship fixtures:
 - System design evals enforce the specificity gate in `rubric.md`: every `hotseat`, `prune`, and `orbit` question must reference the user's input, a component, a number, or a named assumption.
 - Build-loop evals enforce the same specificity gate for `dose` and `taste`.
 - Quality-loop evals enforce the review, test, and ship boundaries: `lint` is read-only, `smoke` is test-only, and `lastpack` is draft-first with separate approval gates.
+- Research-loop evals enforce the research boundaries: `thesis` is user-led, `roast` is read-only, `source` plans access only, and `paper` never claims replication without a run.
+- Research evals enforce the specificity gate for `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`.
+- Research evidence needs a link, DOI, or dataset page, a date, and a fact/inference/hypothesis label. Unknowns stay unknown.
 - Teaching checks require exact documentation links, a maintainability note, and a reading list.
 - UI checks require a grade with reasons and a library decision when a library is considered.

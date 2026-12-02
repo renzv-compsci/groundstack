@@ -40,6 +40,12 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `lint`: the Review Report, each finding with `path:line`, severity, evidence, impact, fix direction, the verdict, and what was not reviewed.
 - `smoke`: the Test Report, behavior under test, red output, production handoff, green output, focused suite, and gaps.
 - `lastpack`: the commit plan, file grouping, PR draft, pre-flight result, and the approval record.
+- `thesis`: the viability scorecard, verdict, Thesis Brief, outline, creation plan, section approval, and creation log.
+- `roast`: the restatement, attack surface, obvious/hard-to-find split, evidence, verdict, what survives, and the Improvement Plan.
+- `lens`: the restated interest, testable question, hypothesis, baseline, metrics, threats, sources, and confirmation.
+- `drag`: the design, sample, procedure, success/fail/stop conditions, cost, risks, and analysis.
+- `source`: sources, license, access, contacts, storage, privacy, quality, provenance, cost, and gaps.
+- `paper`: the citation, claims, method, data, results, limitations, replication plan or report, run evidence, and verdict.
 
 ## Quality loop gates
 
@@ -47,6 +53,13 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `smoke` is test-only. New or broken behavior needs a failing test first, and no test may be weakened, skipped, or deleted.
 - `lastpack` is draft-first. Commit approval, push/PR approval, and merge approval are separate.
 
+## Research loop gates
+
+- `thesis` is user-led. It never drafts a section without a teach-back and outline approval, and a proceed verdict is provisional until `roast`.
+- `roast` is read-only. It separates obvious from hard-to-find holes, and a fatal flaw is never softened.
+- `source` plans access only. It never downloads or purchases data without approval, and unknown access or license is a gap, not a pass.
+- `paper` never claims replication without a run. A toy proxy is not a replication of the paper.
+
 ## Specificity gate
 
-For `hotseat`, `prune`, `orbit`, `dose`, and `taste`, every question must reference the user's input, a specific component, a number, or a named assumption. If any question is generic, the case fails regardless of the score.
+For `hotseat`, `prune`, `orbit`, `dose`, `taste`, `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`, every question must reference the user's input, a specific component, a number, or a named assumption. If any question is generic, the case fails regardless of the score.
