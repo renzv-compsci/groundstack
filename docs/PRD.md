@@ -52,6 +52,8 @@ The research loop is:
 
 The agent layer adds four project-local subagents: `vision` for review, `guard` for verification, `style` for frontend work, and `custodian` for maintenance. The main session keeps approval and the next action.
 
+The template layer adds five starters: `base`, `python`, `rust`, `fullstack`, and `ml`. `base` is code-free for exploration. Recipes cover overlap between starters. Starters are starting points, not categories.
+
 The pack is installed into a project, not rebuilt inside it. Skills are the durable layer. Agents and templates are thin wrappers added only when they earn their place.
 
 ## Goals
@@ -78,6 +80,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - Research is user-led, red-teamed, and never invents evidence.
 - Commit and PR creation are draft-first.
 - PR template by default, CI only on approval.
+- Templates are starting points, not categories.
 - Agents and templates are thin wrappers.
 - Distribution is git-first.
 - 8/10 baseline, 9 strong, 10 excellent with calibration.
@@ -111,7 +114,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 | 2B. Quality loop | `lint`, `smoke`, `lastpack` | Reviewed, tested, drafted, shipped on approval |
 | 2R. Research loop | `thesis`, `roast`, `lens`, `drag`, `source`, `paper` | Thesis, red team, question, experiment, data plan, paper replication |
 | 3. Agents | `vision`, `guard`, `style`, `custodian` | Permissions enforced, context handoff works |
-| 4. Templates | Python, Rust, fullstack, ML | New repo in five minutes, PR template default, CI on approval |
+| 4. Templates | `base`, Python, Rust, fullstack, ML, recipes | New repo in five minutes, PR template default, CI on approval |
 | 5. Distribution | `skills` CLI, doctor, lockfile | One command installs, updates, and removes |
 | 6. CLI | `groundstack init`, `add`, `list`, `doctor` | Only if Phase 5 friction proves the need |
 
@@ -191,10 +194,15 @@ The Phase 2A, 2B, 2R, and 3 names are final.
 
 ## Phase 4 success criteria
 
-- Each template has an `AGENTS.md` seed, skeleton, commands, recommended skills, and a pull request template.
+- `base` exists and is code-free.
+- `python`, `rust`, `fullstack`, and `ml` starters exist and run.
+- Each starter has an `AGENTS.md` seed, README, commands, recommended skills, PR template, `.gitignore`, and `.env.example`.
+- Stack starters bundle the project-local agents; `style` appears only in `fullstack`.
+- Five recipes exist, and `python-api-react-ui`, `rust-app-ml-sidecar`, and `exploration-to-starter` are validated.
 - CI workflows are omitted by default and added only with approval.
 - No skill duplication, secrets, or local paths.
-- A new repository is ready in under five minutes.
+- `base` and the four starters are ready in under five minutes with a warm cache.
+- Each template has an eval at 8/10 or better.
 
 ## Phase 5 success criteria
 
