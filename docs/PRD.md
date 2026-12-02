@@ -43,10 +43,12 @@ The quality loop is:
 
 The research loop is:
 
-1. `frame` turns an interest into a testable question.
-2. `pilot` designs the smallest experiment.
-3. `data` plans data acquisition and access.
-4. `paper` reads and replicates a paper.
+1. `thesis` checks viability and creates the proposal and section drafts with the user in control.
+2. `roast` red-teams the thesis, separates obvious from hard-to-find holes, and plans the repair.
+3. `lens` turns the direction into a testable question.
+4. `drag` designs the smallest experiment.
+5. `source` plans data sources, access, license, privacy, and provenance.
+6. `paper` reads a paper and plans or runs a replication only with approval.
 
 The pack is installed into a project, not rebuilt inside it. Skills are the durable layer. Agents and templates are thin wrappers added only when they earn their place.
 
@@ -71,6 +73,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - Debug explains the cause before the fix and documents the lesson.
 - UI taste is design, grade, build, and library choice.
 - Tests include unit tests first.
+- Research is user-led, red-teamed, and never invents evidence.
 - Commit and PR creation are draft-first.
 - PR template by default, CI only on approval.
 - Agents and templates are thin wrappers.
@@ -104,13 +107,13 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 | 1D. System design | `orbit`, `prune`, `season`, evals | Design is scored, diagrammed, and planned |
 | 2A. Build loop | `dose`, `insomnia`, `midnight`, `taste` | Change planned, built, debugged, UI graded, verified |
 | 2B. Quality loop | `lint`, `smoke`, `lastpack` | Reviewed, tested, drafted, shipped on approval |
-| 2R. Research loop | `frame`, `pilot`, `data`, `paper` | Question, experiment, data plan, paper replication |
+| 2R. Research loop | `thesis`, `roast`, `lens`, `drag`, `source`, `paper` | Thesis, red team, question, experiment, data plan, paper replication |
 | 3. Agents | `critic`, `checker`, `stylist` | Permissions enforced, context handoff works |
 | 4. Templates | Python, Rust, fullstack, ML | New repo in five minutes, PR template default, CI on approval |
 | 5. Distribution | `skills` CLI, doctor, lockfile | One command installs, updates, and removes |
 | 6. CLI | `groundstack init`, `add`, `list`, `doctor` | Only if Phase 5 friction proves the need |
 
-The Phase 2A and 2B names are final. The Phase 2R and agent names remain working names.
+The Phase 2A, 2B, and 2R names are final. The agent names remain working names.
 
 ## Phase 1B success criteria
 
@@ -161,11 +164,14 @@ The Phase 2A and 2B names are final. The Phase 2R and agent names remain working
 
 ## Phase 2R success criteria
 
-- `frame` produces a testable question, hypothesis, baseline, metrics, and threats to validity.
-- `pilot` produces the smallest experiment with success, fail, and stop conditions, and cost.
-- `data` produces a data plan with sources, license, access, contacts, storage, and privacy.
+- `thesis` produces a viability scorecard and verdict, a Thesis Brief, a paper outline, and section drafts with user approval.
+- `thesis` never writes the whole thesis in one pass.
+- `roast` separates obvious holes from hard-to-find errors, gives a verdict, and produces a curated Improvement Plan without editing the thesis.
+- `lens` produces a testable question, hypothesis, baseline, metrics, threats to validity, and decision rule.
+- `drag` produces the smallest experiment with success, fail, and stop conditions, and cost.
+- `source` produces a data plan with sources, license, access, contacts, storage, privacy, and provenance.
 - `paper` produces a replication plan and does not claim replication without running it.
-- No invented sources or data.
+- No invented sources, data, licenses, contacts, or results.
 - Each skill has an eval at 8/10 or better.
 
 ## Phase 3 success criteria
