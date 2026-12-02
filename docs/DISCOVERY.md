@@ -25,6 +25,7 @@ The loop is invoked step by step:
 
 - Short path: `readback -> hotseat`. Use when you need clarity and a challenge, not external evidence.
 - Full path: `readback -> hotseat -> prospect`. Use when you are deciding whether to invest.
+- A validated research direction moves to `thesis`, not directly to `host`.
 
 ## Boundaries
 

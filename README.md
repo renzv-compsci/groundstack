@@ -2,7 +2,7 @@
 
 Groundstack is a personal skill pack for AI-assisted development. It runs discovery, designs the system, plans the build, builds and debugs, reviews and tests, then ships.
 
-Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the discovery loop. Phase 1C.1 makes every skill explicit-only. Phase 1D ships system design. Phase 2A ships the build loop. Phase 2B ships the quality loop.
+Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the discovery loop. Phase 1C.1 makes every skill explicit-only. Phase 1D ships system design. Phase 2A ships the build loop. Phase 2B ships the quality loop. Phase 2R ships the research loop.
 
 ## Skills
 
@@ -24,12 +24,18 @@ Phase 1A is foundation. Phase 1B ships the development loop. Phase 1C ships the 
 | `lint` | Review | Reviews a diff read-only with severity, `path:line`, and a verdict. |
 | `smoke` | Tests | Writes a failing test first, hands off the fix, then proves green. |
 | `lastpack` | Ship | Drafts a commit plan and PR, then creates them only on approval. |
+| `thesis` | Research creation | Checks viability, writes the Thesis Brief, and drafts one section at a time. |
+| `roast` | Red team | Attacks the thesis, separates obvious from hard-to-find holes, and plans the repair. |
+| `lens` | Question | Turns a research direction into a testable question with a baseline and decision rule. |
+| `drag` | Pilot | Designs the smallest experiment with success, fail, and stop conditions. |
+| `source` | Data | Plans sources, license, access, storage, privacy, and provenance. |
+| `paper` | Replication | Reads a paper and plans or runs a replication only with approval. |
 
-`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check. `orbit` waits for your draft. `prune` owns the diagrams. `season` never creates issues without approval. `dose` never writes code. `insomnia` never touches UI. `taste` never touches backend. `lint` never edits. `smoke` never edits production code. `lastpack` never commits, pushes, opens a PR, or merges without the matching approval.
+`host` does not do the work. `probe` never edits. `proof` never hides a failed or skipped check. `orbit` waits for your draft. `prune` owns the diagrams. `season` never creates issues without approval. `dose` never writes code. `insomnia` never touches UI. `taste` never touches backend. `lint` never edits. `smoke` never edits production code. `lastpack` never commits, pushes, opens a PR, or merges without the matching approval. `thesis` is not autonomous. `roast` never edits. `source` never acquires data without approval. `paper` never claims replication without a run.
 
 ## Invocation
 
-All skills are explicit. Use `@host`, `@probe`, `@proof`, `@readback`, `@hotseat`, `@prospect`, `@orbit`, `@prune`, `@season`, `@dose`, `@insomnia`, `@midnight`, `@taste`, `@lint`, `@smoke`, or `@lastpack`. The model will not auto-select a skill.
+All skills are explicit. Use `@host`, `@probe`, `@proof`, `@readback`, `@hotseat`, `@prospect`, `@orbit`, `@prune`, `@season`, `@dose`, `@insomnia`, `@midnight`, `@taste`, `@lint`, `@smoke`, `@lastpack`, `@thesis`, `@roast`, `@lens`, `@drag`, `@source`, or `@paper`. The model will not auto-select a skill.
 
 ## Discovery
 
@@ -66,6 +72,14 @@ The quality loop runs after the build loop and before shipping. Read [docs/QUALI
 @lint -> @smoke -> @proof -> @lastpack
 ```
 
+## Research loop
+
+The research loop turns an approved direction into a thesis, attacks it, and runs the research steps. Read [docs/RESEARCH_LOOP.md](docs/RESEARCH_LOOP.md) for the full guide.
+
+```text
+@thesis -> @roast -> @thesis -> @lens -> @drag -> @source -> @paper -> @roast
+```
+
 ## Status
 
 | Phase | Scope | State |
@@ -78,12 +92,12 @@ The quality loop runs after the build loop and before shipping. Read [docs/QUALI
 | 1D | System design: `orbit`, `prune`, `season`, evals | Merged |
 | 2A | Build loop: `dose`, `insomnia`, `midnight`, `taste`, evals | Merged |
 | 2B | Quality loop: `lint`, `smoke`, `lastpack`, evals | This change |
-| 2R | Research loop: `frame`, `pilot`, `data`, `paper` | Later |
+| 2R | Research loop: `thesis`, `roast`, `lens`, `drag`, `source`, `paper`, evals | This change |
 | 3–6 | Agents, templates, distribution, CLI | Later |
 
 ## Quick start
 
-Phase 2B ships the quality loop, Phase 2A ships the build loop, Phase 1D ships system design, Phase 1C ships discovery, and Phase 1B ships the development loop. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+Phase 2R ships the research loop, Phase 2B ships the quality loop, Phase 2A ships the build loop, Phase 1D ships system design, Phase 1C ships discovery, and Phase 1B ships the development loop. Use the clone-based setup or the per-project install in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Documentation
 
@@ -97,6 +111,7 @@ Phase 2B ships the quality loop, Phase 2A ships the build loop, Phase 1D ships s
 | [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md) | The system design loop and its artifacts |
 | [docs/BUILD_LOOP.md](docs/BUILD_LOOP.md) | The build loop and its artifacts |
 | [docs/QUALITY_LOOP.md](docs/QUALITY_LOOP.md) | The quality loop and its artifacts |
+| [docs/RESEARCH_LOOP.md](docs/RESEARCH_LOOP.md) | The research loop and its artifacts |
 | [docs/decisions/](docs/decisions/) | Decision notes and rationale |
 | [evals/README.md](evals/README.md) | Eval cases, rubric, and manual results |
 | [evals/results/2026-11-29.md](evals/results/2026-11-29.md) | Phase 1B eval results |
@@ -104,6 +119,7 @@ Phase 2B ships the quality loop, Phase 2A ships the build loop, Phase 1D ships s
 | [evals/results/phase-1d.md](evals/results/phase-1d.md) | Phase 1C.1 and 1D eval results |
 | [evals/results/phase-2a.md](evals/results/phase-2a.md) | Phase 2A eval results |
 | [evals/results/phase-2b.md](evals/results/phase-2b.md) | Phase 2B eval results |
+| [evals/results/phase-2r.md](evals/results/phase-2r.md) | Phase 2R eval results |
 | [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) | Generated decision graph report |
 | [AGENTS.md](AGENTS.md) | Rules for agents working in this repository |
 
@@ -136,7 +152,13 @@ groundstack/
 │  ├─ taste/SKILL.md
 │  ├─ lint/SKILL.md
 │  ├─ smoke/SKILL.md
-│  └─ lastpack/SKILL.md
+│  ├─ lastpack/SKILL.md
+│  ├─ thesis/SKILL.md
+│  ├─ roast/SKILL.md
+│  ├─ lens/SKILL.md
+│  ├─ drag/SKILL.md
+│  ├─ source/SKILL.md
+│  └─ paper/SKILL.md
 ├─ evals/
 │  ├─ README.md
 │  ├─ rubric.md
@@ -155,6 +177,7 @@ groundstack/
    ├─ SYSTEM_DESIGN.md
    ├─ BUILD_LOOP.md
    ├─ QUALITY_LOOP.md
+   ├─ RESEARCH_LOOP.md
    └─ decisions/
       ├─ product.md
       ├─ distribution.md
@@ -162,7 +185,8 @@ groundstack/
       ├─ discovery.md
       ├─ system-design.md
       ├─ build-loop.md
-      └─ quality-loop.md
+      ├─ quality-loop.md
+      └─ research-loop.md
 ```
 
 ## License
