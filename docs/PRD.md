@@ -37,9 +37,9 @@ The build loop runs after routing:
 
 The quality loop is:
 
-1. `roast` reviews the diff.
-2. `sip` writes unit, integration, and end-to-end tests.
-3. `drop` drafts commits and pull requests, and creates them only with approval.
+1. `lint` reviews the diff read-only and reports findings with `path:line`.
+2. `smoke` writes unit, integration, and end-to-end tests, starting with a failing test.
+3. `lastpack` drafts a commit plan and pull request, and creates them only with approval.
 
 The research loop is:
 
@@ -103,14 +103,14 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 | 1C.1. Explicit-only | Every skill is explicit-only | No surprise activation |
 | 1D. System design | `orbit`, `prune`, `season`, evals | Design is scored, diagrammed, and planned |
 | 2A. Build loop | `dose`, `insomnia`, `midnight`, `taste` | Change planned, built, debugged, UI graded, verified |
-| 2B. Quality loop | `roast`, `sip`, `drop` | Reviewed, tested, drafted, shipped on approval |
+| 2B. Quality loop | `lint`, `smoke`, `lastpack` | Reviewed, tested, drafted, shipped on approval |
 | 2R. Research loop | `frame`, `pilot`, `data`, `paper` | Question, experiment, data plan, paper replication |
 | 3. Agents | `critic`, `checker`, `stylist` | Permissions enforced, context handoff works |
 | 4. Templates | Python, Rust, fullstack, ML | New repo in five minutes, PR template default, CI on approval |
 | 5. Distribution | `skills` CLI, doctor, lockfile | One command installs, updates, and removes |
 | 6. CLI | `groundstack init`, `add`, `list`, `doctor` | Only if Phase 5 friction proves the need |
 
-The Phase 2A names are final. The Phase 2B, 2R, and agent names remain working names.
+The Phase 2A and 2B names are final. The Phase 2R and agent names remain working names.
 
 ## Phase 1B success criteria
 
@@ -154,9 +154,9 @@ The Phase 2A names are final. The Phase 2B, 2R, and agent names remain working n
 
 ## Phase 2B success criteria
 
-- `roast` reports correctness, regressions, scope creep, and missing tests with `path:line`.
-- `sip` writes a failing test first, then a passing one, across unit, integration, and end-to-end levels as relevant.
-- `drop` drafts commits and pull requests by default and creates them only with explicit approval.
+- `lint` reports correctness, regressions, scope creep, missing tests, and security with `path:line`, and stays read-only.
+- `smoke` writes a failing test first, then a passing one, across unit, integration, and end-to-end levels as relevant, and never edits production code.
+- `lastpack` drafts a commit plan and pull request by default and creates commits, push, PR, or merge only with the matching explicit approval.
 - Each skill has an eval at 8/10 or better.
 
 ## Phase 2R success criteria

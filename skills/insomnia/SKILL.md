@@ -119,9 +119,9 @@ Link to the exact official documentation for the libraries and APIs used.
 ## Constraints
 
 - No investigation. That is `probe`.
-- No review. That is `roast`.
+- No review. That is `lint`.
 - No verification claims. That is `proof`.
-- No ship. That is `drop`.
+- No ship. That is `lastpack`.
 - No new dependency without approval.
 - Do not introduce an unexplained pattern, library, or API.
 - Prefer official, version-specific docs.

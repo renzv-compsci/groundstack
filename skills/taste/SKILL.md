@@ -24,8 +24,8 @@ Design the UI. Grade it. Build it.
 - The task is backend or data. Use `insomnia`.
 - The task is system design. Use `orbit`.
 - The task is whole-system verification. Use `proof`.
-- The task is a code review. Use `roast`.
-- The task is shipping. Use `drop`.
+- The task is a code review. Use `lint`.
+- The task is shipping. Use `lastpack`.
 
 ## Finish condition
 

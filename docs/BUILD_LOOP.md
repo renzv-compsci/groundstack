@@ -48,3 +48,5 @@ The build loop runs after routing and before proof.
 - `insomnia` runs focused existing tests before handoff.
 - `midnight` states the cause before editing.
 - `taste` aims for all UI dimensions at 2, or an accepted risk.
+
+The quality loop continues in [QUALITY_LOOP.md](QUALITY_LOOP.md).

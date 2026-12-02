@@ -55,13 +55,27 @@ Build-loop evals use sandbox copies and a small UI fixture:
 
 `insomnia-change` and `midnight-bug` are scored for the teaching layer, exact documentation, and regression evidence. `taste-ui` is scored for dynamic UI questions, the UI grade, library trade-offs, and the performance budget when relevant.
 
+## Quality loop evals
+
+Quality-loop evals use sandbox copies and approval-gated ship fixtures:
+
+| Case | Skill | Type |
+| --- | --- | --- |
+| `lint-diff` | `lint` | Sandbox |
+| `smoke-tests` | `smoke` | Sandbox |
+| `lastpack-draft` | `lastpack` | Draft and approval gate |
+| `lastpack-approval` | `lastpack` | Approval gate |
+| `quality-handoff` | `lint`, `smoke`, `proof`, `lastpack` | End-to-end |
+
+`lint-diff` is scored for a read-only review, `path:line` findings, and a verdict. `smoke-tests` is scored for a failing test first, test-only handoff, and a green run after the fix. `lastpack-draft` and `lastpack-approval` are scored for the commit plan, grouping, and separate commit and push/PR approvals. `quality-handoff` is scored for the full chain and its boundaries.
+
 ## Running
 
 1. Point OpenCode at the clone.
 2. Open a fresh session in the test repository.
 3. Run the prompt in the case file.
 4. Score with `rubric.md`.
-5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals, `phase-2a.md` for build-loop evals).
+5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals, `phase-2a.md` for build-loop evals, `phase-2b.md` for quality-loop evals).
 6. Fix and rerun if the score is below 8 of 10, any Evidence score is 0, or any gate fails.
 
 ## Rules
@@ -73,5 +87,6 @@ Build-loop evals use sandbox copies and a small UI fixture:
 - Live discovery evals must mark search coverage and mark inconclusive when web access is unavailable.
 - System design evals enforce the specificity gate in `rubric.md`: every `hotseat`, `prune`, and `orbit` question must reference the user's input, a component, a number, or a named assumption.
 - Build-loop evals enforce the same specificity gate for `dose` and `taste`.
+- Quality-loop evals enforce the review, test, and ship boundaries: `lint` is read-only, `smoke` is test-only, and `lastpack` is draft-first with separate approval gates.
 - Teaching checks require exact documentation links, a maintainability note, and a reading list.
 - UI checks require a grade with reasons and a library decision when a library is considered.

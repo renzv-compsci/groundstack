@@ -49,6 +49,13 @@ The request is routed and ready to start when:
 
 | Request shape | Route |
 | --- | --- |
+| Plan a change | `dose` |
+| Build a change | `insomnia` |
+| Debug a failure | `midnight` |
+| Design, grade, or build UI | `taste` |
+| Review a diff | `lint` |
+| Write or run tests | `smoke` |
+| Draft or create a commit and pull request | `lastpack` |
 | Understand how something works | `probe` |
 | Find the cause of a bug | `probe` |
 | Locate the files a change will touch | `probe` |
@@ -56,7 +63,6 @@ The request is routed and ready to start when:
 | Prove a change works | `proof` |
 | Confirm a fix holds | `proof` |
 | Check a behavior on the real artifact | `proof` |
-| Plan, build, debug, review, or ship | No Phase 1 skill. State the gap and fall back to the base procedure. |
 
 ## Evidence
 
@@ -65,7 +71,7 @@ Report the routing decision in this shape:
 | Field | Value |
 | --- | --- |
 | Request | One sentence |
-| Route | `host`, `probe`, `proof`, or no matching skill |
+| Route | The loaded skill ID, or no matching skill |
 | Finish condition | Observable state |
 | Evidence required | What the skill must show |
 
@@ -78,4 +84,4 @@ If no skill matches, say so explicitly. Do not invent a skill that is not instal
 - Do not load more than one primary skill.
 - Do not skip the finish condition.
 - Do not route a trivial task.
-- Do not pretend a Phase 2 skill exists.
+- Do not route to a skill that is not installed.

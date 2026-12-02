@@ -91,11 +91,26 @@ Phase 2A adds:
 - `midnight-bug`: cause before fix with documentation and a regression check.
 - `taste-ui`: dynamic UI questions, grade, library decision, and a small frontend change.
 
+Phase 2B adds:
+
+- `lint-diff`: read-only review with `path:line`, missing test, and a verdict.
+- `smoke-tests`: failing test first, test-only handoff, green after the fix.
+- `lastpack-draft`: commit plan and PR draft with no side effects.
+- `lastpack-approval`: separate commit and push/PR approvals.
+- `quality-handoff`: end-to-end `lint -> smoke -> proof -> lastpack`.
+
+### Quality loop contract
+
+- `lint` is read-only. Findings use `path:line`, severity, evidence, impact, and a verdict.
+- `smoke` is test-only. It writes a failing test first and never weakens, skips, or deletes a test.
+- `lastpack` drafts a commit plan first. Commit, push/PR, and merge approvals are separate.
+- `proof` is the gate before `lastpack`. The second proof covers the tests added by `smoke`.
+
 All skills are explicit-only. A skill that uses web access must state what to do when access is unavailable. `hotseat` must name at least one serious issue. `prospect` must apply the verdict rules and must not soften a drop. Skills that create side effects must state the approval gate in the body.
 
 Evals are development fixtures. They are not installed into consuming projects and they are not defaults.
 
-Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 8 out of 10, with no zero on evidence. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Rerun below 8, on zero Evidence, or on any gate failure. Test in a real repository where the skill applies, or in a sandbox copy for build-loop skills.
+Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 8 out of 10, with no zero on evidence. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Rerun below 8, on zero Evidence, or on any gate failure. Test in a real repository where the skill applies, or in a sandbox copy for build-loop and quality-loop skills.
 
 ## Dynamic questioning
 

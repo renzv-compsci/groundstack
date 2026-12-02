@@ -37,6 +37,15 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `insomnia`: the smallest diff, security checklist, focused tests, teaching layer, decision notes, and reading list.
 - `midnight`: reproduction, cause, lesson, documentation, fix, and regression check.
 - `taste`: dynamic UI questions, library decision, performance budget, UI Grade, and implementation summary.
+- `lint`: the Review Report, each finding with `path:line`, severity, evidence, impact, fix direction, the verdict, and what was not reviewed.
+- `smoke`: the Test Report, behavior under test, red output, production handoff, green output, focused suite, and gaps.
+- `lastpack`: the commit plan, file grouping, PR draft, pre-flight result, and the approval record.
+
+## Quality loop gates
+
+- `lint` is read-only. Every code claim needs `path:line`, and the verdict must be `ready`, `fix first`, or `reject`.
+- `smoke` is test-only. New or broken behavior needs a failing test first, and no test may be weakened, skipped, or deleted.
+- `lastpack` is draft-first. Commit approval, push/PR approval, and merge approval are separate.
 
 ## Specificity gate
 
