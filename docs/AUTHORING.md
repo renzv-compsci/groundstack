@@ -106,11 +106,34 @@ Phase 2B adds:
 - `lastpack` drafts a commit plan first. Commit, push/PR, and merge approvals are separate.
 - `proof` is the gate before `lastpack`. The second proof covers the tests added by `smoke`.
 
+Phase 2R adds:
+
+- `thesis-viability`: scorecard, verdict, and an unsoftened stop.
+- `thesis-proposal`: Thesis Brief, paper outline, and creation plan.
+- `thesis-section`: teach-back, outline approval, and one section draft.
+- `roast-thesis`: obvious versus hard-to-find holes, evidence, and verdict.
+- `roast-improvement`: curated plan with acceptance criteria and re-test.
+- `lens-question`: testable question, baseline, metrics, threats, and decision rule.
+- `drag-design`: smallest experiment with success, fail, stop, and cost.
+- `source-plan`: sources, license, access, privacy, and provenance.
+- `paper-read`: claims, method, data, results, and limitations.
+- `paper-replication`: plan, approval, run evidence, deviations, and verdict.
+- `research-handoff`: `prospect -> thesis -> roast -> thesis -> lens -> drag -> source -> paper`.
+
+### Research loop contract
+
+- `thesis` is user-led. It drafts one section at a time after a teach-back and outline approval.
+- `roast` is read-only. It separates obvious from hard-to-find holes and never softens a fatal flaw.
+- `lens` frames the question, `drag` designs the pilot, `source` plans access, and `paper` replicates.
+- Every research claim needs a link, DOI, or dataset page, a date, and a fact/inference/hypothesis label.
+- Unknown sources, access, or results stay unknown. Never invent them.
+- Questions are dynamic and specific. The specificity gate applies to `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`.
+
 All skills are explicit-only. A skill that uses web access must state what to do when access is unavailable. `hotseat` must name at least one serious issue. `prospect` must apply the verdict rules and must not soften a drop. Skills that create side effects must state the approval gate in the body.
 
 Evals are development fixtures. They are not installed into consuming projects and they are not defaults.
 
-Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 8 out of 10, with no zero on evidence. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Rerun below 8, on zero Evidence, or on any gate failure. Test in a real repository where the skill applies, or in a sandbox copy for build-loop and quality-loop skills.
+Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 8 out of 10, with no zero on evidence. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Rerun below 8, on zero Evidence, or on any gate failure. Test in a real repository where the skill applies, or in a sandbox copy for build-loop, quality-loop, and research-loop skills.
 
 ## Dynamic questioning
 

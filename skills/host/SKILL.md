@@ -56,6 +56,12 @@ The request is routed and ready to start when:
 | Review a diff | `lint` |
 | Write or run tests | `smoke` |
 | Draft or create a commit and pull request | `lastpack` |
+| Check thesis viability, write a proposal, or draft a section | `thesis` |
+| Red-team a thesis or research argument | `roast` |
+| Frame a testable research question | `lens` |
+| Design a research pilot | `drag` |
+| Plan data access, license, or privacy | `source` |
+| Read or replicate a paper | `paper` |
 | Understand how something works | `probe` |
 | Find the cause of a bug | `probe` |
 | Locate the files a change will touch | `probe` |
