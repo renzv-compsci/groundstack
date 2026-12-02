@@ -13,15 +13,17 @@ Instructions for agents working in the Groundstack repository.
 7. [docs/RESEARCH_LOOP.md](docs/RESEARCH_LOOP.md)
 8. [docs/AGENT_LAYER.md](docs/AGENT_LAYER.md)
 9. [docs/TEMPLATES.md](docs/TEMPLATES.md)
-10. [docs/AUTHORING.md](docs/AUTHORING.md)
-11. [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
-12. [docs/decisions/](docs/decisions/)
+10. [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md)
+11. [docs/CLI.md](docs/CLI.md)
+12. [docs/AUTHORING.md](docs/AUTHORING.md)
+13. [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
+14. [docs/decisions/](docs/decisions/)
 
 ## Scope
 
-Phase 1A is foundation. Phase 1B adds `host`, `probe`, and `proof`. Phase 1C adds `readback`, `hotseat`, and `prospect`, plus evals. Phase 1C.1 makes every skill explicit-only. Phase 1D adds `orbit`, `prune`, and `season`, plus evals. Phase 2A adds `dose`, `insomnia`, `midnight`, and `taste`, plus evals. Phase 2B adds `lint`, `smoke`, and `lastpack`, plus evals. Phase 2R adds `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`, plus evals. Phase 3 adds `vision`, `guard`, `style`, and `custodian`, plus `insomnia` Pair mode and evals. Phase 4 adds `base`, `python`, `rust`, `fullstack`, and `ml` starters, plus recipes and evals.
+Phase 1A is foundation. Phase 1B adds `groundstack`, `probe`, and `proof`. Phase 1C adds `readback`, `hotseat`, and `prospect`, plus evals. Phase 1C.1 makes every skill explicit-only. Phase 1D adds `orbit`, `prune`, and `season`, plus evals. Phase 2A adds `dose`, `insomnia`, `midnight`, and `taste`, plus evals. Phase 2B adds `lint`, `smoke`, and `lastpack`, plus evals. Phase 2R adds `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`, plus evals. Phase 3 adds `vision`, `guard`, `style`, and `custodian`, plus `insomnia` Pair mode and evals. Phase 4 adds `base`, `python`, `rust`, `fullstack`, and `ml` starters, plus recipes and evals. Phase 5 adds distribution, `doctor`, and the private `groundstack` CLI.
 
-Do not add agents, templates, a CLI, or an npm package without explicit approval. Do not add broad domain skills such as "backend" or "Python". Skills are procedures.
+Do not add a second installer, a second lockfile, or a public publish without explicit approval. Do not add broad domain skills such as "backend" or "Python". Skills are procedures.
 
 ## Rules
 
@@ -36,9 +38,12 @@ Do not add agents, templates, a CLI, or an npm package without explicit approval
 - The main session asks before launching an agent unless the user named the agent. The skill fallback is always documented.
 - Templates are starting points, not categories. Start with the starter that covers the riskiest part and add recipes for the rest.
 - No template copies a skill procedure, adds CI by default, or commits secrets or local paths.
+- `groundstack` is the front-door router. `doctor` is read-only.
+- One engine: the `skills` CLI. One lockfile: `skills-lock.json`. The CLI delegates and does not reimplement the engine.
+- The CLI copies one starter, never dumps every template, and never publishes without approval.
 - All skills are explicit-only. Do not auto-load a skill.
 - Never edit an installed copy. Install and update per [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
-- Test development skill changes in `oops` and `us-ph-behavioral-contagion` where the skill applies. Test build-loop, quality-loop, research-loop, discovery, and system design skills with sandbox or fixture evals. Test agent permissions in sandbox copies. Validate templates in temp copies.
+- Test development skill changes in `oops` and `us-ph-behavioral-contagion` where the skill applies. Test build-loop, quality-loop, research-loop, discovery, and system design skills with sandbox or fixture evals. Test agent permissions in sandbox copies. Validate templates in temp copies. Validate CLI and doctor flows in temp projects.
 - Test repositories are read-only.
 - Keep one job per document. Link to another doc instead of repeating it.
 - Update the relevant doc and the decision notes in [docs/decisions/](docs/decisions/) in the same change.
@@ -53,15 +58,18 @@ Do not add agents, templates, a CLI, or an npm package without explicit approval
 - A skill change has an eval case and was tested at the right layer: a real repository for development skills where applicable, a sandbox for build-loop, quality-loop, and research-loop skills, and a fixture or live run for discovery and system design skills.
 - An agent change has a permission eval, a handoff eval, and a fallback eval in a sandbox copy.
 - A template change is validated in a clean temp copy with its setup, test, lint, and build commands.
+- A CLI or doctor change is validated with `node bin/groundstack.mjs`, a temp project, and a non-interactive command path.
 - `git diff --check` is clean.
 - No secrets or local paths are staged. Commit only `graphify-out/GRAPH_REPORT.md` and `graphify-out/graph.json` from the graph output.
 
 ## Commands
 
-Phase 2A, 2B, 2R, 3, and 4 use sandbox and fixture evals in `evals/`. The decision graph is refreshed with the graphify skill.
+Phase 2A, 2B, 2R, 3, 4, and 5 use sandbox and fixture evals in `evals/`. The decision graph is refreshed with the graphify skill.
 
 ```sh
 git status
 git diff --check
 git diff --stat
+node bin/groundstack.mjs version
+node bin/groundstack.mjs doctor
 ```
