@@ -34,6 +34,8 @@ Skills must not:
 - **Agents.** OpenCode and Claude Code use Markdown. Codex uses TOML. Keep the procedure in a skill and wrap it in a thin agent only when permissions or model choice justify it. Phase 3 ships four project-local OpenCode agents in `.opencode/agents/`: `vision`, `guard`, `style`, and `custodian`.
 - **Config.** OpenCode reads its config file (`opencode.jsonc` or `opencode.json`) and the `skills` array. Claude Code and Codex have their own config. Do not put host config in a skill.
 - **Templates.** Starters are plain project folders. The code, README, PR template, and AGENTS.md seed are host-agnostic. The bundled agent files are OpenCode-native; if another host does not support them, keep the files and use the skill fallback.
+- **Router.** The front-door router is `groundstack`. Historical docs and eval results may say `host`; current docs use `@groundstack`.
+- **CLI and doctor.** The CLI and doctor are Node tools, not host-specific skills. They use `skills-lock.json` and the `skills` engine. If the CLI is unavailable, use `npx skills` directly.
 - **Discovery.** OpenCode treats the directory path as the skill ID and `name` as a label. Keep them identical anyway.
 
 ## Known gaps
@@ -49,5 +51,6 @@ Skills must not:
 - No subagents: the main session uses `@lint`, `@proof`, `@taste`, or `@smoke` directly.
 - No agent installed: the main session uses the matching skill.
 - No bundled agents: keep the starter files and use the skill fallback.
+- No CLI: use `npx skills` and `node skills/doctor/scripts/doctor.mjs` directly.
 - No shell: `proof` marks the verdict incomplete and lists the missing check.
 - No file search: `probe` asks for paths or narrows with file reads.

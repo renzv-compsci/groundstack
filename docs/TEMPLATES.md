@@ -11,7 +11,7 @@ base + starters + recipes
 - `base` is the code-free exploration starter.
 - `python`, `rust`, `fullstack`, and `ml` are working starters.
 - Recipes explain how to combine starters.
-- There is no generator and no CLI.
+- There is no generator. The Phase 5 CLI copies a starter; it does not compose one.
 
 ## Starters
 
@@ -95,7 +95,7 @@ Recipes are guides, not generators. They say what to copy, what to merge, and ho
 | 0–1 | Copy the starter and rename the project |
 | 1–3 | Install dependencies |
 | 3–4 | Run tests, lint, and build |
-| 4–5 | Open `AGENTS.md`, install Groundstack skills, start with `@host` |
+| 4–5 | Open `AGENTS.md`, install Groundstack skills, start with `@groundstack` |
 
 Assumptions: warm package cache, no CI, no deployment, no external database, standard laptop. Hybrid recipes are measured separately.
 

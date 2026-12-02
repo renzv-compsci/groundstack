@@ -24,7 +24,7 @@ The system design loop runs after discovery:
 
 The development loop is:
 
-1. `host` routes the request and states the finish condition.
+1. `groundstack` routes the request and states the finish condition.
 2. `probe` investigates the code read-only and reports evidence.
 3. `proof` verifies the change on the real artifact and reports pass, fail, or inconclusive.
 
@@ -54,6 +54,8 @@ The agent layer adds four project-local subagents: `vision` for review, `guard` 
 
 The template layer adds five starters: `base`, `python`, `rust`, `fullstack`, and `ml`. `base` is code-free for exploration. Recipes cover overlap between starters. Starters are starting points, not categories.
 
+The distribution layer uses the `skills` CLI as the only engine and `skills-lock.json` as the only lockfile. The `groundstack` CLI wraps starters, agents, doctor, and the engine. The router is `groundstack`, not `host`. The package is private first; public publish is deferred.
+
 The pack is installed into a project, not rebuilt inside it. Skills are the durable layer. Agents and templates are thin wrappers added only when they earn their place.
 
 ## Goals
@@ -81,6 +83,8 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - Commit and PR creation are draft-first.
 - PR template by default, CI only on approval.
 - Templates are starting points, not categories.
+- One engine and one lockfile.
+- Private first; public publish only with approval.
 - Agents and templates are thin wrappers.
 - Distribution is git-first.
 - 8/10 baseline, 9 strong, 10 excellent with calibration.
@@ -95,7 +99,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - Impose one architecture on every project.
 - Add broad domain skills.
 - Ship agents, templates, or a CLI before their phase.
-- Publish an npm package before Phase 5.
+- Publish an npm package without explicit approval.
 - Support every host before the core loops are proven.
 - Add CI/CD to templates without approval.
 - Create commits or pull requests without approval.
@@ -106,7 +110,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 | --- | --- | --- |
 | 0. Decisions | License, names, test repos, root `AGENTS.md`, commit style | No ambiguity |
 | 1A. Foundation | Docs, rules, license, decision graph, repository hygiene | A new reader understands the repo |
-| 1B. Development loop | `host`, `probe`, `proof`, evals | Works in two real repositories |
+| 1B. Development loop | `groundstack`, `probe`, `proof`, evals | Works in two real repositories |
 | 1C. Discovery | `readback`, `hotseat`, `prospect`, evals | Idea is aligned, challenged, and evidence-backed |
 | 1C.1. Explicit-only | Every skill is explicit-only | No surprise activation |
 | 1D. System design | `orbit`, `prune`, `season`, evals | Design is scored, diagrammed, and planned |
@@ -115,10 +119,9 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 | 2R. Research loop | `thesis`, `roast`, `lens`, `drag`, `source`, `paper` | Thesis, red team, question, experiment, data plan, paper replication |
 | 3. Agents | `vision`, `guard`, `style`, `custodian` | Permissions enforced, context handoff works |
 | 4. Templates | `base`, Python, Rust, fullstack, ML, recipes | New repo in five minutes, PR template default, CI on approval |
-| 5. Distribution | `skills` CLI, doctor, lockfile | One command installs, updates, and removes |
-| 6. CLI | `groundstack init`, `add`, `list`, `doctor` | Only if Phase 5 friction proves the need |
+| 5–6. Distribution and CLI | `skills` engine, lockfile, doctor, `groundstack` CLI, welcome page | One private CLI installs, updates, diagnoses, and starts projects |
 
-The Phase 2A, 2B, 2R, and 3 names are final.
+The Phase 2A, 2B, 2R, 3, 4, and 5–6 names are final.
 
 ## Phase 1B success criteria
 
@@ -204,15 +207,17 @@ The Phase 2A, 2B, 2R, and 3 names are final.
 - `base` and the four starters are ready in under five minutes with a warm cache.
 - Each template has an eval at 8/10 or better.
 
-## Phase 5 success criteria
+## Phase 5–6 success criteria
 
+- `@groundstack` is the router and no current `@host` references remain.
+- Node is 22.20 or later.
 - `npx skills add` works with the private repository.
-- `doctor` checks Node, skill paths, duplicates, lockfile, and Windows symlinks.
-- Install, update, and remove work without manual copying.
+- `skills-lock.json` restores, updates, and pins.
 - Version pinning and the Windows copy fallback are tested.
-
-## Phase 6 success criteria
-
-- The CLI is justified by repeated manual steps.
-- It does not replace the skills.
-- npm publish remains optional.
+- `doctor` checks Node, skills, duplicates, lockfile, links, agents, and templates.
+- `groundstack init/add/agents/template/update/remove/list/check/install/doctor/version/help` work.
+- The approved wordmark prints exactly, and the Cursor theme is the default.
+- `--no-banner` and `--quiet` work.
+- No portrait, coffee art, runtime logo rendering, second installer, or second lockfile.
+- No public npm publish without approval.
+- Evals, docs, decisions, and graph are updated.

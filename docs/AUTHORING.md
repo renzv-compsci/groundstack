@@ -31,7 +31,7 @@ disable-model-invocation: true
 
 ## Invocation
 
-All Groundstack skills are explicit-only. Every `SKILL.md` sets `disable-model-invocation: true`. The user invokes a skill by ID, such as `@host` or `@probe`. The model must not auto-select a skill.
+All Groundstack skills are explicit-only. Every `SKILL.md` sets `disable-model-invocation: true`. The user invokes a skill by ID, such as `@groundstack` or `@probe`. The model must not auto-select a skill.
 
 ## Body contract
 
@@ -63,7 +63,7 @@ Separate facts from inferences. A hypothesis is not evidence.
 
 Every skill needs one eval case. Phase 1B uses:
 
-- `route-oops`: `host` routes one prompt to `probe` and one to `proof`.
+- `route-oops`: `groundstack` routes one prompt to `probe` and one to `proof`.
 - `investigate-oops`: how timer state flows from the Rust backend to the React frontend.
 - `verify-oops`: the chime utility computes the next chime at the configured interval.
 - `verify-contagion`: the MinHash dedup handles empty input without raising.
@@ -98,6 +98,13 @@ Phase 2B adds:
 - `lastpack-draft`: commit plan and PR draft with no side effects.
 - `lastpack-approval`: separate commit and push/PR approvals.
 - `quality-handoff`: end-to-end `lint -> smoke -> proof -> lastpack`.
+
+Phase 5 adds:
+
+- `router-rename`: `@groundstack` works and no current `@host` references remain.
+- `doctor-clean` and `doctor-failures`: read-only health checks and clear failures.
+- `distribution-*`: add, update, remove, restore, pin, Windows copy, and private auth.
+- `cli-*`: init, add, agents, template, update/remove, doctor, wordmark, theme, no-banner, quiet, help, version, and safety.
 
 ### Quality loop contract
 

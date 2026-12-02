@@ -10,7 +10,7 @@ Do not force a project into a label. Start with the starter that covers the risk
 
 ## Manual copy, no generator
 
-There is no CLI, no composition engine, and no template for every combination. Copying and following a recipe keeps the result understandable and editable.
+There is no generator, no composition engine, and no template for every combination. The Phase 5 CLI copies a starter; it does not compose one. Copying and following a recipe keeps the result understandable and editable.
 
 ## Stack choices
 
