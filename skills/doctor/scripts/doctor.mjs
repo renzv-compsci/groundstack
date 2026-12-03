@@ -119,7 +119,7 @@ if (!fs.existsSync(lockPath)) {
   warn("skills-lock.json missing");
 } else {
   try {
-    const lock = JSON.parse(fs.readFileSync(lockPath, "utf8"));
+    const lock = JSON.parse(fs.readFileSync(lockPath, "utf8").replace(/^\uFEFF/, ""));
     const version = lock.version ?? lock.lockfileVersion;
     if (version === undefined) {
       warn("skills-lock.json has no version");
@@ -151,6 +151,40 @@ if (!fs.existsSync(lockPath)) {
     }
   } catch (error) {
     fail(`skills-lock.json invalid: ${error.message}`);
+  }
+}
+
+const profilePath = path.join(root, ".groundstack", "profile.json");
+if (fs.existsSync(profilePath)) {
+  try {
+    const profile = JSON.parse(fs.readFileSync(profilePath, "utf8").replace(/^\uFEFF/, ""));
+    if (profile.version !== 1) {
+      fail(`.groundstack/profile.json version ${profile.version ?? "missing"} is not 1`);
+    } else {
+      const profileSkills = Array.isArray(profile.skills)
+        ? profile.skills.filter((name) => typeof name === "string" && name.length > 0)
+        : [];
+      if (profileSkills.length === 0) {
+        warn("profile has no skills");
+      } else {
+        const missing = profileSkills.filter((name) => !installed.has(name));
+        const extra = lockedNames.filter((name) => !profileSkills.includes(name));
+        if (missing.length > 0) {
+          warn(`profile skills missing from install: ${missing.join(", ")}`);
+        }
+        if (extra.length > 0) {
+          warn(`installed Groundstack skills not in profile: ${extra.join(", ")}`);
+        }
+        if (missing.length === 0 && extra.length === 0 && lockedNames.length > 0) {
+          pass(`profile skills match install ${profileSkills.length}`);
+        } else if (missing.length === 0 && lockedNames.length === 0) {
+          pass(`profile skills installed ${profileSkills.length}`);
+          warn("profile drift not checked; no lockfile");
+        }
+      }
+    }
+  } catch (error) {
+    fail(`profile invalid: ${error.message}`);
   }
 }
 
