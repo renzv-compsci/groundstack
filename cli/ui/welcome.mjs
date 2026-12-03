@@ -31,14 +31,15 @@ export function printBanner({ noBanner = false } = {}) {
 export function welcomePage({ noBanner = false } = {}) {
   printBanner({ noBanner });
   console.log("");
-  console.log("Groundstack v0.1.0 - private preview");
+  console.log("Groundstack v0.2.0 - private preview");
   console.log("");
   console.log("Start a new project:");
   console.log("  npx groundstack init fullstack my-app");
   console.log("");
   console.log("Add to an existing project:");
-  console.log("  npx groundstack add");
-  console.log("  npx groundstack agents");
+  console.log("  npx groundstack add --profile .groundstack/profile.json");
+  console.log("  npx groundstack add --all");
+  console.log("  npx groundstack agents --profile .groundstack/profile.json");
   console.log("");
   console.log("Explore first:");
   console.log("  npx groundstack template base idea");

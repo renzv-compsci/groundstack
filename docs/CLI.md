@@ -63,6 +63,9 @@ groundstack help
 --copy
 --pin <tag>
 --source <path>
+--profile <path>
+--skill <name>
+--all
 --no-banner
 --quiet
 --agents
@@ -73,13 +76,28 @@ groundstack help
 
 ## Behavior
 
-- `init` copies one starter, installs skills, keeps the starter agents, runs doctor, and prints the next step.
-- `add` installs skills only. It does not touch `AGENTS.md` or copy templates. Use `--agents` to copy agents.
-- `agents` asks which agents and which frontend, test, and docs paths. It never overwrites without `--force`.
+- `init` copies one starter, installs skills, keeps the starter agents, runs doctor, and prints the next step. It installs all skills by default and accepts `--profile`, `--skill`, or `--all`.
+- `add` installs only the selected skills. It requires `--profile`, `--skill`, or `--all`. It does not touch `AGENTS.md` or copy templates. Use `--agents` to copy agents.
+- `add --profile .groundstack/profile.json` validates the profile and installs exactly its skills.
+- `add --skill groundstack --skill probe` installs exactly the named skills.
+- `add --all` is the explicit full install.
+- `--source <path>` uses the same `--profile`, `--skill`, or `--all` selection for local installs.
+- `agents` asks which agents and which frontend, test, and docs paths. `agents --profile` uses the profile agents and paths. It never overwrites without `--force`.
 - `template` copies one starter only. It does not install skills.
 - `update`, `remove`, `list`, `check`, and `install` delegate to the skills engine.
-- `doctor` runs the installed doctor script.
+- `doctor` runs the installed doctor script and checks the profile when one exists.
 - `version` prints the CLI, engine, Node, and channel.
+
+## Profiles
+
+A profile is a JSON file at `.groundstack/profile.json`. It records the approved skills, agents, paths, and skip list. The CLI validates it before installing.
+
+```sh
+groundstack add --profile .groundstack/profile.json
+groundstack agents --profile .groundstack/profile.json
+```
+
+The profile is not a second lockfile. `skills-lock.json` still records the install. The schema and fit procedure live in [FIT.md](FIT.md).
 
 ## Private preview
 

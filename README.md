@@ -36,13 +36,14 @@ Design      orbit -> prune -> season
 Build       dose -> insomnia or taste -> midnight -> proof
 Quality     lint -> smoke -> proof -> lastpack
 Research    thesis -> roast -> lens -> drag -> source -> paper
+Fit         fit -> .groundstack/profile.json
 ```
 
 Agents: `vision` for review, `guard` for verification, `style` for UI, `custodian` for maintenance.
 
 Starters: `base`, `python`, `rust`, `fullstack`, `ml`.
 
-Utility: `groundstack` is the front door. `doctor` checks the install.
+Utility: `groundstack` is the front door. `fit` picks the smallest skill profile. `doctor` checks the install.
 
 ## Start here
 
@@ -58,11 +59,20 @@ Then, inside your agent:
 @groundstack
 ```
 
-Already have a repo?
+Already have a repo? Ask `@fit` first:
+
+```text
+@fit
+```
+
+Install only the approved profile:
 
 ```sh
-npx groundstack add
+npx groundstack add --profile .groundstack/profile.json
+npx groundstack agents --profile .groundstack/profile.json
 ```
+
+Use `npx groundstack add --all` only when you want every skill.
 
 ## The short version
 
@@ -77,6 +87,7 @@ npx groundstack add
 - [How skills are written](docs/AUTHORING.md)
 - [CLI commands](docs/CLI.md)
 - [Install and update](docs/DISTRIBUTION.md)
+- [Skill fit and profiles](docs/FIT.md)
 - [Starters and recipes](docs/TEMPLATES.md)
 - [Decisions](docs/decisions/)
 

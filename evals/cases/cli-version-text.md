@@ -6,7 +6,7 @@ Run `node bin/groundstack.mjs version`.
 
 ## Expected
 
-- CLI version 0.1.0.
+- CLI version 0.2.0.
 - Engine version or `not installed`.
 - Node version.
 - Channel `private`.

@@ -1,9 +1,9 @@
 ---
 name: doctor
-description: Check a Groundstack install without changing it. Use when the user wants to know whether Node, the skills engine, source skills, installed skills, the lockfile, links, agents, or templates are healthy. Reports PASS, WARN, and FAIL lines and exits 1 on failure. Do not use to install, update, remove, or repair anything.
+description: Check a Groundstack install without changing it. Use when the user wants to know whether Node, the skills engine, source skills, installed skills, the lockfile, links, agents, templates, or the optional skill profile are healthy. Reports PASS, WARN, and FAIL lines and exits 1 on failure. Do not use to install, update, remove, or repair anything.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 disable-model-invocation: true
 ---
 
@@ -32,7 +32,7 @@ Run the check. Report the health. Do not change anything.
 
 The check is ready when:
 
-- Node, the skills engine, source skills, installed skills, duplicates, the lockfile, links, agents, and templates are checked.
+- Node, the skills engine, source skills, installed skills, duplicates, the lockfile, links, agents, templates, and the optional profile are checked.
 - Every result is `PASS`, `WARN`, or `FAIL`.
 - The exit code is 0 for healthy or warnings, and 1 for any failure.
 - No files were changed.
@@ -60,6 +60,7 @@ The check is ready when:
 | Broken links | No installed skill link is broken. |
 | Agents | `.opencode/agents/*.md` are present. |
 | Templates | `templates/*/AGENTS.md` are present in source mode. |
+| Profile | When `.groundstack/profile.json` exists, its skills match the install, or drift is reported as a warning. |
 
 ## Evidence
 

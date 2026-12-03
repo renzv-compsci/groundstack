@@ -6,7 +6,7 @@ Use a temp project with an `AGENTS.md`.
 
 ## Check
 
-Run `node bin/groundstack.mjs add --source <repo>`.
+Run `node bin/groundstack.mjs add --source <repo> --all`.
 
 ## Expected
 

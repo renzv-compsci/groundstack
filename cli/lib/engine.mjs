@@ -1,12 +1,20 @@
 import { npxCommand, runCapture, runCommand } from "./run.mjs";
 
 export const REPO = "renzv-compsci/groundstack";
-export const DEFAULT_PIN = "v0.1.0";
+export const DEFAULT_PIN = "v0.2.0";
 
 export function engineArgs(subcommand, flags = {}) {
   if (subcommand === "add") {
     const pin = flags.pin ?? DEFAULT_PIN;
-    const args = ["skills", "add", `${REPO}@${pin}`, "--skill", "*", "-a", "opencode", "-y"];
+    const args = ["skills", "add", `${REPO}@${pin}`];
+    if (flags.all) {
+      args.push("--skill", "*");
+    } else {
+      const skills = Array.isArray(flags.skills) ? flags.skills : [];
+      if (skills.length === 0) throw new Error("no skills selected for add");
+      for (const name of skills) args.push("--skill", name);
+    }
+    args.push("-a", "opencode", "-y");
     if (flags.copy) args.push("--copy");
     return args;
   }

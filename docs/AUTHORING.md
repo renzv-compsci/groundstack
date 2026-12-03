@@ -106,6 +106,19 @@ Phase 5 adds:
 - `distribution-*`: add, update, remove, restore, pin, Windows copy, and private auth.
 - `cli-*`: init, add, agents, template, update/remove, doctor, wordmark, theme, no-banner, quiet, help, version, and safety.
 
+Phase 6 adds:
+
+- `fit-oops`, `fit-python`, `fit-fullstack`, `fit-no-graph`, and `fit-overlap`: read-only repo inspection, scoring, graph fallback, and overlap reporting.
+- `profile-add`, `profile-skip`, `profile-unknown`, `profile-agents`, `add-no-selection`, `add-all`, and `doctor-profile`: selective install, validation, profile agents, the explicit-selection rule, and drift checks.
+
+### Skill fit contract
+
+- `fit` is read-only by default. Its only write is `.groundstack/profile.json`, after approval.
+- `fit` uses graphify when available and never claims a graph query when the graph is absent.
+- Every relevant skill gets a score and a reason. Existing skills are reported, never deleted.
+- `groundstack add` requires `--profile`, `--skill`, or `--all`.
+- A profile is not a second lockfile. `skills-lock.json` remains the only install lockfile.
+
 ### Quality loop contract
 
 - `lint` is read-only. Findings use `path:line`, severity, evidence, impact, and a verdict.
@@ -180,4 +193,5 @@ Do not introduce a pattern, library, or API without explaining it.
 - [ ] Side-effect skills state the approval gate.
 - [ ] Teaching skills include why, maintainability, and exact docs.
 - [ ] UI library decisions include pros, cons, and approval.
+- [ ] Skill-fit changes keep `fit` read-only and `add` selection explicit.
 - [ ] No host-specific assumption in required behavior.

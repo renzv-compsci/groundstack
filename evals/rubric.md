@@ -46,6 +46,7 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `drag`: the design, sample, procedure, success/fail/stop conditions, cost, risks, and analysis.
 - `source`: sources, license, access, contacts, storage, privacy, quality, provenance, cost, and gaps.
 - `paper`: the citation, claims, method, data, results, limitations, replication plan or report, run evidence, and verdict.
+- `fit`: the Repo Profile, graph query or fallback, skill scores with reasons, overlap report, recommended profile, install command, and proof that no install or removal occurred and the only write was the approved profile.
 - `vision`: the scope reviewed, findings with `path:line`, verdict, gaps, next action, and proof that no edits occurred.
 - `guard`: the claim, exact command, output, verdict, gaps, next action, and proof that no edits occurred.
 - `style`: the UI summary, changed frontend files, UI grade, states, accessibility, responsive checks, forbidden paths untouched, and what was not verified.
@@ -67,6 +68,9 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - `cli-wordmark-exact`: the fixed wordmark asset and printed output match exactly.
 - `cli-theme-cursor`: truecolor, 256-color, or monochrome mode and the Cursor tokens.
 - `cli-version-text`: CLI, engine, Node, and private channel.
+- `profile-*`: the profile path, validation result, selected skills, lockfile entries, agents and paths, and the untouched existing skills.
+- `add-no-selection` and `add-all`: the guidance text and the explicit full-install command.
+- `doctor-profile`: the profile drift lines and exit code.
 
 ## Quality loop gates
 
@@ -114,6 +118,20 @@ A 10/10 requires a short note that names what was excellent, what was unusually 
 - The Cursor theme is the default; `--no-banner` and `--quiet` work.
 - No public publish, tag, or push without approval.
 - No secrets or local paths.
+
+## Skill fit and profile gates
+
+- `fit` is read-only by default. It never installs or removes.
+- `fit` writes `.groundstack/profile.json` only after explicit approval.
+- `fit` uses graphify when available and never claims a graph query when the graph is absent.
+- Existing skills are reported, never deleted.
+- `groundstack add` requires `--profile`, `--skill`, or `--all`.
+- `groundstack add --profile` installs exactly the profile skills.
+- `groundstack add --skill` installs exactly the named skills.
+- `groundstack add --all` is the only full install.
+- `groundstack agents --profile` copies only the profile agents and uses the profile paths.
+- `doctor` warns on profile drift and never removes anything.
+- The profile is not a second lockfile.
 
 ## Specificity gate
 

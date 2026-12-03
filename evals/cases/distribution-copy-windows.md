@@ -6,7 +6,7 @@ Use Windows and a temp project.
 
 ## Check
 
-Run the engine with `--copy` or `groundstack add --copy`.
+Run the engine with `--copy` or `groundstack add --all --copy`.
 
 ## Expected
 

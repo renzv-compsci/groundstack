@@ -6,7 +6,7 @@ Use a temp project and a disposable skills engine install.
 
 ## Check
 
-Run `groundstack add --source <repo>` in the temp project.
+Run `groundstack add --source <repo> --all` in the temp project.
 
 ## Expected
 

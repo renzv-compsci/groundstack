@@ -2,7 +2,7 @@
 
 ## Check
 
-Run a command with `--quiet`.
+Run `groundstack add --all --source <repo> --quiet`.
 
 ## Expected
 

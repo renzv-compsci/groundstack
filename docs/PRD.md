@@ -56,6 +56,8 @@ The template layer adds five starters: `base`, `python`, `rust`, `fullstack`, an
 
 The distribution layer uses the `skills` CLI as the only engine and `skills-lock.json` as the only lockfile. The `groundstack` CLI wraps starters, agents, doctor, and the engine. The router is `groundstack`, not `host`. The package is private first; public publish is deferred.
 
+The fit layer inspects an existing repo, scores every relevant skill, and recommends the smallest useful profile. The approved profile lives at `.groundstack/profile.json`. `groundstack add --profile` installs only that set, and `groundstack add` requires an explicit selection. `fit` is read-only and never installs.
+
 The pack is installed into a project, not rebuilt inside it. Skills are the durable layer. Agents and templates are thin wrappers added only when they earn their place.
 
 ## Goals
@@ -66,6 +68,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - Stay portable across Agent Skills-compatible hosts.
 - Keep each skill small enough to read and review in one sitting.
 - Reduce setup time for a new repository.
+- Install only the skills that fit the repo.
 
 ## Principles
 
@@ -84,6 +87,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - PR template by default, CI only on approval.
 - Templates are starting points, not categories.
 - One engine and one lockfile.
+- Skill fit before install; no skill bloat.
 - Private first; public publish only with approval.
 - Agents and templates are thin wrappers.
 - Distribution is git-first.
@@ -119,9 +123,10 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 | 2R. Research loop | `thesis`, `roast`, `lens`, `drag`, `source`, `paper` | Thesis, red team, question, experiment, data plan, paper replication |
 | 3. Agents | `vision`, `guard`, `style`, `custodian` | Permissions enforced, context handoff works |
 | 4. Templates | `base`, Python, Rust, fullstack, ML, recipes | New repo in five minutes, PR template default, CI on approval |
-| 5–6. Distribution and CLI | `skills` engine, lockfile, doctor, `groundstack` CLI, welcome page | One private CLI installs, updates, diagnoses, and starts projects |
+| 5. Distribution and CLI | `skills` engine, lockfile, doctor, `groundstack` CLI, welcome page | One private CLI installs, updates, diagnoses, and starts projects |
+| 6. Skill fit | `fit`, `.groundstack/profile.json`, selective `add`, profile agents, doctor drift check | Only relevant skills install; existing skills stay untouched |
 
-The Phase 2A, 2B, 2R, 3, 4, and 5–6 names are final.
+The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
 
 ## Phase 1B success criteria
 
@@ -207,7 +212,7 @@ The Phase 2A, 2B, 2R, 3, 4, and 5–6 names are final.
 - `base` and the four starters are ready in under five minutes with a warm cache.
 - Each template has an eval at 8/10 or better.
 
-## Phase 5–6 success criteria
+## Phase 5 success criteria
 
 - `@groundstack` is the router and no current `@host` references remain.
 - Node is 22.20 or later.
@@ -220,4 +225,23 @@ The Phase 2A, 2B, 2R, 3, 4, and 5–6 names are final.
 - `--no-banner` and `--quiet` work.
 - No portrait, coffee art, runtime logo rendering, second installer, or second lockfile.
 - No public npm publish without approval.
+- Evals, docs, decisions, and graph are updated.
+
+## Phase 6 success criteria
+
+- `fit` inspects an existing repo read-only and produces a Skill Fit Report.
+- `fit` uses graphify when available and falls back cleanly when it is absent.
+- Every recommended skill has a score and a reason.
+- Existing skills and agents are inventoried and never deleted.
+- The profile schema is version 1 and validates skills, agents, paths, skip, and overlaps.
+- The profile is written only after approval.
+- `groundstack add` requires `--profile`, `--skill`, or `--all`.
+- `groundstack add --profile` installs exactly the profile.
+- `groundstack add --skill` installs exactly the named skills.
+- `groundstack add --all` is the only full install.
+- `groundstack agents --profile` uses the profile agents and paths.
+- Local source installs support the same skill filter.
+- `doctor` reports profile drift without removing anything.
+- Existing custom skills stay untouched.
+- Version is `0.2.0` and private.
 - Evals, docs, decisions, and graph are updated.

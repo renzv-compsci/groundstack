@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 - private preview
+
+- Added the `fit` skill for read-only repo inspection and skill recommendations.
+- Added `.groundstack/profile.json` schema, validation, and selective installs.
+- `groundstack add` now requires `--profile`, `--skill`, or `--all`.
+- Added `--profile` support to `agents` and `init`, plus local-source skill filtering.
+- Added doctor profile drift checks.
+- Bumped the private preview to `0.2.0`.
+
+No public npm publish in this release.
+
 ## 0.1.0 - private preview
 
 - Renamed the router from `host` to `groundstack`.

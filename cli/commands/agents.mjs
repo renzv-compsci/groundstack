@@ -1,9 +1,17 @@
 import { copyAgents } from "../lib/fs.mjs";
 import { selectAgents, selectPaths } from "../lib/agents.mjs";
+import { loadProfile, pathsFromProfile, printProfileWarnings } from "../lib/profile.mjs";
 
 export async function agentsCommand(ctx) {
-  const selected = await selectAgents(ctx.flags);
-  const paths = await selectPaths(ctx.flags);
+  let profile = null;
+  if (ctx.flags.profile) {
+    const loaded = loadProfile(ctx.flags.profile, { cwd: ctx.cwd });
+    profile = loaded.profile;
+    printProfileWarnings(loaded.warnings);
+  }
+
+  const selected = profile ? profile.agents : await selectAgents(ctx.flags);
+  const paths = profile ? pathsFromProfile(profile, ctx.flags) : await selectPaths(ctx.flags);
   if (selected.length === 0) {
     console.log("No agents selected.");
     return;

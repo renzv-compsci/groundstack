@@ -62,14 +62,29 @@ export function copyAgents(root, target, selected, paths = {}, { force = false }
     }
     let text = fs.readFileSync(from, "utf8");
     if (name === "style" && paths.frontend) {
-      text = text.replaceAll('"apps/web/**"', `"${paths.frontend.replaceAll("\\", "/")}/**"`);
+      const frontend = paths.frontend.replaceAll("\\", "/").replace(/\/+$/, "");
+      let changed = false;
+      for (const current of ['"src/components/**"', '"src/styles/**"', '"src/app/**"', '"apps/web/**"']) {
+        if (text.includes(current)) {
+          text = text.replaceAll(current, `"${frontend}/**"`);
+          changed = true;
+        }
+      }
+      if (changed) {
+        text = text.replace(
+          /(  - action: edit\r?\n    resource: "[^"]+"\r?\n    effect: allow\r?\n)(?:\1)+/g,
+          "$1",
+        );
+      }
     }
     if (name === "custodian") {
       if (paths.tests) {
-        text = text.replaceAll('"tests/**"', `"${paths.tests.replaceAll("\\", "/")}/**"`);
+        const tests = paths.tests.replaceAll("\\", "/").replace(/\/+$/, "");
+        text = text.replaceAll('"tests/**"', `"${tests}/**"`);
       }
       if (paths.docs) {
-        text = text.replaceAll('"docs/**"', `"${paths.docs.replaceAll("\\", "/")}/**"`);
+        const docs = paths.docs.replaceAll("\\", "/").replace(/\/+$/, "");
+        text = text.replaceAll('"docs/**"', `"${docs}/**"`);
       }
     }
     fs.writeFileSync(to, text, "utf8");
@@ -82,5 +97,5 @@ export function writeJson(target, value) {
 }
 
 export function readJson(target) {
-  return JSON.parse(fs.readFileSync(target, "utf8"));
+  return JSON.parse(fs.readFileSync(target, "utf8").replace(/^\uFEFF/, ""));
 }
