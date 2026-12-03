@@ -20,9 +20,19 @@ export function listSourceSkills(source) {
     .sort();
 }
 
-export function installFromSource(source, targetRoot, { dryRun = false, quiet = false } = {}) {
+export function installFromSource(source, targetRoot, { skills = [], all = false, dryRun = false, quiet = false } = {}) {
   const sourceRoot = resolveSkillsSource(source);
-  const names = listSourceSkills(sourceRoot);
+  const available = listSourceSkills(sourceRoot);
+  const names = all
+    ? available
+    : [...new Set(skills)];
+  if (!all && names.length === 0) {
+    throw new Error("no skills selected for the local source install");
+  }
+  const missing = names.filter((name) => !available.includes(name));
+  if (missing.length > 0) {
+    throw new Error(`unknown skill${missing.length > 1 ? "s" : ""}: ${missing.join(", ")}`);
+  }
   const destination = path.join(targetRoot, ".agents", "skills");
   if (dryRun) {
     console.log(`[dry-run] copy ${names.length} skills from ${sourceRoot} to ${destination}`);

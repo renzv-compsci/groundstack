@@ -14,6 +14,9 @@ const options = {
   frontend: { type: "string" },
   tests: { type: "string" },
   docs: { type: "string" },
+  profile: { type: "string" },
+  skill: { type: "string", multiple: true },
+  all: { type: "boolean" },
   help: { type: "boolean", short: "h" },
   version: { type: "boolean", short: "v" },
 };
@@ -42,7 +45,7 @@ export function usage() {
 
 Commands:
   init <starter> [dir]   Copy a starter, install skills, run doctor
-  add                    Install skills in the current project
+  add                    Install selected skills in the current project
   agents                 Copy selected project-local agents
   template <starter> [dir] Copy one starter only
   update                 Update installed skills
@@ -62,6 +65,9 @@ Flags:
   --copy                 Use copy mode for the skills engine
   --pin <tag>            Pin a tag or commit
   --source <path>        Use a local source for development
+  --profile <path>       Use a skill profile file
+  --skill <name>         Install a specific skill; repeatable
+  --all                  Install every skill
   --no-banner            Suppress the wordmark and subtitle
   --quiet                Suppress progress lines
   --agents               Copy agents with add
