@@ -15,13 +15,14 @@ Instructions for agents working in the Groundstack repository.
 9. [docs/TEMPLATES.md](docs/TEMPLATES.md)
 10. [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md)
 11. [docs/CLI.md](docs/CLI.md)
-12. [docs/AUTHORING.md](docs/AUTHORING.md)
-13. [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
-14. [docs/decisions/](docs/decisions/)
+12. [docs/FIT.md](docs/FIT.md)
+13. [docs/AUTHORING.md](docs/AUTHORING.md)
+14. [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
+15. [docs/decisions/](docs/decisions/)
 
 ## Scope
 
-Phase 1A is foundation. Phase 1B adds `groundstack`, `probe`, and `proof`. Phase 1C adds `readback`, `hotseat`, and `prospect`, plus evals. Phase 1C.1 makes every skill explicit-only. Phase 1D adds `orbit`, `prune`, and `season`, plus evals. Phase 2A adds `dose`, `insomnia`, `midnight`, and `taste`, plus evals. Phase 2B adds `lint`, `smoke`, and `lastpack`, plus evals. Phase 2R adds `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`, plus evals. Phase 3 adds `vision`, `guard`, `style`, and `custodian`, plus `insomnia` Pair mode and evals. Phase 4 adds `base`, `python`, `rust`, `fullstack`, and `ml` starters, plus recipes and evals. Phase 5 adds distribution, `doctor`, and the private `groundstack` CLI.
+Phase 1A is foundation. Phase 1B adds `groundstack`, `probe`, and `proof`. Phase 1C adds `readback`, `hotseat`, and `prospect`, plus evals. Phase 1C.1 makes every skill explicit-only. Phase 1D adds `orbit`, `prune`, and `season`, plus evals. Phase 2A adds `dose`, `insomnia`, `midnight`, and `taste`, plus evals. Phase 2B adds `lint`, `smoke`, and `lastpack`, plus evals. Phase 2R adds `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`, plus evals. Phase 3 adds `vision`, `guard`, `style`, and `custodian`, plus `insomnia` Pair mode and evals. Phase 4 adds `base`, `python`, `rust`, `fullstack`, and `ml` starters, plus recipes and evals. Phase 5 adds distribution, `doctor`, and the private `groundstack` CLI. Phase 6 adds `fit`, skill profiles, selective installs, and doctor profile drift checks, plus evals.
 
 Do not add a second installer, a second lockfile, or a public publish without explicit approval. Do not add broad domain skills such as "backend" or "Python". Skills are procedures.
 
@@ -39,7 +40,10 @@ Do not add a second installer, a second lockfile, or a public publish without ex
 - Templates are starting points, not categories. Start with the starter that covers the riskiest part and add recipes for the rest.
 - No template copies a skill procedure, adds CI by default, or commits secrets or local paths.
 - `groundstack` is the front-door router. `doctor` is read-only.
-- One engine: the `skills` CLI. One lockfile: `skills-lock.json`. The CLI delegates and does not reimplement the engine.
+- `fit` is read-only by default. Its only write is `.groundstack/profile.json`, with approval, and it never installs or removes.
+- One engine: the `skills` CLI. One lockfile: `skills-lock.json`. The profile is not a second lockfile. The CLI delegates and does not reimplement the engine.
+- `groundstack add` requires `--profile`, `--skill`, or `--all`. A bare `add` stops with guidance.
+- Existing skills are reported by `fit`, never deleted. No profile install overwrites `AGENTS.md`.
 - The CLI copies one starter, never dumps every template, and never publishes without approval.
 - All skills are explicit-only. Do not auto-load a skill.
 - Never edit an installed copy. Install and update per [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
@@ -59,12 +63,13 @@ Do not add a second installer, a second lockfile, or a public publish without ex
 - An agent change has a permission eval, a handoff eval, and a fallback eval in a sandbox copy.
 - A template change is validated in a clean temp copy with its setup, test, lint, and build commands.
 - A CLI or doctor change is validated with `node bin/groundstack.mjs`, a temp project, and a non-interactive command path.
+- A fit or profile change has a read-only fit eval and a temp profile install eval.
 - `git diff --check` is clean.
 - No secrets or local paths are staged. Commit only `graphify-out/GRAPH_REPORT.md` and `graphify-out/graph.json` from the graph output.
 
 ## Commands
 
-Phase 2A, 2B, 2R, 3, 4, and 5 use sandbox and fixture evals in `evals/`. The decision graph is refreshed with the graphify skill.
+Phase 2A, 2B, 2R, 3, 4, 5, and 6 use sandbox and fixture evals in `evals/`. The decision graph is refreshed with the graphify skill.
 
 ```sh
 git status

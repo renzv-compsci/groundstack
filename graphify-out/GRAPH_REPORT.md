@@ -1,17 +1,17 @@
 # Graph Report - groundstack  (2026-12-03)
 
 ## Corpus Check
-- 251 files · ~69,966 words
+- 268 files · ~75,305 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: (none) 10, .example 5, .csv 1)
 
 ## Summary
-- 1599 nodes · 1826 edges · 185 communities (156 shown, 29 thin omitted)
+- 1726 nodes · 1962 edges · 207 communities (179 shown, 28 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 26 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3bd50184`
+- Built from commit: `abe3b7fc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -148,7 +148,7 @@
 - rust-starter
 - Doctor
 - Groundstack
-- CLI
+- Skill fit
 - Distribution
 - CLI decisions
 - Router rename
@@ -180,31 +180,53 @@
 - Proof Skill
 - Distribution and CLI decisions
 - Product Brief
-- Quality loop
+- index.mjs
+- Fit
+- Skill fit decisions
+- add-all.md
+- add-no-selection.md
+- doctor-profile.md
+- fit-fullstack.md
+- fit-no-graph.md
+- fit-oops.md
+- fit-overlap.md
+- fit-python.md
+- profile-add.md
+- profile-agents.md
+- profile-skip.md
+- profile-unknown.md
+- Phase 2A eval results
+- Phase 4 eval results
+- Phase 5 eval results
+- Phase 6 eval results
+- server.ts
+- index.ts
+- dependencies
+- scripts
 
 ## God Nodes (most connected - your core abstractions)
-1. `Groundstack` - 34 edges
-2. `Prospect Skill` - 26 edges
+1. `Prospect Skill` - 26 edges
+2. `Groundstack` - 23 edges
 3. `Hotseat Skill` - 22 edges
 4. `Phase 1C Eval Results` - 18 edges
 5. `Roast` - 17 edges
 6. `Season` - 17 edges
 7. `Thesis` - 17 edges
-8. `main()` - 15 edges
+8. `Skill fit` - 15 edges
 9. `Insomnia` - 15 edges
-10. `Evals` - 15 edges
+10. `Readback Skill` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Decision Scorecard` --semantically_similar_to--> `Five Eval Criteria`  [INFERRED] [semantically similar]
-  skills/prospect/SKILL.md → evals/rubric.md
 - `Product Non-Goals` --semantically_similar_to--> `Phase Scope Guard`  [INFERRED] [semantically similar]
   docs/PRD.md → AGENTS.md
-- `Read-Only Investigation` --conceptually_related_to--> `Repository Rules for Agents`  [INFERRED]
-  skills/probe/SKILL.md → AGENTS.md
+- `Decision Scorecard` --semantically_similar_to--> `Five Eval Criteria`  [INFERRED] [semantically similar]
+  skills/prospect/SKILL.md → evals/rubric.md
 - `Local Testing` --conceptually_related_to--> `Manual Eval Running`  [INFERRED]
   docs/CONFIGURATION.md → evals/README.md
 - `Phase 1C Eval Results` --conceptually_related_to--> `Decision Scorecard and Verdict Rules`  [INFERRED]
   evals/results/phase-1c.md → docs/decisions/discovery.md
+- `Five Eval Criteria` --conceptually_related_to--> `Eval Case Requirement`  [INFERRED]
+  evals/rubric.md → docs/AUTHORING.md
 
 ## Import Cycles
 - None detected.
@@ -213,15 +235,15 @@
 - **Phase 1C Fixture Eval Pipeline** — evals_readme_evals, evals_rubric_eval_rubric, evals_fixtures_prospect_product_sources_product_source_pack, evals_fixtures_prospect_research_sources_research_source_pack, evals_results_phase_1c_skill_runs [EXTRACTED 1.00]
 - **Prospect Verdict Apparatus** — skills_prospect_skill_decision_scorecard, skills_prospect_skill_verdict_rules, skills_prospect_skill_claim_ledger, skills_prospect_skill_source_quality, skills_prospect_skill_project_seed [EXTRACTED 1.00]
 
-## Communities (185 total, 29 thin omitted)
+## Communities (207 total, 28 thin omitted)
 
 ### Community 0 - "Groundstack"
-Cohesion: 0.11
-Nodes (12): Body Contract, Skill Review Checklist, Skill Anatomy, Skill Authoring Contract, Agent Skills Format, Compatibility, Host Fallbacks, Host Matrix (+4 more)
+Cohesion: 0.15
+Nodes (11): Body Contract, Skill Review Checklist, Skill Anatomy, Skill Authoring Contract, Agent Skills Format, Compatibility, Host Matrix, Configuration and Installation (+3 more)
 
 ### Community 1 - "Prospect Skill"
 Cohesion: 0.18
-Nodes (20): Discovery Artifacts, Discovery Boundaries, Discovery Guide, Full Path, Discovery Loop, Short Path, Discovery Loop, Phase 1C Success Criteria (+12 more)
+Nodes (22): Discovery Artifacts, Discovery Boundaries, Discovery Guide, Full Path, Discovery Loop, Short Path, Discovery Loop, Phase 1C Success Criteria (+14 more)
 
 ### Community 2 - "Roast"
 Cohesion: 0.11
@@ -308,8 +330,8 @@ Cohesion: 0.17
 Nodes (11): Cause-first rule, Constraints, Debug Report, Do not use when, Documentation, Evidence, Finish condition, Handoff (+3 more)
 
 ### Community 23 - "Build loop"
-Cohesion: 0.25
-Nodes (8): Boundaries, Build loop, Documentation, Pair mode, Rules, Security pass, The user stays the driver, UI taste
+Cohesion: 0.12
+Nodes (15): Boundaries, Build loop, Documentation, Pair mode, Rules, Security pass, The user stays the driver, UI taste (+7 more)
 
 ### Community 24 - "Build loop decisions"
 Cohesion: 0.25
@@ -332,8 +354,8 @@ Cohesion: 0.40
 Nodes (4): dose-change, Expected, Fail if, Prompt
 
 ### Community 29 - "Groundstack"
-Cohesion: 0.10
-Nodes (15): Phase 1A Structure, Notes, Phase 2A eval results, Teaching checks, UI checks, Notes and limitations, Phase 4 eval results, What was validated end to end (+7 more)
+Cohesion: 0.25
+Nodes (6): Definition of Done, Phase 1A Structure, Decision Graph, Groundstack, Phase Status, Personal Skill Pack
 
 ### Community 30 - "Lastpack"
 Cohesion: 0.14
@@ -460,8 +482,8 @@ Cohesion: 0.40
 Nodes (4): Constraints, Context, Interest, Research interest: sleep and social ties in a dormitory
 
 ### Community 62 - "index.mjs"
-Cohesion: 0.06
-Nodes (62): addCommand(), agentsCommand(), doctorCommand(), engineCommand(), helpCommand(), initCommand(), templateCommand(), versionCommand() (+54 more)
+Cohesion: 0.08
+Nodes (46): addCommand(), agentsCommand(), engineCommand(), localSourceSelection(), initCommand(), templateCommand(), canPrompt(), selectAgents() (+38 more)
 
 ### Community 63 - "Case notes"
 Cohesion: 0.15
@@ -508,20 +530,20 @@ Cohesion: 0.33
 Nodes (5): Expected, Fail if, insomnia-pair, Prompt, Setup
 
 ### Community 78 - "web/package.json"
-Cohesion: 0.10
-Nodes (24): react, react-dom, @types/react, @types/react-dom, vite, @vitejs/plugin-react, dependencies, react@^19.0.0 (+16 more)
+Cohesion: 0.18
+Nodes (13): @types/react, @types/react-dom, vite, @vitejs/plugin-react, devDependencies, @types/react@^19.0.7, @types/react-dom@^19.0.3, vite@^6.4.6 (+5 more)
 
 ### Community 79 - "api/package.json"
-Cohesion: 0.08
-Nodes (30): better-sqlite3, fastify, tsx, @types/better-sqlite3, @types/node, dependencies, better-sqlite3@^11.8.1, fastify@^5.2.1 (+22 more)
+Cohesion: 0.15
+Nodes (16): tsx, @types/better-sqlite3, @types/node, devDependencies, tsx@^4.20.0, @types/better-sqlite3@^7.6.12, @types/node@^22.10.7, typescript@^5.9.0 (+8 more)
 
 ### Community 80 - "fullstack/package.json"
 Cohesion: 0.11
 Nodes (20): @biomejs/biome, concurrently, vitest, devDependencies, @biomejs/biome@^1.9.4, concurrently@^9.2.0, typescript@^5.9.0, vitest@^4.1.11 (+12 more)
 
 ### Community 81 - "Research Source Pack"
-Cohesion: 0.14
-Nodes (16): Product Fixture Notes, Focus To-Do, Forest App, Pomotroid, Product Source Pack, Research Fixture Notes, Reddit Social Contagion Paper, Research Source Pack (+8 more)
+Cohesion: 0.13
+Nodes (17): Product Fixture Notes, Focus To-Do, Forest App, Pomotroid, Product Source Pack, Research Fixture Notes, Reddit Social Contagion Paper, Research Source Pack (+9 more)
 
 ### Community 82 - "biome.json"
 Cohesion: 0.13
@@ -529,7 +551,7 @@ Nodes (14): files, ignore, formatter, enabled, indentStyle, indentWidth, quoteSt
 
 ### Community 83 - "scripts/doctor.mjs"
 Cohesion: 0.08
-Nodes (20): line(), agentCount, args, duplicateNames, globalLocation, here, installed, installedCount (+12 more)
+Nodes (20): agentCount, args, duplicateNames, globalLocation, here, installed, installedCount, installLocation (+12 more)
 
 ### Community 84 - "compilerOptions"
 Cohesion: 0.17
@@ -711,13 +733,13 @@ Nodes (9): Checks, Constraints, Do not use when, Doctor, Evidence, Finish condit
 Cohesion: 0.20
 Nodes (9): Agent fallback, Constraints, Do not use when, Evidence, Finish condition, Groundstack, Routing table, Steps (+1 more)
 
-### Community 152 - "CLI"
-Cohesion: 0.22
-Nodes (8): Behavior, CLI, Commands, Cursor theme, Flags, No runtime logo, Private preview, Welcome page
+### Community 152 - "Skill fit"
+Cohesion: 0.08
+Nodes (24): Behavior, CLI, Commands, Cursor theme, Flags, No runtime logo, Private preview, Profiles (+16 more)
 
 ### Community 153 - "Distribution"
-Cohesion: 0.22
-Nodes (8): Distribution, Doctor, Fallback, One engine, one lockfile, Private install, Private npx, Public later, Skills engine
+Cohesion: 0.20
+Nodes (9): Distribution, Doctor, Fallback, One engine, one lockfile, Private install, Private npx, Public later, Skill profiles (+1 more)
 
 ### Community 154 - "CLI decisions"
 Cohesion: 0.25
@@ -820,44 +842,136 @@ Cohesion: 0.40
 Nodes (4): Check, Expected, Fail if, router-rename
 
 ### Community 179 - "Phase 1C Eval Results"
-Cohesion: 0.28
-Nodes (16): Definition of Done, discovery-handoff Eval Case, hotseat-idea Eval Case, investigate-oops Eval Case, prospect-product Eval Case, prospect-research Eval Case, readback-brain-dump Eval Case, route-oops Eval Case (+8 more)
+Cohesion: 0.44
+Nodes (7): prospect-product Eval Case, prospect-research Eval Case, readback-brain-dump Eval Case, Evals, Manual Eval Running, Phase 1C Eval Results, Eval Rubric
+
+### Community 180 - "Changelog"
+Cohesion: 0.50
+Nodes (3): 0.1.0 - private preview, 0.2.0 - private preview, Changelog
 
 ### Community 181 - "Proof Skill"
-Cohesion: 0.25
-Nodes (9): Evidence Formats, Development Loop, Phase 1B Proof Evidence, Phase 1B Skill Runs, Probe Evidence Contract, Probe Skill, Check Selection, Proof Skill (+1 more)
+Cohesion: 0.23
+Nodes (15): Evidence Formats, Host Fallbacks, Development Loop, investigate-oops Eval Case, route-oops Eval Case, verify-contagion Eval Case, verify-oops Eval Case, Phase 1B Eval Results (+7 more)
 
 ### Community 182 - "Distribution and CLI decisions"
 Cohesion: 0.20
 Nodes (9): Distribution and CLI decisions, Doctor is read-only, Fixed wordmark and Cursor theme, No secrets, No template dump, One engine: the skills CLI, One lockfile: skills-lock.json, Private first (+1 more)
 
 ### Community 183 - "Product Brief"
-Cohesion: 0.29
+Cohesion: 0.17
 Nodes (7): Phase Scope Guard, Product Goals, Product Non-Goals, Phase 1 Success Criteria, Project Phases, Problem Statement, Product Brief
 
-### Community 184 - "Quality loop"
+### Community 184 - "index.mjs"
+Cohesion: 0.09
+Nodes (35): doctorCommand(), helpCommand(), versionCommand(), commandLoaders, main(), options, parseCliArgs(), usage() (+27 more)
+
+### Community 185 - "Fit"
+Cohesion: 0.14
+Nodes (13): Constraints, Do not use when, Evidence, Finish condition, Fit, Handoff, Overlap report, Profile (+5 more)
+
+### Community 186 - "Skill fit decisions"
+Cohesion: 0.22
+Nodes (8): Existing skills are reported, never deleted, Explicit selection, fit is a skill, not an agent, Graphify when available, One lockfile still, Profiles are the unit of selective install, Skill fit decisions, Version 0.2.0
+
+### Community 187 - "add-all.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 188 - "add-no-selection.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 189 - "doctor-profile.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 190 - "fit-fullstack.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 191 - "fit-no-graph.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 192 - "fit-oops.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 193 - "fit-overlap.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 194 - "fit-python.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 195 - "profile-add.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 196 - "profile-agents.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 197 - "profile-skip.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 198 - "profile-unknown.md"
+Cohesion: 0.40
+Nodes (4): Check, Expected, Fail if, Setup
+
+### Community 199 - "Phase 2A eval results"
+Cohesion: 0.40
+Nodes (4): Notes, Phase 2A eval results, Teaching checks, UI checks
+
+### Community 200 - "Phase 4 eval results"
+Cohesion: 0.50
+Nodes (3): Notes and limitations, Phase 4 eval results, What was validated end to end
+
+### Community 201 - "Phase 5 eval results"
+Cohesion: 0.50
+Nodes (3): Notes and gaps, Package checks, Phase 5 eval results
+
+### Community 202 - "Phase 6 eval results"
+Cohesion: 0.40
+Nodes (4): Additional checks, fit-oops snapshot, Notes and gaps, Phase 6 eval results
+
+### Community 203 - "server.ts"
+Cohesion: 0.23
+Nodes (10): better-sqlite3, fastify, dependencies, better-sqlite3@^11.8.1, fastify@^5.2.1, @starter/shared@*, @starter/shared, openDb() (+2 more)
+
+### Community 204 - "index.ts"
+Cohesion: 0.39
+Nodes (4): App(), greet(), Health, health()
+
+### Community 205 - "dependencies"
 Cohesion: 0.29
-Nodes (7): Approval gates, Boundaries, Commit grouping, Quality loop, Red-green rule, Reports, Rules
+Nodes (7): react, react-dom, dependencies, react@^19.0.0, react-dom@^19.0.0, @starter/shared@*, @starter/shared
+
+### Community 206 - "scripts"
+Cohesion: 0.50
+Nodes (4): scripts, build, dev, preview
 
 ## Knowledge Gaps
 - **23 isolated node(s):** `ml-starter`, `python-starter`, `rust-starter`, `../../tsconfig.json`, `../../tsconfig.json` (+18 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1133 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1239 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Groundstack` connect `Groundstack` to `Groundstack`, `Prospect Skill`, `Case notes`, `Case notes`, `Research loop`, `System design`, `Phase 1C.1 and 1D eval results`, `Phase 1C Eval Results`, `Proof Skill`, `Product Brief`, `CLI`, `Distribution`, `Templates`, `Case notes`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+- **Why does `Groundstack` connect `Groundstack` to `Groundstack`, `Prospect Skill`, `Phase 1C Eval Results`, `Proof Skill`, `Product Brief`, `Skill fit`, `Distribution`, `Templates`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `Phase 1C Eval Results` (e.g. with `Decision Scorecard and Verdict Rules` and `Web Access Failure Is Inconclusive`) actually correct?**
   _`Phase 1C Eval Results` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `ml-starter`, `python-starter`, `rust-starter` to the rest of the system?**
   _23 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Groundstack` be split into smaller, more focused modules?**
-  _Cohesion score 0.11462450592885376 - nodes in this community are weakly interconnected._
 - **Should `Roast` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
+- **Why does `fastify` connect `server.ts` to `api/package.json`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Should `Season` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Should `Smoke` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
+- **Why does `Configuration and Installation` connect `Groundstack` to `Groundstack`, `Product Brief`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
