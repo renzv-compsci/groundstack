@@ -1,6 +1,6 @@
 # Configuration and installation
 
-Groundstack has no runtime config of its own. It uses the host's skill and agent locations, plus the existing repository files.
+Groundstack has no runtime config of its own. It uses the host's skill and agent locations, the existing repository files, and the optional `.groundstack/profile.json` that records the approved skill set.
 
 ## Source of truth
 
@@ -50,7 +50,7 @@ Adjust the `style` frontend allowlist and the `custodian` test/docs paths to the
 
 ## CLI and doctor
 
-The CLI is private at `0.1.0` and requires Node 22.20 or later.
+The CLI is private at `0.2.0` and requires Node 22.20 or later.
 
 ```text
 node bin/groundstack.mjs version
@@ -58,12 +58,12 @@ node bin/groundstack.mjs doctor
 npm link
 groundstack doctor
 npm pack
-npm install -g ./groundstack-0.1.0.tgz
+npm install -g ./groundstack-0.2.0.tgz
 ```
 
 `groundstack doctor` runs the installed doctor script. `node skills/doctor/scripts/doctor.mjs` runs the source copy. Doctor is read-only.
 
-Use `npx groundstack init <starter> [dir]` to copy one starter, install skills, keep the starter agents, and run doctor. Use `npx groundstack add` for an existing project. Do not publish publicly until approval.
+Use `npx groundstack init <starter> [dir]` to copy one starter, install skills, keep the starter agents, and run doctor. Use `npx groundstack add --profile .groundstack/profile.json` for an existing project after `@fit` approves a profile, or `npx groundstack add --all` for an explicit full install. Do not publish publicly until approval.
 
 ## Global secret policy
 
@@ -103,10 +103,16 @@ Order matters: deny `.env*` first, then allow `.env.example`.
 
 ## Per-project install
 
-Install into a project:
+Install the approved profile into a project:
 
 ```sh
-npx skills add renzv-compsci/groundstack -a opencode
+npx groundstack add --profile .groundstack/profile.json
+```
+
+Or install named skills directly:
+
+```sh
+npx skills add renzv-compsci/groundstack@v0.2.0 --skill groundstack --skill probe -a opencode
 ```
 
 - Requires Node 22.20 or later.
@@ -114,9 +120,9 @@ npx skills add renzv-compsci/groundstack -a opencode
 - Installs into `.agents/skills`.
 - Records `skills-lock.json` for reproducible updates.
 - On Windows, if symlink creation fails, use `--copy`.
-- Agent files are not installed by `npx skills` in Phase 3. Copy `.opencode/agents/` into the project.
+- Agent files are not installed by `npx skills`. Use `groundstack agents --profile` or copy `.opencode/agents/` into the project.
 
-Update with `npx skills update` or `npx groundstack update`. The CLI is private in Phase 5.
+Update with `npx skills update` or `npx groundstack update`. The CLI is private in Phase 5 and 6.
 
 ## Templates
 
@@ -149,5 +155,6 @@ No starter includes CI. Add CI only with explicit approval. The fullstack starte
 5. Fix the skill and rerun if it fails.
 6. For agents, use a sandbox copy with the agent files and check the permission boundary, the handoff report, and the skill fallback.
 7. For templates, copy the starter to a temp directory and run its setup, test, lint, and build commands.
+8. For `fit`, use a read-only repo or temp copy and confirm the profile is written only after approval.
 
 Host support and portability rules live in [COMPATIBILITY.md](COMPATIBILITY.md).

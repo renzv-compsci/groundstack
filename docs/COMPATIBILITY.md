@@ -36,6 +36,7 @@ Skills must not:
 - **Templates.** Starters are plain project folders. The code, README, PR template, and AGENTS.md seed are host-agnostic. The bundled agent files are OpenCode-native; if another host does not support them, keep the files and use the skill fallback.
 - **Router.** The front-door router is `groundstack`. Historical docs and eval results may say `host`; current docs use `@groundstack`.
 - **CLI and doctor.** The CLI and doctor are Node tools, not host-specific skills. They use `skills-lock.json` and the `skills` engine. If the CLI is unavailable, use `npx skills` directly.
+- **Skill fit.** `fit` is read-only and host-agnostic. It writes `.groundstack/profile.json` only after approval. The profile is not a second lockfile.
 - **Discovery.** OpenCode treats the directory path as the skill ID and `name` as a label. Keep them identical anyway.
 
 ## Known gaps
@@ -51,6 +52,6 @@ Skills must not:
 - No subagents: the main session uses `@lint`, `@proof`, `@taste`, or `@smoke` directly.
 - No agent installed: the main session uses the matching skill.
 - No bundled agents: keep the starter files and use the skill fallback.
-- No CLI: use `npx skills` and `node skills/doctor/scripts/doctor.mjs` directly.
+- No CLI: use `npx skills --skill ...` and `node skills/doctor/scripts/doctor.mjs` directly. The profile is optional JSON and can be maintained by hand.
 - No shell: `proof` marks the verdict incomplete and lists the missing check.
 - No file search: `probe` asks for paths or narrows with file reads.

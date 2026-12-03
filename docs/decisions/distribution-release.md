@@ -10,7 +10,7 @@ The lockfile is `skills-lock.json`. No second lockfile is introduced.
 
 ## Private first
 
-The package is private at `0.1.0`. `npm link` and a packed tarball are the test paths. Public npm publish is deferred until explicit approval.
+The package is private. Phase 5 started at `0.1.0`; Phase 6 is `0.2.0`. `npm link` and a packed tarball are the test paths. Public npm publish is deferred until explicit approval.
 
 ## Doctor is read-only
 
