@@ -6,7 +6,7 @@ Use a temp project and a tag or commit pin.
 
 ## Check
 
-Run `groundstack add --pin <tag>` with `--dry-run` or a disposable install.
+Run `groundstack add --all --pin <tag>` with `--dry-run` or a disposable install.
 
 ## Expected
 

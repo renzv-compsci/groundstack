@@ -5,6 +5,7 @@
 - Run `init` on a non-empty target without `--force`.
 - Run `template` and confirm no skills install.
 - Run `agents` on an existing agent without `--force`.
+- Run `add` with no selection and confirm it stops with guidance.
 - Scan output for secrets and local paths.
 
 ## Expected

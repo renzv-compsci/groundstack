@@ -7,7 +7,7 @@ Run `node bin/groundstack.mjs help --no-banner`.
 ## Expected
 
 - Every command is listed.
-- The flags are listed.
+- The flags are listed, including `--profile`, `--skill`, and `--all`.
 - The text is accurate.
 
 ## Fail if

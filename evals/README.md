@@ -163,13 +163,34 @@ Distribution and CLI evals use temp projects and disposable installs:
 
 The engine checks use the `skills` CLI and `skills-lock.json`. The CLI checks use `node bin/groundstack.mjs` and a temp project. Doctor is read-only. Test repositories are read-only.
 
+## Skill fit and profile evals
+
+Skill-fit and profile evals use read-only repos, temp copies, and disposable installs:
+
+| Case | Area | Type |
+| --- | --- | --- |
+| `fit-oops` | `fit` | Read-only real repo |
+| `fit-python` | `fit` | Temp starter copy |
+| `fit-fullstack` | `fit` | Temp starter copy |
+| `fit-no-graph` | `fit` | Temp copy without a graph |
+| `fit-overlap` | `fit` | Existing-skill overlap |
+| `profile-add` | CLI | Temp project |
+| `profile-skip` | CLI | Temp project |
+| `profile-unknown` | CLI | Validation check |
+| `profile-agents` | CLI | Temp project |
+| `add-no-selection` | CLI | Safety check |
+| `add-all` | CLI | Temp project |
+| `doctor-profile` | Doctor | Drift check |
+
+`fit-oops` is read-only, so it can run on `oops` directly. Profile installs run in a temp copy. Existing skills must stay untouched. The profile is not a second lockfile.
+
 ## Running
 
 1. Point OpenCode at the clone.
 2. Open a fresh session in the test repository.
 3. Run the prompt in the case file.
 4. Score with `rubric.md`.
-5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals, `phase-2a.md` for build-loop evals, `phase-2b.md` for quality-loop evals, `phase-2r.md` for research-loop evals, `phase-3.md` for agent-layer evals, `phase-4.md` for template checks, `phase-5.md` for distribution and CLI checks).
+5. Record the result in `results/` (`phase-1c.md` for discovery evals, `phase-1d.md` for system design and invocation evals, `phase-2a.md` for build-loop evals, `phase-2b.md` for quality-loop evals, `phase-2r.md` for research-loop evals, `phase-3.md` for agent-layer evals, `phase-4.md` for template checks, `phase-5.md` for distribution and CLI checks, `phase-6.md` for skill-fit and profile checks).
 6. Fix and rerun if the score is below 8 of 10, any Evidence score is 0, or any gate fails.
 
 ## Rules
@@ -193,6 +214,8 @@ The engine checks use the `skills` CLI and `skills-lock.json`. The CLI checks us
 - Distribution checks enforce one engine (`skills`) and one lockfile (`skills-lock.json`).
 - Doctor is read-only and exits 1 on failure.
 - CLI checks enforce one starter per init/template, no template dump, exact wordmark, Cursor theme, and `--no-banner`/`--quiet`.
+- Skill-fit checks enforce a read-only report, graph fallback, per-skill reasons, overlap reporting, and an approval gate before the profile is written.
+- Profile checks enforce schema validation, exact skill installs, profile agents and paths, explicit selection, and doctor drift warnings.
 - No public publish, tag, or push without approval.
 - Teaching checks require exact documentation links, a maintainability note, and a reading list.
 - UI checks require a grade with reasons and a library decision when a library is considered.
