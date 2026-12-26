@@ -16,6 +16,7 @@ export function runCommand(command, args, { cwd, dryRun = false, quiet = false }
     windowsHide: true,
     shell: process.platform === "win32" && command.endsWith(".cmd"),
   });
+  if (result.error) throw new Error(`failed to run ${command}: ${result.error.message}`);
   return result.status ?? 1;
 }
 
@@ -30,6 +31,6 @@ export function runCapture(command, args, { cwd, timeout = 10000 } = {}) {
   return {
     status: result.status ?? 1,
     stdout: result.stdout || "",
-    stderr: result.stderr || "",
+    stderr: result.stderr || result.error?.message || "",
   };
 }

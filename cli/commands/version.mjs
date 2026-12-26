@@ -1,8 +1,9 @@
 import { engineVersion } from "../lib/engine.mjs";
+import { CHANNEL, packageVersion } from "../lib/version.mjs";
 
 export function versionCommand(ctx) {
-  console.log("CLI       0.2.0");
+  console.log(`CLI       ${packageVersion()}`);
   console.log(`Engine    ${engineVersion(ctx.cwd)}`);
   console.log(`Node      ${process.versions.node}`);
-  console.log("Channel   private");
+  console.log(`Channel   ${CHANNEL}`);
 }

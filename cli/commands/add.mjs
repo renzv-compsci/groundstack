@@ -25,7 +25,7 @@ export async function addCommand(ctx) {
         quiet: Boolean(ctx.flags.quiet),
       },
     );
-    if (status !== 0) throw new Error("skills engine failed during add");
+    if (status !== 0) throw new Error("skills engine failed during add. Check the output above, then retry.");
   }
 
   if (ctx.flags.agents) {

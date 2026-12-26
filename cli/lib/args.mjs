@@ -43,8 +43,23 @@ export function parseCliArgs(argv) {
 export function usage() {
   return `Usage: groundstack <command> [options]
 
+Fit-first:
+  New project:
+    groundstack init <starter> [dir]
+    Run @fit in your agent, approve .groundstack/profile.json, then:
+      groundstack add --profile .groundstack/profile.json
+      groundstack agents --profile .groundstack/profile.json
+      groundstack doctor
+
+  Existing repo:
+    groundstack add --skill groundstack --skill fit --skill doctor
+    Run @fit, approve .groundstack/profile.json, then the same profile install.
+
+  Default init installs only groundstack, fit, and doctor.
+  Use --profile, --skill, or --all to override. --all installs every skill.
+
 Commands:
-  init <starter> [dir]   Copy a starter, install skills, run doctor
+  init <starter> [dir]   Copy a starter, install fit bootstrap, run doctor
   add                    Install selected skills in the current project
   agents                 Copy selected project-local agents
   template <starter> [dir] Copy one starter only
