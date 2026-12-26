@@ -55,7 +55,7 @@ docs/decisions/ decision log
 @dose -> stylist or @taste -> critic -> checker -> @lastpack
 ```
 
-Read `AGENTS.md` for the full skill and agent list.
+Run `@fit` after init to choose the profile. Read `AGENTS.md` for the full skill and agent list.
 
 ## CI
 

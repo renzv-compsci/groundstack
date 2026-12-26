@@ -2,15 +2,15 @@
 
 ## One engine: the skills CLI
 
-Groundstack uses the `skills` CLI for fetching, private authentication, linking or copying, updates, restore, checks, and the lockfile. It does not implement a second installer.
+Groundstack uses the `skills` CLI for fetching, linking or copying, updates, restore, checks, and the lockfile. It does not implement a second installer.
 
 ## One lockfile: skills-lock.json
 
 The lockfile is `skills-lock.json`. No second lockfile is introduced.
 
-## Private first
+## Public release
 
-The package is private. Phase 5 started at `0.1.0`; Phase 6 is `0.2.0`. `npm link` and a packed tarball are the test paths. Public npm publish is deferred until explicit approval.
+Groundstack `1.0.0` is published as the unscoped public npm package `groundstack`. The repository is public at `renzv-compsci/groundstack`. Public installs use `npx groundstack` and `npx skills add renzv-compsci/groundstack@v1.0.0` without extra authentication. Publishing, tagging, and repository visibility are approval gates.
 
 ## Doctor is read-only
 
@@ -20,13 +20,17 @@ The package is private. Phase 5 started at `0.1.0`; Phase 6 is `0.2.0`. `npm lin
 
 `init` and `template` copy starters. `add`, `update`, `remove`, `list`, `check`, and `install` delegate to the engine. `doctor` runs the installed doctor script.
 
+## Fit-first init
+
+Default `init` installs only `groundstack`, `fit`, and `doctor`, then points to `@fit` and the approved profile. `--profile`, `--skill`, and `--all` are explicit overrides.
+
 ## No template dump
 
 `init` copies one starter. It never installs every template. `add` does not copy templates.
 
 ## No secrets
 
-Private authentication uses the existing environment. Tokens are never printed or written into the project.
+Tokens are never printed or written into the project. Public installs require no extra authentication.
 
 ## Fixed wordmark and Cursor theme
 

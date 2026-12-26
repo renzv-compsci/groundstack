@@ -34,7 +34,7 @@ Skills must not:
 - **Agents.** OpenCode and Claude Code use Markdown. Codex uses TOML. Keep the procedure in a skill and wrap it in a thin agent only when permissions or model choice justify it. Phase 3 ships four project-local OpenCode agents in `.opencode/agents/`: `vision`, `guard`, `style`, and `custodian`.
 - **Config.** OpenCode reads its config file (`opencode.jsonc` or `opencode.json`) and the `skills` array. Claude Code and Codex have their own config. Do not put host config in a skill.
 - **Templates.** Starters are plain project folders. The code, README, PR template, and AGENTS.md seed are host-agnostic. The bundled agent files are OpenCode-native; if another host does not support them, keep the files and use the skill fallback.
-- **Router.** The front-door router is `groundstack`. Historical docs and eval results may say `host`; current docs use `@groundstack`.
+- **Router.** The front-door router is `groundstack`. Older notes may say `host`; current docs use `@groundstack`.
 - **CLI and doctor.** The CLI and doctor are Node tools, not host-specific skills. They use `skills-lock.json` and the `skills` engine. If the CLI is unavailable, use `npx skills` directly.
 - **Skill fit.** `fit` is read-only and host-agnostic. It writes `.groundstack/profile.json` only after approval. The profile is not a second lockfile.
 - **Discovery.** OpenCode treats the directory path as the skill ID and `name` as a label. Keep them identical anyway.

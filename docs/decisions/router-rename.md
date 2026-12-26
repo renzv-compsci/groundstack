@@ -13,12 +13,12 @@ The front-door router is now `@groundstack`. The skill directory is `skills/grou
 - `skills/host/` moved to `skills/groundstack/`.
 - Current references use `@groundstack`.
 - Templates start with `@groundstack`.
-- Current eval cases use `@groundstack`.
+- Current docs, skills, and templates use `@groundstack`.
 
 ## What did not change
 
 - Generic host-platform language, such as “host-specific” and “Host: OpenCode”.
-- Historical eval results before Phase 5.
+- Older notes may still say `host`.
 - Historical decision notes that describe the old name.
 
 ## Compatibility

@@ -18,10 +18,12 @@ The welcome page uses the fixed wordmark and subtitle only. There is no image pa
 
 The CLI delegates distribution to the `skills` CLI and uses `skills-lock.json`. It does not add a second installer or lockfile.
 
-## Commands keep their behavior
+## Fit-first init
 
-`init` copies one starter, installs skills, keeps starter agents, runs doctor, and prints the next step. `add` installs skills only. `template` copies one starter only. `agents` copies selected agents and asks for paths.
+`init` copies one starter and installs only the bootstrap skills `groundstack`, `fit`, and `doctor`. It prints the next steps: run `@fit`, approve `.groundstack/profile.json`, then run `add --profile`, `agents --profile`, and `doctor`. Explicit `--profile`, `--skill`, and `--all` flags override the default. `--all` is the only full install.
 
-## Private preview
+`add` installs only the selected skills. `template` copies one starter only. `agents` copies selected agents and asks for paths unless a profile supplies them.
 
-The channel is private until explicit approval. The CLI does not publish, tag, or push on its own.
+## Public channel and single version source
+
+The CLI version is read from `package.json` and the channel is `public`. The welcome page and `version` command use the same source. Publishing, tagging, and pushing are separate approval gates.

@@ -2,7 +2,7 @@
 
 ## Git distribution first
 
-Use the `skills` CLI from the Git repository. No npm package or custom CLI in Phase 1. Install details live in the configuration docs.
+Use the `skills` CLI from the Git repository. Phase 1 had no npm package or custom CLI. Later phases added the public npm package and CLI; see [distribution-release.md](distribution-release.md). Install details live in the configuration docs.
 
 ## MIT license
 
