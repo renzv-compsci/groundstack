@@ -3,7 +3,7 @@ name: midnight
 description: Debug a failure by explaining the cause before the fix, with documentation for why the old approach breaks and why the fix works. Use after insomnia or taste when something fails. Produces a Debug Report with reproduction, cause, lesson, fix, docs, and regression check. Do not use to review or ship.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

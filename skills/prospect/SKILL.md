@@ -3,7 +3,7 @@ name: prospect
 description: Prospect a new project idea before building. Use for product, open-source, or ML research ideas after a Hotseat Report exists. Produces a sourced brief with prior art, market signals or data feasibility, risks, a decision scorecard, and a Project Seed. Do not use to build, plan implementation, or write code.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

@@ -3,7 +3,7 @@ name: orbit
 description: Design the system foundation from the user's draft before building. Use after prospect for open-source, paid product, or ML research projects. Produces a full System Design Brief with data flow, components, interfaces, stack, build-versus-buy, threat model, and open questions. Do not use to score the design, create diagrams, plan issues, or write code.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

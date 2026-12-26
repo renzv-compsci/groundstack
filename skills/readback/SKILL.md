@@ -3,7 +3,7 @@ name: readback
 description: Restate the user's goal and problem in your own words so they can confirm the mental model. Use after a brain dump or before a non-trivial task when the request is long, mixed, or ambiguous. Do not use for trivial requests, document summaries, or when the user asks for a plan.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

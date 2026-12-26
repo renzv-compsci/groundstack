@@ -3,7 +3,7 @@ name: taste
 description: Design, grade, and build UI. Use for frontend screens, components, layout, interaction, accessibility, or UI review. Asks dynamic UI questions, scores the UI, compares UI libraries, and writes frontend code. Do not use for backend, system design, or whole-system verification.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

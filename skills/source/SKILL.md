@@ -3,7 +3,7 @@ name: source
 description: Plan data sources, licenses, access, storage, privacy, and provenance for a research pilot or paper replication. Use after drag when the experiment needs data. Produces a Data Plan. Do not use to download, scrape, or buy data without approval, analyze data, frame the question, design the experiment, or read a paper.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

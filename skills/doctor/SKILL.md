@@ -3,7 +3,7 @@ name: doctor
 description: Check a Groundstack install without changing it. Use when the user wants to know whether Node, the skills engine, source skills, installed skills, the lockfile, links, agents, templates, or the optional skill profile are healthy. Reports PASS, WARN, and FAIL lines and exits 1 on failure. Do not use to install, update, remove, or repair anything.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

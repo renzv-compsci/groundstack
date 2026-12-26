@@ -3,7 +3,7 @@ name: proof
 description: Verify a change on the real artifact. Use when a change exists and needs proof that it works. Do not use to investigate a codebase, plan new work, or review code without running it.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

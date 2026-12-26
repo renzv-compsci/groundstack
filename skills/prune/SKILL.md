@@ -3,7 +3,7 @@ name: prune
 description: Score a system design, find what blocks it, and produce initial and final diagrams. Use after orbit to review open-source, paid product, or ML research designs. Produces a Design Review with a scorecard, failure scenarios, dynamic grill questions, patches, and diagrams. Do not use to redesign the system, plan issues, or write code.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

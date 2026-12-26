@@ -3,7 +3,7 @@ name: lint
 description: Review a diff for correctness, regressions, scope creep, missing tests, and security. Use after insomnia or taste when a change is ready for review, and again after smoke when the test diff is substantial. Reports findings with path:line and a verdict. Do not use for style-only checks, auto-formatting, test writing, verification, or shipping.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

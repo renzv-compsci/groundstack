@@ -3,7 +3,7 @@ name: roast
 description: Red-team a research thesis, proposal, or draft. Use after thesis, or after paper or source changes the evidence, when the argument needs an adversarial attack. Produces a Red Team Report and an Improvement Plan with obvious holes, hard-to-find errors, reasoning, verdict, and re-test criteria. Do not use to edit the thesis, review code, validate an idea, or write the paper.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

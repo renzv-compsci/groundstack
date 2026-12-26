@@ -3,7 +3,7 @@ name: lens
 description: Turn a research interest or thesis direction into a testable question with a hypothesis, baseline, metrics, and threats to validity. Use after thesis or prospect when a research direction needs focus. Produces a Research Frame. Do not use to design the experiment, plan data access, read a paper, or write code.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 
