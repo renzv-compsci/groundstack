@@ -14,6 +14,8 @@ S K I L L S   F O R   T H E   L A T E   S H I F T
 
 The welcome page shows Groundstack `v1.0.0`, the fit-first flow, commands, starters, docs, and public links. The version is read from `package.json`.
 
+In a TTY, the welcome page prints progressively in under a second. Animation is disabled for pipes, tests, CI, `--quiet`, `--no-banner`, and `--no-animation`; in those modes the output is immediate and unchanged. The reveal never hides the cursor, clears the screen, or changes terminal state. Ctrl+C and broken pipes stop cleanly.
+
 ## Cursor theme
 
 The CLI uses the Cursor sunset theme by default.
@@ -66,6 +68,7 @@ groundstack help
 --skill <name>
 --all
 --no-banner
+--no-animation
 --quiet
 --agents
 --frontend <path>

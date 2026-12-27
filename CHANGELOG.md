@@ -8,6 +8,7 @@
 - Kept explicit `--profile`, `--skill`, and `--all` overrides, with `--all` as the full install.
 - Made the CLI version and welcome page read `package.json`, with `Channel public` and default pin `v1.0.0`.
 - Updated the README, CLI, distribution, fit, configuration, and template guides for public installs.
+- Added a subtle progressive welcome reveal for TTY runs, disabled for non-TTY, CI, `--quiet`, `--no-banner`, and `--no-animation`.
 - Clarified terminal progress and failure messages, and verified temp-project, Windows `--copy`, and packed tarball flows.
 - Removed local test and graph artifacts from the public release tree.
 

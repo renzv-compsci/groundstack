@@ -9,6 +9,7 @@ const options = {
   pin: { type: "string" },
   source: { type: "string" },
   noBanner: { type: "boolean" },
+  noAnimation: { type: "boolean" },
   quiet: { type: "boolean" },
   agents: { type: "boolean" },
   frontend: { type: "string" },
@@ -25,6 +26,7 @@ export function parseCliArgs(argv) {
   const normalized = argv.map((arg) => {
     if (arg === "--dry-run") return "--dryRun";
     if (arg === "--no-banner") return "--noBanner";
+    if (arg === "--no-animation") return "--noAnimation";
     return arg;
   });
   const parsed = parseArgs({
@@ -84,6 +86,7 @@ Flags:
   --skill <name>         Install a specific skill; repeatable
   --all                  Install every skill
   --no-banner            Suppress the wordmark and subtitle
+  --no-animation         Print the welcome page without animation
   --quiet                Suppress progress lines
   --agents               Copy agents with add
   --frontend <path>      Frontend path for style

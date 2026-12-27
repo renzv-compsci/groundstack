@@ -46,7 +46,11 @@ export async function main(argv) {
   }
 
   if (!command) {
-    welcomePage({ noBanner: Boolean(flags.noBanner) });
+    await welcomePage({
+      noBanner: Boolean(flags.noBanner),
+      quiet: Boolean(flags.quiet),
+      noAnimation: Boolean(flags.noAnimation),
+    });
     return;
   }
 
