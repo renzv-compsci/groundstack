@@ -1,10 +1,9 @@
 {
   "name": "groundstack",
-  "version": "0.2.0",
-  "private": true,
-  "type": "module",
+  "version": "1.0.0",
   "description": "Groundstack CLI and skill pack",
   "license": "MIT",
+  "type": "module",
   "bin": {
     "groundstack": "./bin/groundstack.mjs"
   },
@@ -19,5 +18,24 @@
   },
   "scripts": {
     "start": "node bin/groundstack.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/renzv-compsci/groundstack.git"
+  },
+  "homepage": "https://github.com/renzv-compsci/groundstack#readme",
+  "bugs": {
+    "url": "https://github.com/renzv-compsci/groundstack/issues"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "opencode",
+    "skills",
+    "cli",
+    "groundstack"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

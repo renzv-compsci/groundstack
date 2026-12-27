@@ -31,6 +31,23 @@ Starters are starting points, not categories. Pick the one that covers the riski
 
 ## Copy a starter
 
+Prefer the public CLI. It copies one starter and installs the fit bootstrap (`groundstack`, `fit`, and `doctor`):
+
+```sh
+npx groundstack init python ../my-project
+cd ../my-project
+```
+
+Then open your agent, run `@fit`, approve `.groundstack/profile.json`, and install the approved profile:
+
+```sh
+npx groundstack add --profile .groundstack/profile.json
+npx groundstack agents --profile .groundstack/profile.json
+npx groundstack doctor
+```
+
+Manual copy still works.
+
 PowerShell:
 
 ```powershell
@@ -63,7 +80,7 @@ Then follow the starter README and the rename checklist below.
 | 0–1 | Copy the starter and rename the project |
 | 1–3 | Install dependencies |
 | 3–4 | Run tests, lint, and build |
-| 4–5 | Open `AGENTS.md`, install Groundstack skills, start with `@groundstack` |
+| 4–5 | Run `@fit`, approve the profile, install it, and start with `@groundstack` |
 
 This assumes a warm package cache, no CI, no deployment, and no external database. Hybrid recipes are measured separately.
 

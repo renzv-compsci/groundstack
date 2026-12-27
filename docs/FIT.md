@@ -1,6 +1,6 @@
 # Skill fit
 
-`fit` stops skill bloat. It inspects an existing repository, scores each Groundstack skill against the repo, and recommends the smallest useful profile. It does not install anything.
+`fit` stops skill bloat. It inspects a repository, including a freshly initialized starter, scores each Groundstack skill against the repo, and recommends the smallest useful profile. It does not install anything.
 
 Templates answer "where do I start?" `fit` answers "what belongs in this repo?"
 
@@ -24,6 +24,35 @@ The cost is not disk space. The cost is a larger trigger surface, more irrelevan
 5. **Install command**: the exact command the user approves.
 
 `fit` is read-only by default. Its only permitted write is `.groundstack/profile.json`, and only after approval. It never installs or removes.
+
+## Fit-first flow
+
+`groundstack init` installs only the bootstrap skills: `groundstack`, `fit`, and `doctor`.
+
+New project:
+
+```sh
+npx groundstack init fullstack my-app
+cd my-app
+```
+
+Then open your agent, run `@fit`, review the report, and approve `.groundstack/profile.json`. Install the approved profile:
+
+```sh
+npx groundstack add --profile .groundstack/profile.json
+npx groundstack agents --profile .groundstack/profile.json
+npx groundstack doctor
+```
+
+Existing repo:
+
+```sh
+npx groundstack add --skill groundstack --skill fit --skill doctor
+```
+
+Then run `@fit`, approve the profile, and run the same `add --profile`, `agents --profile`, and `doctor` commands.
+
+Use `npx groundstack add --all` only when you want every skill. Explicit `--profile`, `--skill`, and `--all` flags override the default `init` bootstrap. The bootstrap path does not overwrite `AGENTS.md`.
 
 ## Graph-aware inspection
 
@@ -83,7 +112,7 @@ Example:
 ```json
 {
   "version": 1,
-  "source": "groundstack@v0.2.0",
+  "source": "groundstack@v1.0.0",
   "profile": "build-quality-ui",
   "skills": [
     "groundstack",
@@ -140,7 +169,7 @@ The profile is not a second lockfile. `skills-lock.json` remains the install loc
 ## Install the profile
 
 ```sh
-groundstack add --profile .groundstack/profile.json
+npx groundstack add --profile .groundstack/profile.json
 ```
 
 The CLI validates the profile, passes only its skills to the `skills` engine, and writes only those entries to `skills-lock.json`.
@@ -148,19 +177,19 @@ The CLI validates the profile, passes only its skills to the `skills` engine, an
 Copy the profile agents and paths:
 
 ```sh
-groundstack agents --profile .groundstack/profile.json
+npx groundstack agents --profile .groundstack/profile.json
 ```
 
 Install without a profile:
 
 ```sh
-groundstack add --skill groundstack --skill probe --skill proof
-groundstack add --all
+npx groundstack add --skill groundstack --skill probe --skill proof
+npx groundstack add --all
 ```
 
-`groundstack add` with no selection stops and prints the available choices. `--all` is explicit.
+`npx groundstack add` with no selection stops and prints the available choices. `--all` is explicit.
 
-`init` keeps full-install behavior by default for compatibility, but accepts `--profile`, `--skill`, and `--all`.
+`groundstack init` installs only `groundstack`, `fit`, and `doctor` by default. It accepts `--profile`, `--skill`, and `--all` as explicit overrides.
 
 ## Overlap handling
 

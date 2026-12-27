@@ -1,9 +1,9 @@
 ---
 name: fit
-description: Inspect an existing repository and recommend the smallest useful Groundstack skill and agent profile. Use before installing Groundstack into a repo, or when the installed skill set feels bloated. Produces a Skill Fit Report and a profile file. Does not install, remove, or edit project files without approval.
+description: Inspect a repository and recommend the smallest useful Groundstack skill and agent profile. Use before installing Groundstack into a repo, after init creates a fresh starter, or when the installed skill set feels bloated. Produces a Skill Fit Report and a profile file. Does not install, remove, or edit project files without approval.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 
@@ -14,6 +14,7 @@ Find the smallest Groundstack profile that fits this repo.
 ## Use when
 
 - An existing repo is about to get Groundstack.
+- A fresh starter was just created and needs a profile.
 - The installed skill set feels bloated.
 - The repo changed stack, shape, or task.
 - The user wants a skill recommendation before installing.
@@ -22,7 +23,7 @@ Find the smallest Groundstack profile that fits this repo.
 
 ## Do not use when
 
-- The repo is empty or is a new starter. Use a template or `init`.
+- The repo is truly empty and has no files to inspect. Use a template or `init` first.
 - The user wants to install. Use `groundstack add`.
 - The user wants to remove. Use `groundstack remove`.
 - The user wants a code review. Use `lint` or `vision`.
@@ -130,7 +131,7 @@ Write the profile only after approval.
 ```json
 {
   "version": 1,
-  "source": "groundstack@v0.2.0",
+  "source": "groundstack@v1.0.0",
   "profile": "build-quality-ui",
   "skills": [
     "groundstack",

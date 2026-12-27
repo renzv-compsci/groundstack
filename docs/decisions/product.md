@@ -1,8 +1,8 @@
 # Product decisions
 
-## Phase 1 names: host, probe, proof
+## Early names: host, probe, proof
 
-Router, investigator, verifier. Chosen for clarity and the route/explore/confirm sequence.
+The Phase 1 working names were host, probe, and proof. Chosen for clarity and the route/explore/confirm sequence. The router was later renamed to `groundstack`; see [router-rename.md](router-rename.md).
 
 Alternatives: barista/bloom/crema, host/sift/prove, host/trace/crema.
 
@@ -13,10 +13,6 @@ Phase 1 ships skills only. Agents are host-specific. A proven skill is the durab
 ## Author to the Agent Skills specification
 
 Use the Agent Skills layout and frontmatter, not an OpenCode-only format, so the same files can work across hosts.
-
-## Test repositories
-
-Use oops and us-ph-behavioral-contagion for Phase 1 evals. Both are read-only test subjects: no vendoring and no submodules.
 
 ## Skill length
 

@@ -3,7 +3,7 @@ name: groundstack
 description: Groundstack is the front-door router. Route a request to the right Groundstack skill. Use at the start of a non-trivial task when the next action is not obvious. Do not use for trivial questions, direct commands, or tasks where the user already named the skill.
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

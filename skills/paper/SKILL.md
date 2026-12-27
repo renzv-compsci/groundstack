@@ -3,7 +3,7 @@ name: paper
 description: Read a paper, plan a replication, and run it only with approval. Use after source or when the user wants to understand and reproduce a paper. Produces a Paper Brief, Replication Plan, or Replication Report. Do not use to write a paper, invent results, claim replication without running, or replace proof for code.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

@@ -24,6 +24,6 @@ The approved profile lives at `.groundstack/profile.json`. It records the exact 
 
 If `graphify-out/graph.json` exists, `fit` uses it. If the graph is missing, it falls back to manifests and read-only inspection and asks before building a graph. It never runs graphify silently.
 
-## Version 0.2.0
+## Version 1.0.0
 
-Phase 6 ships as the private `0.2.0` preview. There is no public publish or tag until approval.
+Groundstack ships as the public `1.0.0` release. Fit-first init installs only `groundstack`, `fit`, and `doctor`, then guides the user through the approved profile.

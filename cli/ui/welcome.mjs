@@ -1,7 +1,11 @@
 import fs from "node:fs";
+import { packageVersion } from "../lib/version.mjs";
 import { gradient, muted } from "./theme.mjs";
 
 const wordmarkUrl = new URL("../assets/groundstack-wordmark.txt", import.meta.url);
+const subtitle = "  S K I L L S   F O R   T H E   L A T E   S H I F T";
+const DEFAULT_LINE_DELAY = 6;
+const DEFAULT_WORDMARK_DELAY = 12;
 
 function readWordmark() {
   const raw = fs.readFileSync(wordmarkUrl, "utf8").replace(/\r\n/g, "\n");
@@ -10,16 +14,20 @@ function readWordmark() {
   return lines;
 }
 
-export function printWordmark() {
+function wordmarkLines() {
   const lines = readWordmark();
   const width = Math.max(...lines.map((line) => line.length), 1);
-  for (const line of lines) {
-    console.log(gradient(line, "#FF8A3D", "#FF3D9A", width));
+  return lines.map((line) => gradient(line, "#FF8A3D", "#FF3D9A", width));
+}
+
+export function printWordmark() {
+  for (const line of wordmarkLines()) {
+    console.log(line);
   }
 }
 
 export function printSubtitle() {
-  console.log(muted("  S K I L L S   F O R   T H E   L A T E   S H I F T"));
+  console.log(muted(subtitle));
 }
 
 export function printBanner({ noBanner = false } = {}) {
@@ -28,34 +36,122 @@ export function printBanner({ noBanner = false } = {}) {
   printSubtitle();
 }
 
-export function welcomePage({ noBanner = false } = {}) {
-  printBanner({ noBanner });
-  console.log("");
-  console.log("Groundstack v0.2.0 - private preview");
-  console.log("");
-  console.log("Start a new project:");
-  console.log("  npx groundstack init fullstack my-app");
-  console.log("");
-  console.log("Add to an existing project:");
-  console.log("  npx groundstack add --profile .groundstack/profile.json");
-  console.log("  npx groundstack add --all");
-  console.log("  npx groundstack agents --profile .groundstack/profile.json");
-  console.log("");
-  console.log("Explore first:");
-  console.log("  npx groundstack template base idea");
-  console.log("");
-  console.log("Check the install:");
-  console.log("  npx groundstack doctor");
-  console.log("");
-  console.log("Commands:");
-  console.log("  npx groundstack help");
-  console.log("  npx groundstack version");
-  console.log("");
-  console.log("Starters:");
-  console.log("  base, python, rust, fullstack, ml");
-  console.log("");
-  console.log("Docs:");
-  console.log("  docs/DISTRIBUTION.md");
-  console.log("  docs/CLI.md");
-  console.log("  docs/TEMPLATES.md");
+function buildWelcomeLines({ noBanner }) {
+  const lines = [];
+  let wordmarkCount = 0;
+
+  if (!noBanner) {
+    const wordmark = wordmarkLines();
+    lines.push(...wordmark);
+    wordmarkCount = wordmark.length;
+    lines.push(muted(subtitle));
+  }
+
+  lines.push(
+    "",
+    `Groundstack v${packageVersion()}`,
+    "",
+    "Start a new project:",
+    "  npx groundstack init fullstack my-app",
+    "  cd my-app",
+    "  # open your agent, run @fit, and approve .groundstack/profile.json",
+    "  npx groundstack add --profile .groundstack/profile.json",
+    "  npx groundstack agents --profile .groundstack/profile.json",
+    "  npx groundstack doctor",
+    "",
+    "Add to an existing project:",
+    "  npx groundstack add --skill groundstack --skill fit --skill doctor",
+    "  # then run @fit and approve .groundstack/profile.json",
+    "  npx groundstack add --profile .groundstack/profile.json",
+    "  npx groundstack agents --profile .groundstack/profile.json",
+    "",
+    "Full install:",
+    "  npx groundstack add --all",
+    "",
+    "Explore first:",
+    "  npx groundstack template base idea",
+    "",
+    "Commands:",
+    "  npx groundstack help",
+    "  npx groundstack version",
+    "",
+    "Starters:",
+    "  base, python, rust, fullstack, ml",
+    "",
+    "Docs:",
+    "  docs/FIT.md",
+    "  docs/CLI.md",
+    "  docs/DISTRIBUTION.md",
+    "",
+    "Links:",
+    "  https://www.npmjs.com/package/groundstack",
+    "  https://github.com/renzv-compsci/groundstack",
+  );
+
+  return { lines, wordmarkCount };
+}
+
+function isBrokenPipe(error) {
+  return (
+    error?.code === "EPIPE" ||
+    error?.code === "ERR_STREAM_DESTROYED" ||
+    error?.code === "ERR_STREAM_WRITE_AFTER_END"
+  );
+}
+
+function writeLine(stream, line) {
+  try {
+    stream.write(`${line}\n`);
+    return true;
+  } catch (error) {
+    if (isBrokenPipe(error)) return false;
+    throw error;
+  }
+}
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function shouldAnimateWelcome({
+  noBanner = false,
+  quiet = false,
+  noAnimation = false,
+  stream = process.stdout,
+  env = process.env,
+} = {}) {
+  if (noBanner || quiet || noAnimation) return false;
+  if (env.CI || env.TERM === "dumb") return false;
+  return Boolean(stream.isTTY);
+}
+
+export async function welcomePage({
+  noBanner = false,
+  quiet = false,
+  noAnimation = false,
+  stream = process.stdout,
+  env = process.env,
+  lineDelay = DEFAULT_LINE_DELAY,
+  wordmarkDelay = DEFAULT_WORDMARK_DELAY,
+} = {}) {
+  const { lines, wordmarkCount } = buildWelcomeLines({ noBanner });
+
+  if (!shouldAnimateWelcome({ noBanner, quiet, noAnimation, stream, env })) {
+    for (const line of lines) {
+      if (!writeLine(stream, line)) break;
+    }
+    return;
+  }
+
+  let index = 0;
+  while (index < lines.length) {
+    const batchSize = index < wordmarkCount ? 1 : 2;
+    for (let offset = 0; offset < batchSize && index < lines.length; offset += 1) {
+      if (!writeLine(stream, lines[index])) return;
+      index += 1;
+    }
+    if (index >= lines.length) break;
+    const delay = index <= wordmarkCount ? wordmarkDelay : lineDelay;
+    if (delay > 0) await wait(delay);
+  }
 }

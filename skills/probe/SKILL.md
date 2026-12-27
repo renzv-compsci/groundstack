@@ -3,7 +3,7 @@ name: probe
 description: Investigate a codebase without changing it. Use when you need to understand how something works, find the cause of a bug, or locate the files a change will touch. Do not use to edit, fix, review a diff, or verify a change on the real artifact.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

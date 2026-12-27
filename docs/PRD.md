@@ -1,6 +1,6 @@
 # Product brief
 
-**Status:** Draft, subject to approval.
+**Status:** Public 1.0.0 release.
 **Platform:** OpenCode CLI first, portable skills where practical.
 **Repository:** `renzv-compsci/groundstack`
 
@@ -54,9 +54,9 @@ The agent layer adds four project-local subagents: `vision` for review, `guard` 
 
 The template layer adds five starters: `base`, `python`, `rust`, `fullstack`, and `ml`. `base` is code-free for exploration. Recipes cover overlap between starters. Starters are starting points, not categories.
 
-The distribution layer uses the `skills` CLI as the only engine and `skills-lock.json` as the only lockfile. The `groundstack` CLI wraps starters, agents, doctor, and the engine. The router is `groundstack`, not `host`. The package is private first; public publish is deferred.
+The distribution layer uses the `skills` CLI as the only engine and `skills-lock.json` as the only lockfile. The `groundstack` CLI wraps starters, agents, doctor, and the engine. The router is `groundstack`, not `host`. The package is public at `1.0.0`; publishing and repository visibility are approval gates.
 
-The fit layer inspects an existing repo, scores every relevant skill, and recommends the smallest useful profile. The approved profile lives at `.groundstack/profile.json`. `groundstack add --profile` installs only that set, and `groundstack add` requires an explicit selection. `fit` is read-only and never installs.
+The fit layer inspects a repository, including a freshly initialized starter, scores every relevant skill, and recommends the smallest useful profile. The approved profile lives at `.groundstack/profile.json`. `groundstack add --profile` installs only that set, and `groundstack add` requires an explicit selection. `fit` is read-only by default and never installs. Default `init` installs only `groundstack`, `fit`, and `doctor`, then guides the user through the approved profile.
 
 The pack is installed into a project, not rebuilt inside it. Skills are the durable layer. Agents and templates are thin wrappers added only when they earn their place.
 
@@ -88,7 +88,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - Templates are starting points, not categories.
 - One engine and one lockfile.
 - Skill fit before install; no skill bloat.
-- Private first; public publish only with approval.
+- Public release with explicit publish and visibility gates.
 - Agents and templates are thin wrappers.
 - Distribution is git-first.
 - 8/10 baseline, 9 strong, 10 excellent with calibration.
@@ -103,7 +103,7 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 - Impose one architecture on every project.
 - Add broad domain skills.
 - Ship agents, templates, or a CLI before their phase.
-- Publish an npm package without explicit approval.
+- Publish an npm package or change repository visibility without explicit approval.
 - Support every host before the core loops are proven.
 - Add CI/CD to templates without approval.
 - Create commits or pull requests without approval.
@@ -112,30 +112,29 @@ The pack is installed into a project, not rebuilt inside it. Skills are the dura
 
 | Phase | Scope | Exit |
 | --- | --- | --- |
-| 0. Decisions | License, names, test repos, root `AGENTS.md`, commit style | No ambiguity |
-| 1A. Foundation | Docs, rules, license, decision graph, repository hygiene | A new reader understands the repo |
-| 1B. Development loop | `groundstack`, `probe`, `proof`, evals | Works in two real repositories |
-| 1C. Discovery | `readback`, `hotseat`, `prospect`, evals | Idea is aligned, challenged, and evidence-backed |
+| 0. Decisions | License, names, root `AGENTS.md`, commit style | No ambiguity |
+| 1A. Foundation | Docs, rules, license, decision notes, repository hygiene | A new reader understands the repo |
+| 1B. Development loop | `groundstack`, `probe`, `proof` | Works in temp projects |
+| 1C. Discovery | `readback`, `hotseat`, `prospect` | Idea is aligned, challenged, and evidence-backed |
 | 1C.1. Explicit-only | Every skill is explicit-only | No surprise activation |
-| 1D. System design | `orbit`, `prune`, `season`, evals | Design is scored, diagrammed, and planned |
+| 1D. System design | `orbit`, `prune`, `season` | Design is scored, diagrammed, and planned |
 | 2A. Build loop | `dose`, `insomnia`, `midnight`, `taste` | Change planned, built, debugged, UI graded, verified |
 | 2B. Quality loop | `lint`, `smoke`, `lastpack` | Reviewed, tested, drafted, shipped on approval |
 | 2R. Research loop | `thesis`, `roast`, `lens`, `drag`, `source`, `paper` | Thesis, red team, question, experiment, data plan, paper replication |
 | 3. Agents | `vision`, `guard`, `style`, `custodian` | Permissions enforced, context handoff works |
 | 4. Templates | `base`, Python, Rust, fullstack, ML, recipes | New repo in five minutes, PR template default, CI on approval |
-| 5. Distribution and CLI | `skills` engine, lockfile, doctor, `groundstack` CLI, welcome page | One private CLI installs, updates, diagnoses, and starts projects |
+| 5. Distribution and CLI | `skills` engine, lockfile, doctor, `groundstack` CLI, welcome page | One CLI installs, updates, diagnoses, and starts projects |
 | 6. Skill fit | `fit`, `.groundstack/profile.json`, selective `add`, profile agents, doctor drift check | Only relevant skills install; existing skills stay untouched |
 
-The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
+The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final. Release `1.0.0` makes the CLI and skills public and makes fit-first init the default.
 
 ## Phase 1B success criteria
 
 - All three skills load by ID in OpenCode.
-- Each skill triggers on its eval prompt and stays quiet on an unrelated prompt.
+- Each skill triggers on its intended request and stays quiet on unrelated requests.
 - Each skill produces inspectable evidence.
 - No `SKILL.md` exceeds 250 lines.
-- The loop is tested in `oops` and `us-ph-behavioral-contagion`.
-- Decision context is queryable through `graphify-out/`.
+- The loop is validated in disposable temp projects.
 - The repository is documented and has a readable commit history.
 - Node is 22.20 or later, so `npx skills` can install the pack later.
 
@@ -145,9 +144,9 @@ The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
 - `hotseat` asks one question at a time, stays within the question budget, and produces a Hotseat Report and Prospect Agenda.
 - `prospect` uses the Prospect Agenda, produces a claim ledger and scorecard, and writes a Project Seed.
 - `prospect` never invents sources and never softens a drop verdict.
-- The fixture evals pass without web access.
-- The live evals are marked inconclusive when web access is unavailable.
-- The end-to-end discovery handoff eval passes.
+- Discovery validation works without web access.
+- Live research checks are marked inconclusive when web access is unavailable.
+- The discovery handoff runs `readback -> hotseat -> prospect`.
 
 ## Phase 1D success criteria
 
@@ -156,8 +155,7 @@ The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
 - `prune` scores every dimension, creates initial and final diagrams, and gives a verdict.
 - `season` produces a Roadmap and Issue Plan with tags and stop conditions.
 - `season` creates nothing without explicit approval.
-- The fixture chain passes.
-- The graph is refreshed.
+- The design chain is validated in a fixture project.
 
 ## Phase 2A success criteria
 
@@ -166,14 +164,14 @@ The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
 - `midnight` states the cause before editing, documents why the old approach broke and why the fix works, and writes a lesson.
 - `taste` asks dynamic UI questions, compares UI libraries when relevant, writes a performance budget when relevant, grades the UI, and builds frontend changes.
 - The loop works on a real change.
-- Each skill has an eval at 8/10 or better.
+- Each skill is validated in a disposable temp project and meets the 8/10 quality bar.
 
 ## Phase 2B success criteria
 
 - `lint` reports correctness, regressions, scope creep, missing tests, and security with `path:line`, and stays read-only.
 - `smoke` writes a failing test first, then a passing one, across unit, integration, and end-to-end levels as relevant, and never edits production code.
 - `lastpack` drafts a commit plan and pull request by default and creates commits, push, PR, or merge only with the matching explicit approval.
-- Each skill has an eval at 8/10 or better.
+- Each skill is validated in a disposable temp project and meets the 8/10 quality bar.
 
 ## Phase 2R success criteria
 
@@ -185,7 +183,7 @@ The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
 - `source` produces a data plan with sources, license, access, contacts, storage, privacy, and provenance.
 - `paper` produces a replication plan and does not claim replication without running it.
 - No invented sources, data, licenses, contacts, or results.
-- Each skill has an eval at 8/10 or better.
+- Each skill is validated in a disposable temp project and meets the 8/10 quality bar.
 
 ## Phase 3 success criteria
 
@@ -198,7 +196,7 @@ The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
 - Agent launch requires approval unless the user named the agent.
 - The main session falls back to the skill when an agent is unavailable.
 - `insomnia` Pair mode works one step at a time.
-- Each agent has an eval at 8/10 or better.
+- Each agent is validated in a sandbox copy and meets the 8/10 quality bar.
 
 ## Phase 4 success criteria
 
@@ -210,13 +208,13 @@ The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
 - CI workflows are omitted by default and added only with approval.
 - No skill duplication, secrets, or local paths.
 - `base` and the four starters are ready in under five minutes with a warm cache.
-- Each template has an eval at 8/10 or better.
+- Each template is validated in a clean temp copy.
 
 ## Phase 5 success criteria
 
 - `@groundstack` is the router and no current `@host` references remain.
 - Node is 22.20 or later.
-- `npx skills add` works with the private repository.
+- `npx skills add` works with the public repository.
 - `skills-lock.json` restores, updates, and pins.
 - Version pinning and the Windows copy fallback are tested.
 - `doctor` checks Node, skills, duplicates, lockfile, links, agents, and templates.
@@ -224,17 +222,18 @@ The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
 - The approved wordmark prints exactly, and the Cursor theme is the default.
 - `--no-banner` and `--quiet` work.
 - No portrait, coffee art, runtime logo rendering, second installer, or second lockfile.
-- No public npm publish without approval.
-- Evals, docs, decisions, and graph are updated.
+- Public publish and repository visibility are explicit approval gates.
+- Docs and decisions are updated.
 
 ## Phase 6 success criteria
 
-- `fit` inspects an existing repo read-only and produces a Skill Fit Report.
-- `fit` uses graphify when available and falls back cleanly when it is absent.
+- `fit` inspects a repository, including a fresh starter, read-only and produces a Skill Fit Report.
+- `fit` uses optional graph input when available and falls back cleanly when it is absent.
 - Every recommended skill has a score and a reason.
 - Existing skills and agents are inventoried and never deleted.
 - The profile schema is version 1 and validates skills, agents, paths, skip, and overlaps.
 - The profile is written only after approval.
+- Default `init` installs only `groundstack`, `fit`, and `doctor` and prints the fit-first next steps.
 - `groundstack add` requires `--profile`, `--skill`, or `--all`.
 - `groundstack add --profile` installs exactly the profile.
 - `groundstack add --skill` installs exactly the named skills.
@@ -243,5 +242,5 @@ The Phase 2A, 2B, 2R, 3, 4, 5, and 6 names are final.
 - Local source installs support the same skill filter.
 - `doctor` reports profile drift without removing anything.
 - Existing custom skills stay untouched.
-- Version is `0.2.0` and private.
-- Evals, docs, decisions, and graph are updated.
+- Version is `1.0.0` and public.
+- Docs and decisions are updated.

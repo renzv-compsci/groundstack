@@ -24,11 +24,12 @@ docs/research/README.md
 
 ## Next step
 
-1. Write the problem in `docs/notes/`.
-2. Record the first decisions in `docs/decisions/`.
-3. Use `@readback`, `@hotseat`, and `@prospect`.
-4. If the project becomes code, copy a stack starter into the project.
-5. Delete this README and write your own.
+1. Run `@fit` to choose the skill profile.
+2. Write the problem in `docs/notes/`.
+3. Record the first decisions in `docs/decisions/`.
+4. Use `@readback`, `@hotseat`, and `@prospect`.
+5. If the project becomes code, copy a stack starter into the project.
+6. Delete this README and write your own.
 
 ## CI
 

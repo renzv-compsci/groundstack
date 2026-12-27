@@ -5,7 +5,6 @@ const HEX = {
   orange: "#FF8A3D",
   coral: "#FF5F6D",
   pink: "#FF3D9A",
-  private: "#6B7280",
 };
 
 function hexToRgb(hex) {

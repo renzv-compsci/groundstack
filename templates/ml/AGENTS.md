@@ -33,7 +33,7 @@ Python 3.12, uv, pytest, ruff, pandas, scikit-learn.
 
 ## Groundstack
 
-Start with `@groundstack`.
+Run `@fit` to choose the profile, then start with `@groundstack`.
 
 Recommended skills:
 - Discovery: `readback`, `hotseat`, `prospect`

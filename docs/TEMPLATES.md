@@ -11,7 +11,26 @@ base + starters + recipes
 - `base` is the code-free exploration starter.
 - `python`, `rust`, `fullstack`, and `ml` are working starters.
 - Recipes explain how to combine starters.
-- There is no generator. The Phase 5 CLI copies a starter; it does not compose one.
+- The CLI copies one starter; it does not compose one.
+
+## Fit-first flow
+
+Use the public CLI for a new starter:
+
+```sh
+npx groundstack init fullstack my-app
+cd my-app
+```
+
+The default `init` installs only `groundstack`, `fit`, and `doctor`. Open your agent, run `@fit`, approve `.groundstack/profile.json`, then run:
+
+```sh
+npx groundstack add --profile .groundstack/profile.json
+npx groundstack agents --profile .groundstack/profile.json
+npx groundstack doctor
+```
+
+Use `--all` only for an explicit full install.
 
 ## Starters
 
@@ -95,7 +114,7 @@ Recipes are guides, not generators. They say what to copy, what to merge, and ho
 | 0–1 | Copy the starter and rename the project |
 | 1–3 | Install dependencies |
 | 3–4 | Run tests, lint, and build |
-| 4–5 | Open `AGENTS.md`, install Groundstack skills, start with `@groundstack` |
+| 4–5 | Run `@fit`, approve the profile, install it, and start with `@groundstack` |
 
 Assumptions: warm package cache, no CI, no deployment, no external database, standard laptop. Hybrid recipes are measured separately.
 

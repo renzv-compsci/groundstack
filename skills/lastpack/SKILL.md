@@ -3,7 +3,7 @@ name: lastpack
 description: Draft the final commits and pull request, then create them only with explicit approval. Use after proof when the change is reviewed, tested, and verified. Groups related files into coherent commits and produces commit messages, PR title and body, evidence, risks, and rollback. Do not use to review, test, debug, implement, or publish a package.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 
@@ -95,7 +95,7 @@ Rules:
 | --- | --- | --- | --- |
 | 1 | `docs: add quality loop guide` | `docs/QUALITY_LOOP.md`, `docs/decisions/quality-loop.md` | Same docs context |
 | 2 | `docs: update readme for quality loop` | `README.md` | Different audience and context |
-| 3 | `test(evals): add phase 2b cases` | `evals/cases/...` | Same eval context |
+| 3 | `test: add timer regression cases` | `tests/chimeUtils.test.ts` | Same test context |
 
 For each commit, draft:
 

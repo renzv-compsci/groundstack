@@ -48,7 +48,7 @@ docs/decisions/ decision log
 -> @lint -> @smoke -> @proof -> @lastpack
 ```
 
-Read `AGENTS.md` for the full skill and agent list.
+Run `@fit` after init to choose the profile. Read `AGENTS.md` for the full skill and agent list.
 
 ## CI
 

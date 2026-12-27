@@ -3,7 +3,7 @@ name: insomnia
 description: Implement an approved change plan with the smallest diff, a security pass, and a teaching layer. Use Build mode for the approved plan or Pair mode for one approved step at a time. Do not use to investigate, review, verify, or ship.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

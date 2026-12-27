@@ -33,6 +33,8 @@ export const KNOWN_SKILLS = [
   "fit",
 ];
 
+export const BOOTSTRAP_SKILLS = ["groundstack", "fit", "doctor"];
+
 const TOP_LEVEL_FIELDS = new Set([
   "version",
   "source",
@@ -192,7 +194,7 @@ function assertKnownSkills(skills) {
   return uniqueSkills(skills);
 }
 
-export function resolveSelection(flags, { cwd = process.cwd(), defaultAll = false, command = "add" } = {}) {
+export function resolveSelection(flags, { cwd = process.cwd(), defaultSkills = null, command = "add" } = {}) {
   const explicitSkills = Array.isArray(flags.skill) ? flags.skill : flags.skill ? [flags.skill] : [];
   const hasProfile = Boolean(flags.profile);
   const hasSkills = explicitSkills.length > 0;
@@ -210,15 +212,34 @@ export function resolveSelection(flags, { cwd = process.cwd(), defaultAll = fals
       warnings: loaded.warnings,
       skills: loaded.profile.skills,
       all: false,
+      defaulted: false,
     };
   }
 
   if (hasSkills) {
-    return { profile: null, profilePath: null, warnings: [], skills: assertKnownSkills(explicitSkills), all: false };
+    return {
+      profile: null,
+      profilePath: null,
+      warnings: [],
+      skills: assertKnownSkills(explicitSkills),
+      all: false,
+      defaulted: false,
+    };
   }
 
-  if (hasAll || defaultAll) {
-    return { profile: null, profilePath: null, warnings: [], skills: [], all: true };
+  if (hasAll) {
+    return { profile: null, profilePath: null, warnings: [], skills: [], all: true, defaulted: false };
+  }
+
+  if (Array.isArray(defaultSkills) && defaultSkills.length > 0) {
+    return {
+      profile: null,
+      profilePath: null,
+      warnings: [],
+      skills: [...defaultSkills],
+      all: false,
+      defaulted: true,
+    };
   }
 
   throw new Error(

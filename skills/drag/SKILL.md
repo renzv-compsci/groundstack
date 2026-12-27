@@ -3,7 +3,7 @@ name: drag
 description: Design the smallest experiment that can test a Research Frame. Use after lens when the question is testable and needs a pilot. Produces a Pilot Plan with design, sample, procedure, success, fail, and stop conditions, cost, risks, and analysis. Do not use to frame the question, acquire data, run the experiment, read a paper, or write code.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

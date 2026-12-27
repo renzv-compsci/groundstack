@@ -19,7 +19,8 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D22.20-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![OpenCode](https://img.shields.io/badge/opencode-first-111111)](https://opencode.ai/)
-![Status](https://img.shields.io/badge/status-private%20preview-ff8a3d)
+[![npm](https://img.shields.io/npm/v/groundstack?color=ff8a3d)](https://www.npmjs.com/package/groundstack)
+[![GitHub](https://img.shields.io/badge/github-renzv--compsci%2Fgroundstack-111111?logo=github)](https://github.com/renzv-compsci/groundstack)
 ![Coffee](https://img.shields.io/badge/made%20with-coffee-ff5f6d)
 
 **A personal skill pack for building with AI without handing over the wheel.**
@@ -27,6 +28,45 @@
 I kept rebuilding the same setup for every project: the rules, the loops, the permissions, the starters. Groundstack is that setup in one place. It gives the model procedures, boundaries, and a decent place to start. You still make the calls.
 
 It is explicit-only. Nothing fires on its own.
+
+## Quick start
+
+New project:
+
+```sh
+npx groundstack init fullstack my-app
+cd my-app
+```
+
+The default `init` installs only `groundstack`, `fit`, and `doctor`. Then open your agent:
+
+```text
+@fit
+```
+
+Review and approve `.groundstack/profile.json`, then install the approved profile:
+
+```sh
+npx groundstack add --profile .groundstack/profile.json
+npx groundstack agents --profile .groundstack/profile.json
+npx groundstack doctor
+```
+
+Existing repo:
+
+```sh
+npx groundstack add --skill groundstack --skill fit --skill doctor
+```
+
+Run `@fit`, approve the profile, then run the same `add --profile`, `agents --profile`, and `doctor` commands.
+
+Want every skill? Use `npx groundstack add --all`.
+
+Skills only:
+
+```sh
+npx skills add renzv-compsci/groundstack@v1.0.0 --skill groundstack --skill fit --skill doctor -a opencode
+```
 
 ## What's inside
 
@@ -45,35 +85,6 @@ Starters: `base`, `python`, `rust`, `fullstack`, `ml`.
 
 Utility: `groundstack` is the front door. `fit` picks the smallest skill profile. `doctor` checks the install.
 
-## Start here
-
-```sh
-npx groundstack init fullstack my-app
-cd my-app
-npx groundstack doctor
-```
-
-Then, inside your agent:
-
-```text
-@groundstack
-```
-
-Already have a repo? Ask `@fit` first:
-
-```text
-@fit
-```
-
-Install only the approved profile:
-
-```sh
-npx groundstack add --profile .groundstack/profile.json
-npx groundstack agents --profile .groundstack/profile.json
-```
-
-Use `npx groundstack add --all` only when you want every skill.
-
 ## The short version
 
 - Not a framework.
@@ -91,9 +102,11 @@ Use `npx groundstack add --all` only when you want every skill.
 - [Starters and recipes](docs/TEMPLATES.md)
 - [Decisions](docs/decisions/)
 
-## Status
+## Links
 
-Private preview. No public npm publish until it earns it.
+- [npm](https://www.npmjs.com/package/groundstack)
+- [GitHub](https://github.com/renzv-compsci/groundstack)
+- [Issues](https://github.com/renzv-compsci/groundstack/issues)
 
 Made with passion, love, and the last pot of coffee.
 

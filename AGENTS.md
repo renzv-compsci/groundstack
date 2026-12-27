@@ -22,9 +22,9 @@ Instructions for agents working in the Groundstack repository.
 
 ## Scope
 
-Phase 1A is foundation. Phase 1B adds `groundstack`, `probe`, and `proof`. Phase 1C adds `readback`, `hotseat`, and `prospect`, plus evals. Phase 1C.1 makes every skill explicit-only. Phase 1D adds `orbit`, `prune`, and `season`, plus evals. Phase 2A adds `dose`, `insomnia`, `midnight`, and `taste`, plus evals. Phase 2B adds `lint`, `smoke`, and `lastpack`, plus evals. Phase 2R adds `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`, plus evals. Phase 3 adds `vision`, `guard`, `style`, and `custodian`, plus `insomnia` Pair mode and evals. Phase 4 adds `base`, `python`, `rust`, `fullstack`, and `ml` starters, plus recipes and evals. Phase 5 adds distribution, `doctor`, and the private `groundstack` CLI. Phase 6 adds `fit`, skill profiles, selective installs, and doctor profile drift checks, plus evals.
+Phase 1A is foundation. Phase 1B adds `groundstack`, `probe`, and `proof`. Phase 1C adds `readback`, `hotseat`, and `prospect`. Phase 1C.1 makes every skill explicit-only. Phase 1D adds `orbit`, `prune`, and `season`. Phase 2A adds `dose`, `insomnia`, `midnight`, and `taste`. Phase 2B adds `lint`, `smoke`, and `lastpack`. Phase 2R adds `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`. Phase 3 adds `vision`, `guard`, `style`, and `custodian`, plus `insomnia` Pair mode. Phase 4 adds `base`, `python`, `rust`, `fullstack`, and `ml` starters, plus recipes. Phase 5 adds distribution, `doctor`, and the `groundstack` CLI. Phase 6 adds `fit`, skill profiles, selective installs, and doctor profile drift checks. Release `1.0.0` makes the CLI and skills public and makes fit-first init the default.
 
-Do not add a second installer, a second lockfile, or a public publish without explicit approval. Do not add broad domain skills such as "backend" or "Python". Skills are procedures.
+Do not add a second installer, a second lockfile, or publish without explicit approval. Do not add broad domain skills such as "backend" or "Python". Skills are procedures.
 
 ## Rules
 
@@ -41,35 +41,35 @@ Do not add a second installer, a second lockfile, or a public publish without ex
 - No template copies a skill procedure, adds CI by default, or commits secrets or local paths.
 - `groundstack` is the front-door router. `doctor` is read-only.
 - `fit` is read-only by default. Its only write is `.groundstack/profile.json`, with approval, and it never installs or removes.
+- Default `groundstack init` installs only `groundstack`, `fit`, and `doctor`. `--profile`, `--skill`, and `--all` are explicit overrides. A bare `add` stops with guidance.
 - One engine: the `skills` CLI. One lockfile: `skills-lock.json`. The profile is not a second lockfile. The CLI delegates and does not reimplement the engine.
-- `groundstack add` requires `--profile`, `--skill`, or `--all`. A bare `add` stops with guidance.
 - Existing skills are reported by `fit`, never deleted. No profile install overwrites `AGENTS.md`.
 - The CLI copies one starter, never dumps every template, and never publishes without approval.
 - All skills are explicit-only. Do not auto-load a skill.
 - Never edit an installed copy. Install and update per [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
-- Test development skill changes in `oops` and `us-ph-behavioral-contagion` where the skill applies. Test build-loop, quality-loop, research-loop, discovery, and system design skills with sandbox or fixture evals. Test agent permissions in sandbox copies. Validate templates in temp copies. Validate CLI and doctor flows in temp projects.
+- Test development skill changes in disposable temp projects, fixtures, or sandbox copies. Test agents in sandbox copies. Validate templates in temp copies. Validate CLI and doctor flows in temp projects.
 - Test repositories are read-only.
 - Keep one job per document. Link to another doc instead of repeating it.
 - Update the relevant doc and the decision notes in [docs/decisions/](docs/decisions/) in the same change.
-- Use Conventional Commits with the `docs`, `skills`, `evals`, and `repo` scopes. No AI attribution.
-- Refresh the decision graph with the graphify skill after changing a decision note.
+- Use Conventional Commits with the `docs`, `skills`, and `repo` scopes. No AI attribution.
+- Public release steps are approval gates: do not push, open a PR, tag, publish, change visibility, or create a release without explicit approval.
 - Run `git diff --check` before finishing.
 
 ## Definition of done
 
 - The change matches the current phase scope.
 - The docs it touches are updated.
-- A skill change has an eval case and was tested at the right layer: a real repository for development skills where applicable, a sandbox for build-loop, quality-loop, and research-loop skills, and a fixture or live run for discovery and system design skills.
-- An agent change has a permission eval, a handoff eval, and a fallback eval in a sandbox copy.
+- A skill change is validated in a disposable temp project or fixture.
+- An agent change is validated in a sandbox copy for permissions, handoff, and fallback.
 - A template change is validated in a clean temp copy with its setup, test, lint, and build commands.
 - A CLI or doctor change is validated with `node bin/groundstack.mjs`, a temp project, and a non-interactive command path.
-- A fit or profile change has a read-only fit eval and a temp profile install eval.
+- A fit or profile change is validated in a temp project.
 - `git diff --check` is clean.
-- No secrets or local paths are staged. Commit only `graphify-out/GRAPH_REPORT.md` and `graphify-out/graph.json` from the graph output.
+- No secrets or local paths are staged.
 
 ## Commands
 
-Phase 2A, 2B, 2R, 3, 4, 5, and 6 use sandbox and fixture evals in `evals/`. The decision graph is refreshed with the graphify skill.
+Use disposable temp projects and fixtures for validation. Keep test repositories read-only.
 
 ```sh
 git status

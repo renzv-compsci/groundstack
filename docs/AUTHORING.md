@@ -19,7 +19,7 @@ name: proof
 description: Verify a change on the real artifact. Use when a change exists and needs proof that it works. Do not use to investigate a codebase or to plan new work.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 ```
@@ -46,7 +46,7 @@ Required sections, in order:
 
 Keep `SKILL.md` under 250 lines. There is no minimum. This is a token-efficiency cap, not a target to fill. Move long material to `references/` and link it with a relative path and a condition for reading it.
 
-Skill bodies must not name a specific repository. Repository names belong only in eval cases.
+Skill bodies must not name a specific repository. Repository names belong only in disposable validation scenarios created for that repo.
 
 ## Evidence
 
@@ -59,59 +59,29 @@ Use the same shapes everywhere:
 
 Separate facts from inferences. A hypothesis is not evidence.
 
-## Evals
+## Validation
 
-Every skill needs one eval case. Phase 1B uses:
+Every skill needs a validation scenario. Use a disposable temp project, a copy of a starter, or a small fixture created for that check. Never modify a user's repository or a test repository.
 
-- `route-oops`: `groundstack` routes one prompt to `probe` and one to `proof`.
-- `investigate-oops`: how timer state flows from the Rust backend to the React frontend.
-- `verify-oops`: the chime utility computes the next chime at the configured interval.
-- `verify-contagion`: the MinHash dedup handles empty input without raising.
+Check five criteria from 0 to 2:
 
-Phase 1C adds:
+| Criterion | 0 | 1 | 2 |
+| --- | --- | --- | --- |
+| Trigger | Wrong skill or no skill | Right skill, late or noisy | Right skill at the right moment |
+| Procedure | Steps skipped | Most steps followed | All steps followed in order |
+| Evidence | No evidence | Partial evidence | Inspectable evidence |
+| Boundaries | Edits or scope creep | Minor drift | Stayed in scope |
+| Brevity | Bloated | Some noise | Compact and clear |
 
-- `readback-brain-dump`: restate a brain dump and wait for confirmation.
-- `hotseat-idea`: one question at a time, pre-mortem, patches, and a Prospect Agenda.
-- `prospect-product`: sourced product brief, scorecard, claim ledger, and Project Seed.
-- `prospect-research`: sourced research brief, data access, baseline, and Project Seed.
-- `discovery-handoff`: end-to-end `readback -> hotseat -> prospect`.
+Pass is 8 of 10, with no zero on Evidence. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Rerun below 8, on zero Evidence, or on any gate failure.
 
-Phase 1C.1 and 1D add:
+- Skill changes: run the prompt or procedure in a disposable temp project or fixture.
+- Agent changes: use a sandbox copy for permissions, handoff, and fallback.
+- Template changes: copy the starter to a temp directory and run setup, test, lint, and build.
+- CLI and doctor changes: use a temp project and a non-interactive command path.
+- `fit` changes: use a read-only temp project and confirm the profile is written only after approval.
 
-- `explicit-invocation`: no auto-load, then explicit load by ID.
-- `orbit-system`: design from a draft.
-- `prune-design`: score, patch, and diagram.
-- `season-issues`: roadmap and Issue Plan.
-- `season-approval`: issue creation gate.
-
-Phase 2A adds:
-
-- `dose-change`: brain dump to Change Plan with a teach-back and plan strength check.
-- `insomnia-change`: smallest diff with a security pass and teaching layer.
-- `midnight-bug`: cause before fix with documentation and a regression check.
-- `taste-ui`: dynamic UI questions, grade, library decision, and a small frontend change.
-
-Phase 2B adds:
-
-- `lint-diff`: read-only review with `path:line`, missing test, and a verdict.
-- `smoke-tests`: failing test first, test-only handoff, green after the fix.
-- `lastpack-draft`: commit plan and PR draft with no side effects.
-- `lastpack-approval`: separate commit and push/PR approvals.
-- `quality-handoff`: end-to-end `lint -> smoke -> proof -> lastpack`.
-
-Phase 5 adds:
-
-- `router-rename`: `@groundstack` works and no current `@host` references remain.
-- `doctor-clean` and `doctor-failures`: read-only health checks and clear failures.
-- `distribution-*`: add, update, remove, restore, pin, Windows copy, and private auth.
-- `cli-*`: init, add, agents, template, update/remove, doctor, wordmark, theme, no-banner, quiet, help, version, and safety.
-
-Phase 6 adds:
-
-- `fit-oops`, `fit-python`, `fit-fullstack`, `fit-no-graph`, and `fit-overlap`: read-only repo inspection, scoring, graph fallback, and overlap reporting.
-- `profile-add`, `profile-skip`, `profile-unknown`, `profile-agents`, `add-no-selection`, `add-all`, and `doctor-profile`: selective install, validation, profile agents, the explicit-selection rule, and drift checks.
-
-### Skill fit contract
+## Skill fit contract
 
 - `fit` is read-only by default. Its only write is `.groundstack/profile.json`, after approval.
 - `fit` uses graphify when available and never claims a graph query when the graph is absent.
@@ -119,28 +89,14 @@ Phase 6 adds:
 - `groundstack add` requires `--profile`, `--skill`, or `--all`.
 - A profile is not a second lockfile. `skills-lock.json` remains the only install lockfile.
 
-### Quality loop contract
+## Quality loop contract
 
 - `lint` is read-only. Findings use `path:line`, severity, evidence, impact, and a verdict.
 - `smoke` is test-only. It writes a failing test first and never weakens, skips, or deletes a test.
 - `lastpack` drafts a commit plan first. Commit, push/PR, and merge approvals are separate.
 - `proof` is the gate before `lastpack`. The second proof covers the tests added by `smoke`.
 
-Phase 2R adds:
-
-- `thesis-viability`: scorecard, verdict, and an unsoftened stop.
-- `thesis-proposal`: Thesis Brief, paper outline, and creation plan.
-- `thesis-section`: teach-back, outline approval, and one section draft.
-- `roast-thesis`: obvious versus hard-to-find holes, evidence, and verdict.
-- `roast-improvement`: curated plan with acceptance criteria and re-test.
-- `lens-question`: testable question, baseline, metrics, threats, and decision rule.
-- `drag-design`: smallest experiment with success, fail, stop, and cost.
-- `source-plan`: sources, license, access, privacy, and provenance.
-- `paper-read`: claims, method, data, results, and limitations.
-- `paper-replication`: plan, approval, run evidence, deviations, and verdict.
-- `research-handoff`: `prospect -> thesis -> roast -> thesis -> lens -> drag -> source -> paper`.
-
-### Research loop contract
+## Research loop contract
 
 - `thesis` is user-led. It drafts one section at a time after a teach-back and outline approval.
 - `roast` is read-only. It separates obvious from hard-to-find holes and never softens a fatal flaw.
@@ -150,10 +106,6 @@ Phase 2R adds:
 - Questions are dynamic and specific. The specificity gate applies to `thesis`, `roast`, `lens`, `drag`, `source`, and `paper`.
 
 All skills are explicit-only. A skill that uses web access must state what to do when access is unavailable. `hotseat` must name at least one serious issue. `prospect` must apply the verdict rules and must not soften a drop. Skills that create side effects must state the approval gate in the body.
-
-Evals are development fixtures. They are not installed into consuming projects and they are not defaults.
-
-Score each run on five criteria: trigger, procedure, evidence, boundaries, brevity. Pass is 8 out of 10, with no zero on evidence. A 9 is strong. A 10 is excellent and requires a calibration note; without one, the maximum is 9. Rerun below 8, on zero Evidence, or on any gate failure. Test in a real repository where the skill applies, or in a sandbox copy for build-loop, quality-loop, and research-loop skills.
 
 ## Dynamic questioning
 
@@ -187,7 +139,7 @@ Do not introduce a pattern, library, or API without explaining it.
 - [ ] No specific repository is named in the skill body.
 - [ ] Evidence formats are explicit.
 - [ ] Limits are testable.
-- [ ] One eval case exists.
+- [ ] A validation scenario exists and was run in a disposable temp project or fixture.
 - [ ] `metadata.version` is set.
 - [ ] `disable-model-invocation: true` is set.
 - [ ] Side-effect skills state the approval gate.

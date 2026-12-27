@@ -16,5 +16,6 @@ export function templateCommand(ctx) {
     merge: Boolean(ctx.flags.merge),
   });
   console.log(`Copied ${starter} starter to ${target}`);
-  console.log("No skills were installed. Run `groundstack add --profile` or `groundstack add --all` when ready.");
+  console.log("No skills were installed. Bootstrap fit when ready:");
+  console.log("  npx groundstack add --skill groundstack --skill fit --skill doctor");
 }

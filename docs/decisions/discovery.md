@@ -22,7 +22,7 @@ Primary sources score 2, secondary sources score 1, listicles score 0. Every cla
 
 ## Project Seed handoff
 
-`prospect` ends with a Project Seed: pitch, target user, first milestone, smallest test, non-goals, AGENTS.md seed, and first issue. This is the handoff to `host`.
+`prospect` ends with a Project Seed: pitch, target user, first milestone, smallest test, non-goals, AGENTS.md seed, and first issue. This is the handoff to `groundstack`.
 
 ## Explicit-only skills
 
@@ -30,4 +30,4 @@ Discovery is a deliberate mode. The skills do not auto-trigger. Every skill now 
 
 ## Web access failure is inconclusive
 
-If web access is unavailable and no source pack exists, the brief is incomplete and the eval is inconclusive, never pass.
+If web access is unavailable and no source pack exists, the brief is incomplete and the check is inconclusive, never pass.

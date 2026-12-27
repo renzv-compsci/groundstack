@@ -3,7 +3,7 @@ name: hotseat
 description: Put a project idea in the hot seat with relentless questions before research or build. Use after readback to find loopholes, separate the strong parts from the weak parts, and produce a patch list. Do not use for market research, data feasibility, planning, or code.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

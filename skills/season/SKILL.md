@@ -3,7 +3,7 @@ name: season
 description: Plan the build from a reviewed system design. Use after prune for open-source, paid product, or ML research projects. Produces a Roadmap and Issue Plan with phases, estimates, priorities, tags, stop conditions, and a GitHub issue approval gate. Do not use to create issues or repositories without approval, design the system, or write code.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

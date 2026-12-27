@@ -2,14 +2,18 @@ import path from "node:path";
 import { copyStarter, ensureStarter } from "../lib/fs.mjs";
 import { installFromSource } from "../lib/source.mjs";
 import { runEngine } from "../lib/engine.mjs";
-import { printProfileWarnings, resolveSelection } from "../lib/profile.mjs";
+import { BOOTSTRAP_SKILLS, printProfileWarnings, resolveSelection } from "../lib/profile.mjs";
 import { doctorCommand } from "./doctor.mjs";
 
 export async function initCommand(ctx) {
   const starter = ctx.positionals[1];
   if (!starter) throw new Error("init requires a starter: base, python, rust, fullstack, or ml");
   ensureStarter(starter);
-  const selection = resolveSelection(ctx.flags, { cwd: ctx.cwd, defaultAll: true, command: "init" });
+  const selection = resolveSelection(ctx.flags, {
+    cwd: ctx.cwd,
+    defaultSkills: BOOTSTRAP_SKILLS,
+    command: "init",
+  });
   printProfileWarnings(selection.warnings);
   const dir = ctx.positionals[2] ?? starter;
   const target = path.resolve(ctx.cwd, dir);
@@ -41,7 +45,7 @@ export async function initCommand(ctx) {
         quiet: Boolean(ctx.flags.quiet),
       },
     );
-    if (status !== 0) throw new Error("skills engine failed during init");
+    if (status !== 0) throw new Error("skills engine failed during init. Check the output above, then retry.");
   }
 
   if (!ctx.flags.dryRun) {
@@ -51,5 +55,13 @@ export async function initCommand(ctx) {
 
   console.log("");
   console.log(`Next: cd ${dir}`);
-  console.log("Open AGENTS.md, then start with @groundstack.");
+  if (selection.defaulted) {
+    console.log("Open your agent and run @fit to choose the smallest profile.");
+    console.log("Review and approve .groundstack/profile.json, then install it:");
+    console.log("  npx groundstack add --profile .groundstack/profile.json");
+    console.log("  npx groundstack agents --profile .groundstack/profile.json");
+    console.log("  npx groundstack doctor");
+  } else {
+    console.log("Open AGENTS.md, then start with @groundstack.");
+  }
 }

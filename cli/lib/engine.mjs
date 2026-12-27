@@ -1,7 +1,7 @@
 import { npxCommand, runCapture, runCommand } from "./run.mjs";
 
 export const REPO = "renzv-compsci/groundstack";
-export const DEFAULT_PIN = "v0.2.0";
+export const DEFAULT_PIN = "v1.0.0";
 
 export function engineArgs(subcommand, flags = {}) {
   if (subcommand === "add") {

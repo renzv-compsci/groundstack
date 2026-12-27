@@ -3,7 +3,7 @@ name: smoke
 description: Write and run unit, integration, and end-to-end tests for an approved change. Use after lint when the diff needs coverage. Writes a failing test first when behavior is new or broken, hands off the production fix, then reruns to green. Do not use for a shallow smoke test only, to review code, fix production code, or ship.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 

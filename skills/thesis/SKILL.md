@@ -3,7 +3,7 @@ name: thesis
 description: Check whether a research project or thesis is viable, then create the proposal, paper outline, and section drafts with the user in control. Use after prospect or readback when a research direction is approved. Produces a Viability Report, Thesis Brief, Section Draft, or Review Notes. Do not use to validate an unapproved idea, read or replicate an existing paper, design a pilot, plan data access, or write the whole thesis autonomously.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
 disable-model-invocation: true
 ---
 
