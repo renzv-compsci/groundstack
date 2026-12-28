@@ -24,9 +24,15 @@ The approved profile lives at `.groundstack/profile.json`. It records the exact 
 
 If `graphify-out/graph.json` exists, `fit` uses it. If the graph is missing, it falls back to manifests and read-only inspection and asks before building a graph. It never runs graphify silently.
 
-## Fresh starters are stage-aware
+## Fresh starters are new projects until direction is settled
 
-`fit` distinguishes a fresh starter scaffold from an ongoing app. `base` is exploration; `python`, `rust`, `fullstack`, and `ml` are build-stage starters with a chosen stack. Fresh build starters do not get `Ongoing starter repo` skip reasons; discovery and design are skipped with a stage-accurate reason. Exploration or ambiguous stages get one dynamic stage question before scoring discovery and design. Profiles are not auto-updated; rerun `@fit` when the stage or shape changes.
+All fresh Groundstack starters (`base`, `fullstack`, `python`, `rust`, `ml`) are new projects by default. Choosing a stack only creates a scaffold; it does not settle product direction, audience, scope, or architecture, and it never marks discovery/design as settled. `fit` detects fresh starters from stage wording, placeholder docs, stock scaffolds, and limited project-specific history, then asks one dynamic stage question before scoring and waits for the answer.
+
+- If direction is open (normal fresh-repo case): recommend `new-project` — `groundstack`, `fit`, `doctor`, `probe`, `readback`, `hotseat`, `prospect`, `orbit`, `prune`, `season`. Discovery/design are not scored 0 by default.
+- If the user is already building on the chosen stack with a settled direction: recommend the appropriate build/quality/UI profile (for example `build-quality-ui` for fullstack), with accurate reasons. Fresh starters are never called ongoing repos.
+- A fresh `ml` scaffold is still a new project unless the user says direction is settled. Research/ML skills (`thesis`, `roast`, `lens`, `drag`, `source`, `paper`) are added only when actual notebooks, data, experiments, research docs, papers, or replication tasks exist, on a later `@fit`.
+- Every Skill Fit Report includes a Discoverability section listing skills not selected and exact commands to add them later (`npx groundstack add --skill readback --skill hotseat --skill prospect`, etc.) plus "re-run `@fit` after product/design docs are added". Profiles are a starting point, not the full catalog, and are not auto-updated.
+- Lifecycle: fresh repo -> stage question -> discovery/design profile -> create direction/design docs -> re-run `@fit` -> build/quality/UI profile -> add research artifacts -> re-run `@fit` -> add research/ML skills.
 
 ## Version 1.0.0
 
