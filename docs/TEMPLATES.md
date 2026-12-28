@@ -30,7 +30,7 @@ npx groundstack agents --profile .groundstack/profile.json
 npx groundstack doctor
 ```
 
-Use `--all` only for an explicit full install.
+Use `base` for exploration with an open product or stack. Use `python`, `rust`, `fullstack`, or `ml` when the stack is chosen and you want a build-stage scaffold. Use `--all` only for an explicit full install.
 
 ## Starters
 
@@ -43,6 +43,13 @@ Use `--all` only for an explicit full install.
 | `ml` | Reproducible experiments and data work | Python 3.12, uv, pandas, scikit-learn |
 
 Start with the starter that covers the riskiest part. Add the rest with a recipe.
+
+## Exploration vs build
+
+- `base` is for exploration. The idea, product, or stack is still open. `fit` asks one dynamic stage question and may recommend discovery and design.
+- `python`, `rust`, `fullstack`, and `ml` are build starters. The stack is chosen and the scaffold is at build stage. `fit` skips discovery and design with a stage-accurate reason, then focuses on build, quality, and UI where relevant. Research and ML skills are added only when the repo has real research or ML work.
+
+Their `AGENTS.md` seeds say `Working starter scaffold` so a fresh starter is not mistaken for an ongoing app.
 
 ## Template anatomy
 
@@ -65,6 +72,7 @@ The seed answers:
 
 - What is this project?
 - What stack?
+- What stage?
 - What commands?
 - What rules?
 - Which Groundstack skills?
