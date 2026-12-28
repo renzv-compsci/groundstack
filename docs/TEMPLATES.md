@@ -9,7 +9,7 @@ base + starters + recipes
 ```
 
 - `base` is the code-free exploration starter.
-- `python`, `rust`, `fullstack`, and `ml` are working starters.
+- `python`, `rust`, `fullstack`, and `ml` are working starters with a chosen stack scaffold. All five are fresh starters; a fresh starter is still a new project by default.
 - Recipes explain how to combine starters.
 - The CLI copies one starter; it does not compose one.
 
@@ -22,7 +22,7 @@ npx groundstack init fullstack my-app
 cd my-app
 ```
 
-The default `init` installs only `groundstack`, `fit`, and `doctor`. Open your agent, run `@fit`, approve `.groundstack/profile.json`, then run:
+The default `init` installs only `groundstack`, `fit`, and `doctor`. Open your agent, run `@fit`, answer its one stage question, approve `.groundstack/profile.json`, then run:
 
 ```sh
 npx groundstack add --profile .groundstack/profile.json
@@ -30,7 +30,7 @@ npx groundstack agents --profile .groundstack/profile.json
 npx groundstack doctor
 ```
 
-Use `base` for exploration with an open product or stack. Use `python`, `rust`, `fullstack`, or `ml` when the stack is chosen and you want a build-stage scaffold. Use `--all` only for an explicit full install.
+Use `base` for exploration where product direction, architecture, and stack are open. Use `python`, `rust`, `fullstack`, or `ml` when you want a working scaffold on a chosen stack — but choosing a stack does not settle product direction. A fresh starter is a new project by default: `@fit` asks whether direction is still open (then recommends the `new-project` profile with discovery and design/planning skills) or already settled on the chosen stack (then recommends a build/quality/UI profile). Every Fit Report lists skipped skills and exact commands to add them later, and reminds you to re-run `@fit` after product/design docs or research/ML artifacts are added. Use `--all` only for an explicit full install.
 
 ## Starters
 
@@ -44,12 +44,18 @@ Use `base` for exploration with an open product or stack. Use `python`, `rust`, 
 
 Start with the starter that covers the riskiest part. Add the rest with a recipe.
 
-## Exploration vs build
+## Fresh starters vs ongoing projects
 
-- `base` is for exploration. The idea, product, or stack is still open. `fit` asks one dynamic stage question and may recommend discovery and design.
-- `python`, `rust`, `fullstack`, and `ml` are build starters. The stack is chosen and the scaffold is at build stage. `fit` skips discovery and design with a stage-accurate reason, then focuses on build, quality, and UI where relevant. Research and ML skills are added only when the repo has real research or ML work.
+- `base` is an exploration starter: product direction, architecture, and stack are still open. `@fit` asks one dynamic stage question and normally recommends the `new-project` profile (bootstrap plus discovery and design/planning: `probe`, `readback`, `hotseat`, `prospect`, `orbit`, `prune`, `season`).
+- `python`, `rust`, `fullstack`, and `ml` are **fresh starters** with a chosen stack scaffold, not build-stage projects. Choosing a stack alone does not settle product direction, audience, scope, or architecture.
+- For every fresh starter, `@fit` asks one dynamic stage question before scoring: is product direction and architecture still open (new project), or are you already building on this chosen stack with a settled direction?
+  - **Open direction (normal new-repo case):** recommend `new-project` with discovery and design/planning skills. Do not score discovery/design 0 by default.
+  - **Settled direction / already building:** recommend the appropriate build/quality/UI profile (for example `build-quality-ui` for fullstack), with accurate reasons and no "ongoing starter" mislabel.
+- A fresh `ml` scaffold is still a new project unless the user says direction is settled. Research/ML skills (`thesis`, `roast`, `lens`, `drag`, `source`, `paper`) are added only when actual notebooks, data, experiments, research docs, papers, or replication tasks exist — re-run `@fit` when those artifacts appear.
+- The lifecycle is: fresh repo -> `@fit` stage question -> new-project discovery/design profile -> create direction/design docs -> re-run `@fit` -> build/quality/UI profile -> add research/ML artifacts -> re-run `@fit` -> add research/ML skills.
+- Every Fit Report includes a Discoverability section listing skills not selected with exact `npx groundstack add --skill ...` commands (for example `npx groundstack add --skill readback --skill hotseat --skill prospect`) and "re-run `@fit` after product/design docs are added". The profile is a starting point, not the full catalog.
 
-Their `AGENTS.md` seeds say `Working starter scaffold` so a fresh starter is not mistaken for an ongoing app.
+Each working starter's `AGENTS.md` `## Stage` seed says it is a `Fresh Groundstack starter`: the stack scaffold is chosen, but product direction and project stage are still open. `base` stays exploration. The skill list is labeled `Available skills (run @fit to select the profile):` so it reads as a catalog, not a recommendation.
 
 ## Template anatomy
 
@@ -122,7 +128,7 @@ Recipes are guides, not generators. They say what to copy, what to merge, and ho
 | 0–1 | Copy the starter and rename the project |
 | 1–3 | Install dependencies |
 | 3–4 | Run tests, lint, and build |
-| 4–5 | Run `@fit`, approve the profile, install it, and start with `@groundstack` |
+| 4–5 | Run `@fit`, answer the stage question, approve the starting profile, install it, and start with `@groundstack` |
 
 Assumptions: warm package cache, no CI, no deployment, no external database, standard laptop. Hybrid recipes are measured separately.
 
