@@ -36,6 +36,8 @@ npx groundstack init fullstack my-app
 cd my-app
 ```
 
+`fullstack`, `python`, `rust`, and `ml` are build-stage starters with a chosen stack. `base` is an exploration starter for an open product or stack.
+
 Then open your agent, run `@fit`, review the report, and approve `.groundstack/profile.json`. Install the approved profile:
 
 ```sh
@@ -53,6 +55,29 @@ npx groundstack add --skill groundstack --skill fit --skill doctor
 Then run `@fit`, approve the profile, and run the same `add --profile`, `agents --profile`, and `doctor` commands.
 
 Use `npx groundstack add --all` only when you want every skill. Explicit `--profile`, `--skill`, and `--all` flags override the default `init` bootstrap. The bootstrap path does not overwrite `AGENTS.md`.
+
+## Fresh starter vs ongoing app
+
+`fit` reads the stage before scoring:
+
+| Repo shape | Signals | How `fit` scores it |
+| --- | --- | --- |
+| Fresh build starter | `Working starter scaffold` in `AGENTS.md`; stack files and commands exist; little project-specific work | Build stage with a chosen stack. Discovery and design are low or skipped with accurate reasons such as `Build-stage starter with chosen stack; discovery is settled for the scaffold.` Do not call it an ongoing app. |
+| Fresh exploration starter | `base` starter; `Stage: Exploration`; docs, notes, and research placeholders | Ask one dynamic stage question: is the product and architecture still open, or are you building on this stack? Score discovery, design, and research from that answer. |
+| Ongoing app | Real project history, changed stack, product-specific code, docs, and tests | Use the repo evidence. Skip discovery or design only when the evidence shows they are settled, and state that reason. |
+| Ambiguous stage | Missing or conflicting Stage, README, or manifests | Ask one dynamic stage question before scoring discovery or design. |
+
+## Re-run fit
+
+Re-run `@fit` when the repo changes stage or shape:
+
+- Product discovery, design, or architecture notes are added.
+- ML notebooks, datasets, experiments, or evaluation work appear.
+- Research artifacts, papers, replication tasks, or thesis material appear.
+- A UI, data-acquisition need, or release workflow is added.
+- The stack, runtime, or project scope changes.
+
+The old profile is not automatically updated. Re-check the repo and recommend a new profile.
 
 ## Graph-aware inspection
 
@@ -93,11 +118,14 @@ Example rows:
 ```text
 proof   2   The repo has tests and a real artifact to verify.
 smoke   2   The repo has a test runner and ongoing changes.
-taste   2   The UI lives under src/.
+taste   2   The UI lives under apps/web/.
+readback 0  Build-stage starter with chosen stack; discovery is settled for the scaffold.
 paper   0   There is no paper replication work.
 thesis  0   There is no thesis creation work.
 source  0   There is no data acquisition or licensing work.
 ```
+
+For a fresh build starter, skipping discovery and design is correct. Use the stage and chosen stack as the reason. Do not use `Ongoing starter repo` when there is no real project history.
 
 ## Profile schema
 
@@ -136,7 +164,7 @@ Example:
   "skip": [
     {
       "name": "readback",
-      "reason": "Ongoing repo, not a new idea."
+      "reason": "Build-stage starter with chosen stack; discovery is settled for the scaffold."
     },
     {
       "name": "paper",
@@ -204,6 +232,14 @@ Existing skills are not deleted. `fit` reports the overlap and asks which path i
 | `pr-writer` | `lastpack` | Compare |
 | `release-packager` | `lastpack` | Compare |
 
+## Example: fresh build starter
+
+A fresh `fullstack` starter has a chosen stack and working scaffold, but little project history. It should get build, quality, `taste`, and `style`. Discovery and design are skipped with the accurate reason `Build-stage starter with chosen stack; discovery is settled for the scaffold.` Research skills are skipped unless real research or ML work appears.
+
+## Example: exploration starter
+
+A fresh `base` starter is exploration with an open product and stack. Ask one dynamic stage question: is the product and architecture still open, or are you building on this stack? If open, discovery and design are useful. If the stack is chosen, move to a build-stage profile. Do not score research skills without real research work.
+
 ## Example: existing app
 
 An existing Tauri and React app with tests and docs should score:
@@ -244,6 +280,8 @@ An ML project with notebooks, data, and an evaluation script should get build an
 - No removal of existing skills.
 - No overwrite of `AGENTS.md`.
 - No graph query without a graph.
+- Treat a fresh build starter as a build-stage scaffold, not an ongoing app.
+- Ask one dynamic stage question when the starter is exploration or the stage is ambiguous.
 - No research recommendations without research work.
 - No UI recommendations without UI.
 - No build recommendations without code.
