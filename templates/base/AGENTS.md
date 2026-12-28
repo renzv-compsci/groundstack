@@ -6,7 +6,7 @@ Describe the project in one sentence.
 
 ## Stage
 
-Exploration. The stack and product shape are not fixed yet.
+Exploration starter. Product direction, architecture, and stack are still open. Replace this with your project stage.
 
 ## Commands
 
