@@ -10,7 +10,7 @@ TypeScript, React + Vite, Fastify, SQLite, npm workspaces, Vitest, Biome.
 
 ## Stage
 
-Working starter scaffold. The stack is chosen; replace with your project stage.
+Fresh Groundstack starter. The stack scaffold is chosen, but product direction and project stage are still open. Replace this with your project stage.
 
 ## Commands
 
