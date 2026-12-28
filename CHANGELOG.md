@@ -5,6 +5,8 @@
 - Published the CLI as the unscoped public npm package `groundstack`.
 - Published the skills so `npx skills add renzv-compsci/groundstack@v1.0.0` works with public access.
 - Made `groundstack init` fit-first: it copies one starter, installs only `groundstack`, `fit`, and `doctor`, and prints the profile steps.
+- Made `fit` stage-aware: fresh build starters are treated as build-stage scaffolds, `base` stays exploration, and ambiguous stages get one dynamic question.
+- Updated the starter `AGENTS.md` files with explicit stage wording and an available-skills catalog heading, and added stage hints to CLI init/template output.
 - Kept explicit `--profile`, `--skill`, and `--all` overrides, with `--all` as the full install.
 - Made the CLI version and welcome page read `package.json`, with `Channel public` and default pin `v1.0.0`.
 - Updated the README, CLI, distribution, fit, configuration, and template guides for public installs.
