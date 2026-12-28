@@ -1,5 +1,5 @@
 import path from "node:path";
-import { copyStarter, ensureStarter } from "../lib/fs.mjs";
+import { copyStarter, ensureStarter, starterStageHint } from "../lib/fs.mjs";
 
 export function templateCommand(ctx) {
   const starter = ctx.positionals[1];
@@ -16,6 +16,7 @@ export function templateCommand(ctx) {
     merge: Boolean(ctx.flags.merge),
   });
   console.log(`Copied ${starter} starter to ${target}`);
+  console.log(starterStageHint(starter));
   console.log("No skills were installed. Bootstrap fit when ready:");
   console.log("  npx groundstack add --skill groundstack --skill fit --skill doctor");
 }
