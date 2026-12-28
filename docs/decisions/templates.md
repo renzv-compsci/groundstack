@@ -31,6 +31,10 @@ Every starter includes `.github/PULL_REQUEST_TEMPLATE.md`. No starter includes a
 
 The `AGENTS.md` seed lists skill IDs and when to use them. It does not copy the procedures.
 
+## Starters declare their stage
+
+`base` keeps the `Exploration` stage. The working starters include a `## Stage` seed that says `Working starter scaffold`, so `fit` does not mistake a fresh scaffold for an ongoing app. Their `AGENTS.md` skill list is labeled `Available skills (run @fit to select the profile):` so it reads as a catalog, not a recommendation.
+
 ## No license by default
 
 The user chooses the license for the new project.
