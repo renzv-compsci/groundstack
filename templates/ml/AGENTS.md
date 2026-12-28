@@ -8,6 +8,10 @@ A minimal reproducible ML project. Replace this with your project.
 
 Python 3.12, uv, pytest, ruff, pandas, scikit-learn.
 
+## Stage
+
+Working starter scaffold. The stack is chosen; replace with your project stage.
+
 ## Commands
 
 | Action | Command |
@@ -35,7 +39,7 @@ Python 3.12, uv, pytest, ruff, pandas, scikit-learn.
 
 Run `@fit` to choose the profile, then start with `@groundstack`.
 
-Recommended skills:
+Available skills (run @fit to select the profile):
 - Discovery: `readback`, `hotseat`, `prospect`
 - Design: `orbit`, `prune`, `season`
 - Build: `dose`, `insomnia`, `taste`, `midnight`, `proof`
