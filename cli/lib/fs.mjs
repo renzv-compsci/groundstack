@@ -39,8 +39,8 @@ export function ensureStarter(starter) {
 
 export function starterStageHint(starter) {
   return starter === "base"
-    ? "Exploration starter: product and stack are open. @fit can recommend discovery and design."
-    : "Build-stage starter: stack is chosen. @fit will focus on build, quality, and UI where relevant.";
+    ? "Exploration starter: product direction, architecture, and stack are still open. @fit asks one stage question and defaults new projects to discovery and design."
+    : "Fresh starter: stack scaffold is chosen, but product direction and project stage are still open. @fit asks one stage question and defaults new projects to discovery and design.";
 }
 
 export function copyStarter(root, starter, target, { force = false, merge = false } = {}) {
