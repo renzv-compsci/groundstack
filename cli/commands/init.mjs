@@ -57,7 +57,8 @@ export async function initCommand(ctx) {
   console.log(`Next: cd ${dir}`);
   console.log(starterStageHint(starter));
   if (selection.defaulted) {
-    console.log("Open your agent and run @fit to choose the smallest profile.");
+    console.log("Open your agent and run @fit; it asks whether product direction is open (new project) or already settled, then recommends a starting profile.");
+    console.log("New projects default to discovery and design. The report lists skipped skills and how to add them later; re-run @fit as the repo changes stage.");
     console.log("Review and approve .groundstack/profile.json, then install it:");
     console.log("  npx groundstack add --profile .groundstack/profile.json");
     console.log("  npx groundstack agents --profile .groundstack/profile.json");
