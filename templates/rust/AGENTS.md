@@ -8,6 +8,10 @@ A minimal Rust CLI/library project. Replace this with your project.
 
 Stable Rust, cargo, clippy, rustfmt.
 
+## Stage
+
+Working starter scaffold. The stack is chosen; replace with your project stage.
+
 ## Commands
 
 | Action | Command |
@@ -32,7 +36,7 @@ Stable Rust, cargo, clippy, rustfmt.
 
 Run `@fit` to choose the profile, then start with `@groundstack`.
 
-Recommended skills:
+Available skills (run @fit to select the profile):
 - Discovery: `readback`, `hotseat`, `prospect`
 - Design: `orbit`, `prune`, `season`
 - Build: `dose`, `insomnia`, `taste`, `midnight`, `proof`
