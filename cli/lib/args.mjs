@@ -48,7 +48,7 @@ export function usage() {
 Fit-first:
   New project:
     groundstack init <starter> [dir]
-    Run @fit in your agent, approve .groundstack/profile.json, then:
+    Run @fit in your agent; answer its one stage question, approve .groundstack/profile.json, then:
       groundstack add --profile .groundstack/profile.json
       groundstack agents --profile .groundstack/profile.json
       groundstack doctor
@@ -58,7 +58,9 @@ Fit-first:
     Run @fit, approve .groundstack/profile.json, then the same profile install.
 
   Default init installs only groundstack, fit, and doctor.
-  Starters: base for exploration; python, rust, fullstack, or ml for a chosen stack.
+  Starters: base (exploration); python, rust, fullstack, ml (fresh starters: stack chosen, product direction may still be open).
+  @fit asks one stage question for fresh starters: open new projects get discovery/design; settled builds get build/quality/UI.
+  The Fit Report lists skipped skills and exact commands to add them later; re-run @fit as the repo changes stage.
   Use --profile, --skill, or --all to override. --all installs every skill.
 
 Commands:
