@@ -31,11 +31,23 @@ It is explicit-only. Nothing fires on its own.
 
 ## Quick start
 
-New project:
+Pick the starter that matches the stage:
+
+- `base` for an open product or stack. `@fit` can recommend discovery and design.
+- `fullstack`, `python`, `rust`, or `ml` for a chosen stack. `@fit` will focus on build, quality, and UI where relevant.
+
+Chosen stack:
 
 ```sh
 npx groundstack init fullstack my-app
 cd my-app
+```
+
+Open product or stack:
+
+```sh
+npx groundstack init base my-idea
+cd my-idea
 ```
 
 The default `init` installs only `groundstack`, `fit`, and `doctor`. Then open your agent:
