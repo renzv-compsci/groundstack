@@ -25,7 +25,7 @@ No code yet. Add the setup, test, lint, format, and run commands when the projec
 
 Run `@fit` to choose the profile, then start with `@groundstack`.
 
-Recommended skills:
+Available skills (run @fit to select the profile):
 - Discovery: `readback`, `hotseat`, `prospect`
 - Research: `thesis`, `roast`, `lens`, `drag`, `source`, `paper`
 - Design: `orbit`, `prune`, `season`
