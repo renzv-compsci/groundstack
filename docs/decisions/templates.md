@@ -31,9 +31,9 @@ Every starter includes `.github/PULL_REQUEST_TEMPLATE.md`. No starter includes a
 
 The `AGENTS.md` seed lists skill IDs and when to use them. It does not copy the procedures.
 
-## Starters declare their stage
+## Starters declare a fresh stage, not a settled direction
 
-`base` keeps the `Exploration` stage. The working starters include a `## Stage` seed that says `Working starter scaffold`, so `fit` does not mistake a fresh scaffold for an ongoing app. Their `AGENTS.md` skill list is labeled `Available skills (run @fit to select the profile):` so it reads as a catalog, not a recommendation.
+`base` keeps the exploration stage: product direction, architecture, and stack are open. The working starters (`python`, `rust`, `fullstack`, `ml`) include a `## Stage` seed that says `Fresh Groundstack starter`: the stack scaffold is chosen, but product direction and project stage are still open. A chosen stack does not mean project direction is settled. Their `AGENTS.md` skill list is labeled `Available skills (run @fit to select the profile):` so it reads as a catalog, not a recommendation. `@fit` uses this wording, placeholder docs, and scaffold state to ask one stage question before recommending either `new-project` (discovery/design) or a settled build/quality/UI profile.
 
 ## No license by default
 
