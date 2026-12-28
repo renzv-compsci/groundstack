@@ -58,6 +58,7 @@ Fit-first:
     Run @fit, approve .groundstack/profile.json, then the same profile install.
 
   Default init installs only groundstack, fit, and doctor.
+  Starters: base for exploration; python, rust, fullstack, or ml for a chosen stack.
   Use --profile, --skill, or --all to override. --all installs every skill.
 
 Commands:
