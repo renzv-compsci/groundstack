@@ -24,6 +24,10 @@ The approved profile lives at `.groundstack/profile.json`. It records the exact 
 
 If `graphify-out/graph.json` exists, `fit` uses it. If the graph is missing, it falls back to manifests and read-only inspection and asks before building a graph. It never runs graphify silently.
 
+## Fresh starters are stage-aware
+
+`fit` distinguishes a fresh starter scaffold from an ongoing app. `base` is exploration; `python`, `rust`, `fullstack`, and `ml` are build-stage starters with a chosen stack. Fresh build starters do not get `Ongoing starter repo` skip reasons; discovery and design are skipped with a stage-accurate reason. Exploration or ambiguous stages get one dynamic stage question before scoring discovery and design. Profiles are not auto-updated; rerun `@fit` when the stage or shape changes.
+
 ## Version 1.0.0
 
 Groundstack ships as the public `1.0.0` release. Fit-first init installs only `groundstack`, `fit`, and `doctor`, then guides the user through the approved profile.
