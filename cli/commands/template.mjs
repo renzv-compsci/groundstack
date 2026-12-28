@@ -19,4 +19,5 @@ export function templateCommand(ctx) {
   console.log(starterStageHint(starter));
   console.log("No skills were installed. Bootstrap fit when ready:");
   console.log("  npx groundstack add --skill groundstack --skill fit --skill doctor");
+  console.log("Then run @fit; fresh starters get one stage question before the starting profile is recommended.");
 }
