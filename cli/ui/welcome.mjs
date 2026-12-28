@@ -76,7 +76,7 @@ function buildWelcomeLines({ noBanner }) {
     "  npx groundstack version",
     "",
     "Starters:",
-    "  base, python, rust, fullstack, ml",
+    "  base (exploration), python, rust, fullstack, ml (chosen stack)",
     "",
     "Docs:",
     "  docs/FIT.md",
