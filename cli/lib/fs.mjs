@@ -37,6 +37,12 @@ export function ensureStarter(starter) {
   }
 }
 
+export function starterStageHint(starter) {
+  return starter === "base"
+    ? "Exploration starter: product and stack are open. @fit can recommend discovery and design."
+    : "Build-stage starter: stack is chosen. @fit will focus on build, quality, and UI where relevant.";
+}
+
 export function copyStarter(root, starter, target, { force = false, merge = false } = {}) {
   ensureStarter(starter);
   const source = path.join(templatesDir(root), starter);
