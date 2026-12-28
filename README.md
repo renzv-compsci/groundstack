@@ -31,19 +31,19 @@ It is explicit-only. Nothing fires on its own.
 
 ## Quick start
 
-Pick the starter that matches the stage:
+Start with any fresh starter; `@fit` asks one stage question before recommending a starting profile:
 
-- `base` for an open product or stack. `@fit` can recommend discovery and design.
-- `fullstack`, `python`, `rust`, or `ml` for a chosen stack. `@fit` will focus on build, quality, and UI where relevant.
+- `base` for exploration: product direction, architecture, and stack are still open.
+- `python`, `rust`, `fullstack`, or `ml` to get a working scaffold on a chosen stack. The stack alone does not settle product direction; a fresh starter is still a new project by default.
 
-Chosen stack:
+Working scaffold (chosen stack):
 
 ```sh
 npx groundstack init fullstack my-app
 cd my-app
 ```
 
-Open product or stack:
+Exploration starter (open product and stack):
 
 ```sh
 npx groundstack init base my-idea
@@ -55,6 +55,10 @@ The default `init` installs only `groundstack`, `fit`, and `doctor`. Then open y
 ```text
 @fit
 ```
+
+`@fit` asks whether product direction and architecture are still open (new project) or you are already building on the chosen stack with a settled direction. If direction is open, it recommends the `new-project` profile with discovery and design/planning skills (`probe`, `readback`, `hotseat`, `prospect`, `orbit`, `prune`, `season`). If direction is settled, it recommends the build/quality/UI profile for the stack (for example `build-quality-ui` for fullstack). Research/ML skills are added only when actual notebooks, data, experiments, research docs, papers, or replication tasks exist. Every Fit Report includes a Discoverability section with the skills not selected and exact commands to add them later (for example `npx groundstack add --skill readback --skill hotseat --skill prospect`), plus a reminder to re-run `@fit` after product/design docs are added. The profile is a starting point, not the full catalog.
+
+Re-run `@fit` as the repo changes stage: create direction/design docs, then re-run for a build/quality/UI profile; add research/ML artifacts, then re-run to add research skills.
 
 Review and approve `.groundstack/profile.json`, then install the approved profile:
 
@@ -70,7 +74,7 @@ Existing repo:
 npx groundstack add --skill groundstack --skill fit --skill doctor
 ```
 
-Run `@fit`, approve the profile, then run the same `add --profile`, `agents --profile`, and `doctor` commands.
+Run `@fit` (existing repos are scored from repo evidence; the stage question is asked only when direction is ambiguous), approve the profile, then run the same `add --profile`, `agents --profile`, and `doctor` commands.
 
 Want every skill? Use `npx groundstack add --all`.
 
@@ -95,7 +99,7 @@ Agents: `vision` for review, `guard` for verification, `style` for UI, `custodia
 
 Starters: `base`, `python`, `rust`, `fullstack`, `ml`.
 
-Utility: `groundstack` is the front door. `fit` picks the smallest skill profile. `doctor` checks the install.
+Utility: `groundstack` is the front door. `fit` picks the smallest useful starting profile and is re-run when the repo changes stage. `doctor` checks the install.
 
 ## The short version
 
