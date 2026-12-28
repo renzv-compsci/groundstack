@@ -1,5 +1,5 @@
 import path from "node:path";
-import { copyStarter, ensureStarter } from "../lib/fs.mjs";
+import { copyStarter, ensureStarter, starterStageHint } from "../lib/fs.mjs";
 import { installFromSource } from "../lib/source.mjs";
 import { runEngine } from "../lib/engine.mjs";
 import { BOOTSTRAP_SKILLS, printProfileWarnings, resolveSelection } from "../lib/profile.mjs";
@@ -55,6 +55,7 @@ export async function initCommand(ctx) {
 
   console.log("");
   console.log(`Next: cd ${dir}`);
+  console.log(starterStageHint(starter));
   if (selection.defaulted) {
     console.log("Open your agent and run @fit to choose the smallest profile.");
     console.log("Review and approve .groundstack/profile.json, then install it:");
