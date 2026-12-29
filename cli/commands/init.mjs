@@ -41,7 +41,7 @@ function selectionProgress(selection, { local = false } = {}) {
   return `Installing ${selection.skills.length} ${plural(selection.skills.length, "skill")} ${source}...`;
 }
 
-function nextSteps({ dir, starter, selection, flags, dryRun }) {
+function nextSteps({ dir, starter, selection, dryRun }) {
   if (dryRun) {
     return ["Re-run without --dry-run to create the starter and install its skills."];
   }
@@ -53,12 +53,6 @@ function nextSteps({ dir, starter, selection, flags, dryRun }) {
       "  npx groundstack agents --profile .groundstack/profile.json",
       "  npx groundstack doctor",
       "The Fit Report lists skipped skills and how to add them later; re-run @fit as the repo changes stage.",
-    );
-  } else if (selection.profile) {
-    steps.push(
-      "Open AGENTS.md, run @fit to review the profile, then run:",
-      `  npx groundstack agents --profile ${flags.profile}`,
-      "  npx groundstack doctor",
     );
   } else {
     steps.push("Open AGENTS.md, then start with @groundstack.");
@@ -100,7 +94,7 @@ export async function initCommand(ctx) {
       ["Location", location],
       ["Doctor", "not run (dry-run)"],
     ]);
-    flow.nextSteps(nextSteps({ dir, starter, selection, flags: ctx.flags, dryRun }));
+    flow.nextSteps(nextSteps({ dir, starter, selection, dryRun }));
     return;
   }
 
@@ -177,7 +171,7 @@ export async function initCommand(ctx) {
 
   flow.summary("Summary", [
     ["Starter", `${starter} → ${target}`],
-    ["Selected", `${selectedNames.length} selected · ${selectedNames.join(", ")}`],
+    ["Selected", selection.all ? `${selectedNames.length} selected · all skills` : `${selectedNames.length} selected · ${selectedNames.join(", ")}`],
     ["Skills", `${installedNames.length} installed · ${installedNames.join(", ")}`],
     ["Source", sourceLabel],
     ["Lockfile", lockfile],
@@ -187,5 +181,5 @@ export async function initCommand(ctx) {
   flow.securityWarnings(securityWarnings);
   flow.doctorAlerts(doctor.lines);
   if (doctor.stderr.trim()) flow.warning(doctor.stderr.trim());
-  flow.nextSteps(nextSteps({ dir, starter, selection, flags: ctx.flags, dryRun: false }));
+  flow.nextSteps(nextSteps({ dir, starter, selection, dryRun: false }));
 }
