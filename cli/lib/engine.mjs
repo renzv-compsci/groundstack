@@ -1,4 +1,4 @@
-import { npxCommand, runCapture, runCommand } from "./run.mjs";
+import { npxCommand, runCapture, runCommand, runCommandCapture } from "./run.mjs";
 
 export const REPO = "renzv-compsci/groundstack";
 export const DEFAULT_PIN = "v1.0.0";
@@ -29,6 +29,11 @@ export function engineArgs(subcommand, flags = {}) {
 export function runEngine(subcommand, flags = {}, { cwd, dryRun = false, quiet = false } = {}) {
   const args = ["--yes", ...engineArgs(subcommand, flags)];
   return runCommand(npxCommand(), args, { cwd, dryRun, quiet });
+}
+
+export function runEngineCapture(subcommand, flags = {}, { cwd } = {}) {
+  const args = ["--yes", ...engineArgs(subcommand, flags)];
+  return runCommandCapture(npxCommand(), args, { cwd });
 }
 
 export function engineVersion(cwd) {
