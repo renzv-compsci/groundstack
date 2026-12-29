@@ -40,6 +40,18 @@ function selectionProgress(selection, { local = false } = {}) {
   return `Installing ${selection.skills.length} ${plural(selection.skills.length, "skill")} ${source}...`;
 }
 
+function agentSummary(agents) {
+  if (agents.selected.length === 0) return "none selected";
+  const parts = [];
+  if (agents.result.copied.length > 0) {
+    parts.push(`${agents.result.copied.length} copied · ${agents.result.copied.join(", ")}`);
+  }
+  if (agents.result.upToDate.length > 0) {
+    parts.push(`${agents.result.upToDate.length} up to date · ${agents.result.upToDate.join(", ")}`);
+  }
+  return parts.join("; ") || "none selected";
+}
+
 export async function addCommand(ctx) {
   const selection = resolveSelection(ctx.flags, { cwd: ctx.cwd, command: "add" });
   const dryRun = Boolean(ctx.flags.dryRun);
@@ -151,12 +163,22 @@ export async function addCommand(ctx) {
     const paths = selection.profile ? pathsFromProfile(selection.profile, ctx.flags) : await selectPaths(ctx.flags);
     if (selected.length === 0) {
       flow.note("No agents selected.");
+      agents = { selected, paths, result: { copied: [], upToDate: [] } };
     } else {
-      flow.progress(`Copying ${selected.length} ${plural(selected.length, "agent")}...`);
-      copyAgents(ctx.root, ctx.cwd, selected, paths, { force: Boolean(ctx.flags.force) });
-      flow.done(`Copied ${selected.length} ${plural(selected.length, "agent")}`, selected.join(", "));
+      flow.progress(`Syncing ${selected.length} ${plural(selected.length, "agent")}...`);
+      const result = copyAgents(ctx.root, ctx.cwd, selected, paths, { force: Boolean(ctx.flags.force) });
+      if (result.copied.length > 0 && result.upToDate.length > 0) {
+        flow.done(
+          `Copied ${result.copied.length} ${plural(result.copied.length, "agent")}, ${result.upToDate.length} up to date`,
+          result.copied.join(", "),
+        );
+      } else if (result.copied.length > 0) {
+        flow.done(`Copied ${result.copied.length} ${plural(result.copied.length, "agent")}`, result.copied.join(", "));
+      } else if (result.upToDate.length > 0) {
+        flow.done("Agents up to date", result.upToDate.join(", "));
+      }
+      agents = { selected, paths, result };
     }
-    agents = { selected, paths };
   }
   if (flow.broken) return;
 
@@ -170,12 +192,7 @@ export async function addCommand(ctx) {
     ["Location", location],
   );
   if (agents) {
-    rows.push([
-      "Agents",
-      agents.selected.length > 0
-        ? `${agents.selected.length} copied · ${agents.selected.join(", ")}`
-        : "none selected",
-    ]);
+    rows.push(["Agents", agentSummary(agents)]);
     rows.push(["Paths", `frontend=${agents.paths.frontend} · tests=${agents.paths.tests} · docs=${agents.paths.docs}`]);
   }
   flow.summary("Summary", rows);
