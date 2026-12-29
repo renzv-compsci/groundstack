@@ -211,6 +211,12 @@ export function parseEngineOutput(raw = "", { fallbackSource = null, fallbackRef
   const installedCountMatch = /Installed\s+(\d+)\s+skills?/i.exec(cleanText);
   const installedCount = installedCountMatch ? Number.parseInt(installedCountMatch[1], 10) : installed.length;
 
+  const allInstallMatch = /Installing\s+all\s+(\d+)\s+skills?/i.exec(cleanText);
+  if (selected.length === 0 && allInstallMatch) {
+    selectedCount = Number.parseInt(allInstallMatch[1], 10) || installedNames.length;
+    selected = installedNames.length > 0 ? [...installedNames] : [...fallbackSelected];
+  }
+
   let installLocation = null;
   const summaryIndex = lines.findIndex((line) => /Installation Summary/i.test(line));
   if (summaryIndex >= 0) {
