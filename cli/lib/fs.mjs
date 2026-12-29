@@ -58,30 +58,24 @@ export function copyAgents(root, target, selected, paths = {}, { force = false }
   const source = agentsDir(root);
   if (!fs.existsSync(source)) throw new Error(`agent source not found: ${source}`);
   const destination = path.join(target, ".opencode", "agents");
-  fs.mkdirSync(destination, { recursive: true });
+  const plan = [];
   for (const name of selected) {
     const from = path.join(source, `${name}.md`);
     if (!fs.existsSync(from)) throw new Error(`agent not found: ${name}`);
     const to = path.join(destination, `${name}.md`);
-    if (fs.existsSync(to) && !force) {
-      throw new Error(`agent exists: ${to}. Use --force.`);
-    }
     let text = fs.readFileSync(from, "utf8");
     if (name === "style" && paths.frontend) {
       const frontend = paths.frontend.replaceAll("\\", "/").replace(/\/+$/, "");
-      let changed = false;
-      for (const current of ['"src/components/**"', '"src/styles/**"', '"src/app/**"', '"apps/web/**"']) {
-        if (text.includes(current)) {
-          text = text.replaceAll(current, `"${frontend}/**"`);
-          changed = true;
-        }
-      }
-      if (changed) {
-        text = text.replace(
-          /(  - action: edit\r?\n    resource: "[^"]+"\r?\n    effect: allow\r?\n)(?:\1)+/g,
-          "$1",
-        );
-      }
+      const eol = text.includes("\r\n") ? "\r\n" : "\n";
+      let first = true;
+      text = text.replace(
+        /  - action: edit\r?\n    resource: "[^"]+"\r?\n    effect: allow\r?\n/g,
+        () => {
+          if (!first) return "";
+          first = false;
+          return `  - action: edit${eol}    resource: "${frontend}/**"${eol}    effect: allow${eol}`;
+        },
+      );
     }
     if (name === "custodian") {
       if (paths.tests) {
@@ -93,8 +87,30 @@ export function copyAgents(root, target, selected, paths = {}, { force = false }
         text = text.replaceAll('"docs/**"', `"${docs}/**"`);
       }
     }
-    fs.writeFileSync(to, text, "utf8");
+    if (fs.existsSync(to)) {
+      const existing = fs.readFileSync(to, "utf8");
+      if (existing === text) {
+        plan.push({ name, to, text, action: "upToDate" });
+        continue;
+      }
+      if (!force) throw new Error(`agent exists: ${to}. Use --force.`);
+    }
+    plan.push({ name, to, text, action: "copy" });
   }
+  const copied = [];
+  const upToDate = [];
+  if (plan.some((item) => item.action === "copy")) {
+    fs.mkdirSync(destination, { recursive: true });
+  }
+  for (const item of plan) {
+    if (item.action === "copy") {
+      fs.writeFileSync(item.to, item.text, "utf8");
+      copied.push(item.name);
+    } else {
+      upToDate.push(item.name);
+    }
+  }
+  return { copied, upToDate };
 }
 
 export function writeJson(target, value) {
