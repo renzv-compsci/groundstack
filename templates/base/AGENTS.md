@@ -6,7 +6,7 @@ Describe the project in one sentence.
 
 ## Stage
 
-Exploration. The stack and product shape are not fixed yet.
+Exploration starter. Product direction, architecture, and stack are still open. Replace this with your project stage.
 
 ## Commands
 
@@ -25,7 +25,7 @@ No code yet. Add the setup, test, lint, format, and run commands when the projec
 
 Run `@fit` to choose the profile, then start with `@groundstack`.
 
-Recommended skills:
+Available skills (run @fit to select the profile):
 - Discovery: `readback`, `hotseat`, `prospect`
 - Research: `thesis`, `roast`, `lens`, `drag`, `source`, `paper`
 - Design: `orbit`, `prune`, `season`

@@ -37,6 +37,12 @@ export function ensureStarter(starter) {
   }
 }
 
+export function starterStageHint(starter) {
+  return starter === "base"
+    ? "Exploration starter: product direction, architecture, and stack are still open. @fit asks one stage question and defaults new projects to discovery and design."
+    : "Fresh starter: stack scaffold is chosen, but product direction and project stage are still open. @fit asks one stage question and defaults new projects to discovery and design.";
+}
+
 export function copyStarter(root, starter, target, { force = false, merge = false } = {}) {
   ensureStarter(starter);
   const source = path.join(templatesDir(root), starter);

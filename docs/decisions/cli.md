@@ -18,6 +18,14 @@ The welcome page uses the fixed wordmark and subtitle only. There is no image pa
 
 The CLI delegates distribution to the `skills` CLI and uses `skills-lock.json`. It does not add a second installer or lockfile.
 
+## Branded init and add output
+
+`init` and engine-backed `add` reuse the fixed wordmark and subtitle with Cursor-theme colors and a brief progressive TTY reveal. They print plain Groundstack progress lines and a clean summary (starter path, selected/installed skills, source/ref, lockfile, location, doctor status, next steps) instead of inheriting the raw `skills` screen. No cursor hiding, alternate screen, screen clearing, or spinner repaints. `--no-banner` suppresses the header, `--no-animation` prints it statically, `--quiet` keeps only the summary, warnings, errors, and next steps, and non-TTY/CI/`TERM=dumb` runs stay static. Local `--source` installs use the same flow.
+
+## Captured engine output
+
+The delegated `skills` engine output is captured, stripped of ANSI/control sequences, and parsed for source/ref, selected and installed skills, location, and security audit warnings with skills.sh links. Engine failures print the captured output plus a concise actionable error and preserve the non-zero exit status without stack traces. The engine remains the only installer and `skills-lock.json` remains the only lockfile.
+
 ## Fit-first init
 
 `init` copies one starter and installs only the bootstrap skills `groundstack`, `fit`, and `doctor`. It prints the next steps: run `@fit`, approve `.groundstack/profile.json`, then run `add --profile`, `agents --profile`, and `doctor`. Explicit `--profile`, `--skill`, and `--all` flags override the default. `--all` is the only full install.

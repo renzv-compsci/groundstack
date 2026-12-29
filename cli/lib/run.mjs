@@ -20,6 +20,30 @@ export function runCommand(command, args, { cwd, dryRun = false, quiet = false }
   return result.status ?? 1;
 }
 
+export function runCommandCapture(command, args, { cwd, env = process.env, maxBuffer = 16 * 1024 * 1024 } = {}) {
+  const result = spawnSync(command, args, {
+    cwd,
+    env,
+    encoding: "utf8",
+    maxBuffer,
+    windowsHide: true,
+    shell: process.platform === "win32" && command.endsWith(".cmd"),
+  });
+  if (result.error) {
+    return {
+      status: result.status ?? 1,
+      stdout: result.stdout || "",
+      stderr: result.stderr || result.error.message,
+      error: result.error,
+    };
+  }
+  return {
+    status: result.status ?? 1,
+    stdout: result.stdout || "",
+    stderr: result.stderr || "",
+  };
+}
+
 export function runCapture(command, args, { cwd, timeout = 10000 } = {}) {
   const result = spawnSync(command, args, {
     cwd,
