@@ -127,7 +127,7 @@ export function createFlow({
 
     nextSteps(steps = []) {
       if (broken || steps.length === 0) return;
-      writeLine("");
+      if (hasOutput) writeLine("");
       writeLine(bold("Next steps"));
       for (const step of steps) {
         for (const line of String(step).split("\n")) {
@@ -139,7 +139,7 @@ export function createFlow({
     engineFailure({ title, output = "", hint = "" }) {
       if (broken) return;
       const clean = String(output).trim();
-      writeLine("");
+      if (hasOutput) writeLine("");
       if (clean) {
         writeLine(muted("Skills engine output:"));
         writeLine(clean);
