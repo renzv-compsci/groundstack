@@ -3,7 +3,7 @@ import { packageVersion } from "../lib/version.mjs";
 import { gradient, muted } from "./theme.mjs";
 
 const wordmarkUrl = new URL("../assets/groundstack-wordmark.txt", import.meta.url);
-const subtitle = "  S K I L L S   F O R   T H E   L A T E   S H I F T";
+export const welcomeSubtitle = "  S K I L L S   F O R   T H E   L A T E   S H I F T";
 const DEFAULT_LINE_DELAY = 6;
 const DEFAULT_WORDMARK_DELAY = 12;
 
@@ -14,7 +14,7 @@ function readWordmark() {
   return lines;
 }
 
-function wordmarkLines() {
+export function wordmarkLines() {
   const lines = readWordmark();
   const width = Math.max(...lines.map((line) => line.length), 1);
   return lines.map((line) => gradient(line, "#FF8A3D", "#FF3D9A", width));
@@ -27,7 +27,7 @@ export function printWordmark() {
 }
 
 export function printSubtitle() {
-  console.log(muted(subtitle));
+  console.log(muted(welcomeSubtitle));
 }
 
 export function printBanner({ noBanner = false } = {}) {
@@ -44,7 +44,7 @@ function buildWelcomeLines({ noBanner }) {
     const wordmark = wordmarkLines();
     lines.push(...wordmark);
     wordmarkCount = wordmark.length;
-    lines.push(muted(subtitle));
+    lines.push(muted(welcomeSubtitle));
   }
 
   lines.push(
