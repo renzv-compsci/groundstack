@@ -88,9 +88,9 @@ Flags:
   --profile <path>       Use a skill profile file
   --skill <name>         Install a specific skill; repeatable
   --all                  Install every skill
-  --no-banner            Suppress the wordmark and subtitle
-  --no-animation         Print the welcome page without animation
-  --quiet                Suppress progress lines
+  --no-banner            Suppress the wordmark and subtitle on welcome, init, and add
+  --no-animation         Print the welcome/init/add header without animation
+  --quiet                Suppress init/add header and progress; keep summary and errors
   --agents               Copy agents with add
   --frontend <path>      Frontend path for style
   --tests <path>         Test path for custodian
