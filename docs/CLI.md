@@ -34,8 +34,24 @@ The CLI uses the Cursor sunset theme by default.
 - Monochrome on `NO_COLOR` or non-TTY.
 - No background fill.
 - `--no-banner` suppresses the wordmark and subtitle.
-- `--quiet` suppresses progress.
+- `--quiet` suppresses the init/add header and progress; the summary, warnings, errors, and next steps remain.
 - Doctor uses text for PASS, orange for WARN, pink for FAIL.
+
+## Branded init and add flow
+
+`groundstack init` and engine-backed `groundstack add` present a Groundstack-branded terminal flow instead of inheriting the raw `skills` CLI banner and tables. The header reuses the fixed wordmark asset and subtitle with Cursor-theme colors. In a TTY it reveals progressively in roughly 0.2 s; it never hides the cursor, uses an alternate screen, clears the screen, or flickers. `--no-banner` suppresses the wordmark and subtitle, `--no-animation` prints the header statically, and non-TTY, CI, and `TERM=dumb` runs print static output (monochrome unless color is forced).
+
+The flow prints short Groundstack progress lines (starter copied, installing skills, checking install) and ends with a clean `Summary`: starter path, selected and installed skills, source and ref, lockfile and install location, doctor status, and `Next steps`. `add --agents` adds copied agents and paths to the summary. `--quiet` suppresses the header and progress lines but still prints the summary, audit/doctor warnings, errors, and next steps.
+
+The delegated `npx --yes skills add ...` run is captured instead of inherited. ANSI and control sequences are stripped and the output is parsed for source/ref, selected skills, installed count and names, install location, and security audit warnings. Security warnings are surfaced concisely with the skills.sh review link, for example:
+
+```text
+WARN fit: Snyk Medium (1 issue) — https://skills.sh/renzv-compsci/groundstack/fit
+```
+
+If the engine fails, the captured output is printed under `Skills engine output:`, followed by a concise `FAIL` line and an actionable hint. The engine's non-zero exit status is preserved and expected failures do not print stack traces. Local `--source` installs use the same header, progress lines, and summary without calling the engine. `--dry-run` shows the plan in the branded summary without changing files or calling the engine. `--profile`, `--skill`, `--all`, `--agents`, `--force`, `--merge`, and doctor behavior are unchanged.
+
+Broken pipes stop cleanly. Progress uses plain completed lines rather than spinner repaints, so there is no flicker or cursor hiding.
 
 ## Commands
 
@@ -78,9 +94,9 @@ groundstack help
 
 ## Fit-first behavior
 
-- `init` copies one starter, installs the bootstrap skills `groundstack`, `fit`, and `doctor`, keeps the starter agents, runs doctor, and prints the next steps. It does not install every skill by default.
+- `init` copies one starter, installs the bootstrap skills `groundstack`, `fit`, and `doctor` through the branded flow, keeps the starter agents, runs doctor, and prints the clean summary and next steps. It does not install every skill by default.
 - `init --profile`, `init --skill`, and `init --all` are explicit overrides. `--all` installs every skill.
-- `add` installs only the selected skills. It requires `--profile`, `--skill`, or `--all`. It does not touch `AGENTS.md` or copy templates. Use `--agents` to copy agents.
+- `add` installs only the selected skills through the branded flow. It requires `--profile`, `--skill`, or `--all`. It does not touch `AGENTS.md` or copy templates. Use `--agents` to copy agents.
 - `add --profile .groundstack/profile.json` validates the profile and installs exactly its skills.
 - `add --skill groundstack --skill probe` installs exactly the named skills.
 - `add --all` is the explicit full install.
