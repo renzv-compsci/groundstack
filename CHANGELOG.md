@@ -12,6 +12,9 @@
 - Made the CLI version and welcome page read `package.json`, with `Channel public` and default pin `v1.0.0`.
 - Updated the README, CLI, distribution, fit, configuration, and template guides for public installs.
 - Added a subtle progressive welcome reveal for TTY runs, disabled for non-TTY, CI, `--quiet`, `--no-banner`, and `--no-animation`.
+- Branded the `groundstack init` and engine-backed `groundstack add` flows: the fixed Groundstack wordmark header reveals briefly in a TTY, progress lines cover starter copy, skill install, and doctor check, and a clean summary lists the starter path, selected/installed skills, source, lockfile, install location, doctor status, and next steps. `--no-banner`, `--no-animation`, `--quiet`, non-TTY, CI, and `TERM=dumb` remain static and clean, and broken pipes exit cleanly.
+- Captured `skills` engine output for init/add instead of inheriting the raw banner and audit tables; parsed and summarized source/tag, selection, installed skills/count, location, and security audit warnings (for example `WARN fit: Snyk Medium (1 issue)` with the skills.sh link). Engine failures print the captured output plus a concise actionable error, preserve the non-zero exit status, and avoid stack traces.
+- Kept `--dry-run`, local `--source` installs, `--profile`, `--skill`, `--all`, `--agents`, `--force`, `--merge`, and doctor behavior working through the branded flow.
 - Clarified terminal progress and failure messages, and verified temp-project, Windows `--copy`, and packed tarball flows.
 - Removed local test and graph artifacts from the public release tree.
 
