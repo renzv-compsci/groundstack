@@ -165,6 +165,16 @@ export function formatSecurityWarning(warning) {
   return `${warning.skill}: ${warning.provider} ${warning.severity}${issues}${link}`;
 }
 
+function parseSourceLine(remainder) {
+  const spaced = /^(.*?)\s+@\s*(.+)$/.exec(remainder);
+  if (spaced) return { sourceUrl: spaced[1].trim(), ref: spaced[2].trim() };
+  const attached = /^(.*?\S)@([A-Za-z0-9._/-]+)$/.exec(remainder);
+  if (attached && (/^https?:\/\//i.test(attached[1]) || /\.git$/i.test(attached[1]))) {
+    return { sourceUrl: attached[1].trim(), ref: attached[2].trim() };
+  }
+  return { sourceUrl: remainder.trim() || null, ref: null };
+}
+
 export function parseEngineOutput(raw = "", { fallbackSource = null, fallbackRef = null, fallbackSelected = [] } = {}) {
   const cleanText = sanitizeTerminalOutput(raw);
   const lines = cleanText.split("\n");
@@ -174,9 +184,9 @@ export function parseEngineOutput(raw = "", { fallbackSource = null, fallbackRef
   const sourceLine = lines.find((line) => /(?:^|\s)Source:\s+/i.test(line));
   if (sourceLine) {
     const remainder = sourceLine.replace(/^.*?Source:\s+/i, "").trim();
-    const parts = remainder.split(/\s+@\s+/);
-    sourceUrl = parts[0]?.trim() || null;
-    ref = parts[1]?.trim() || null;
+    const parsedSource = parseSourceLine(remainder);
+    sourceUrl = parsedSource.sourceUrl;
+    ref = parsedSource.ref;
   }
   if (!sourceUrl && fallbackSource) sourceUrl = fallbackSource;
   if (!ref && fallbackRef) ref = fallbackRef;

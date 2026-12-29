@@ -24,13 +24,13 @@ The CLI delegates distribution to the `skills` CLI and uses `skills-lock.json`. 
 
 ## Captured engine output
 
-The delegated `skills` engine output is captured, stripped of ANSI/control sequences, and parsed for source/ref, selected and installed skills, location, and security audit warnings with skills.sh links. Engine failures print the captured output plus a concise actionable error and preserve the non-zero exit status without stack traces. The engine remains the only installer and `skills-lock.json` remains the only lockfile.
+The delegated `skills` engine output is captured, stripped of ANSI/control sequences, and parsed for source/ref, selected and installed skills, location, and security audit warnings with skills.sh links. Source/ref parsing accepts both spaced and attached pin refs (for example `@ v1.0.0` and `@main`) and displays a clean `repo @ ref` label without `.git`. Engine failures print the captured output plus a concise actionable error and preserve the non-zero exit status without stack traces. The engine remains the only installer and `skills-lock.json` remains the only lockfile.
 
 ## Fit-first init
 
 `init` copies one starter and installs only the bootstrap skills `groundstack`, `fit`, and `doctor`. It prints the next steps: run `@fit`, approve `.groundstack/profile.json`, then run `add --profile`, `agents --profile`, and `doctor`. Explicit `--profile`, `--skill`, and `--all` flags override the default. `--all` is the only full install.
 
-`add` installs only the selected skills. `template` copies one starter only. `agents` copies selected agents and asks for paths unless a profile supplies them.
+`add` installs only the selected skills. `template` copies one starter only. `agents` copies selected agents and asks for paths unless a profile supplies them. Agent files whose rendered content already matches are reported up to date and skipped; differing files still require `--force`, so user edits are never overwritten silently.
 
 ## Public channel and single version source
 

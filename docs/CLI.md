@@ -41,7 +41,7 @@ The CLI uses the Cursor sunset theme by default.
 
 `groundstack init` and engine-backed `groundstack add` present a Groundstack-branded terminal flow instead of inheriting the raw `skills` CLI banner and tables. The header reuses the fixed wordmark asset and subtitle with Cursor-theme colors. In a TTY it reveals progressively in roughly 0.2 s; it never hides the cursor, uses an alternate screen, clears the screen, or flickers. `--no-banner` suppresses the wordmark and subtitle, `--no-animation` prints the header statically, and non-TTY, CI, and `TERM=dumb` runs print static output (monochrome unless color is forced).
 
-The flow prints short Groundstack progress lines (starter copied, installing skills, checking install) and ends with a clean `Summary`: starter path, selected and installed skills, source and ref, lockfile and install location, doctor status, and `Next steps`. `add --agents` adds copied agents and paths to the summary. `--quiet` suppresses the header and progress lines but still prints the summary, audit/doctor warnings, errors, and next steps.
+The flow prints short Groundstack progress lines (starter copied, installing skills, checking install) and ends with a clean `Summary`: starter path, selected and installed skills, source and ref, lockfile and install location, doctor status, and `Next steps`. `add --agents` adds agent status (copied or up to date) and paths to the summary. `--quiet` suppresses the header and progress lines but still prints the summary, audit/doctor warnings, errors, and next steps.
 
 The delegated `npx --yes skills add ...` run is captured instead of inherited. ANSI and control sequences are stripped and the output is parsed for source/ref, selected skills, installed count and names, install location, and security audit warnings. Security warnings are surfaced concisely with the skills.sh review link, for example:
 
@@ -101,7 +101,7 @@ groundstack help
 - `add --skill groundstack --skill probe` installs exactly the named skills.
 - `add --all` is the explicit full install.
 - `--source <path>` uses the same `--profile`, `--skill`, or `--all` selection for local installs.
-- `agents` asks which agents and which frontend, test, and docs paths. `agents --profile` uses the profile agents and paths. It never overwrites without `--force`.
+- `agents` asks which agents and which frontend, test, and docs paths. `agents --profile` uses the profile agents and paths. Agent files whose rendered content already matches are reported up to date and skipped, so a fresh fullstack starter works without `--force`. Differing files are never overwritten without `--force`.
 - `template` copies one starter only. It does not install skills.
 - `update`, `remove`, `list`, `check`, and `install` delegate to the skills engine.
 - `doctor` runs the installed doctor script and checks the profile when one exists.

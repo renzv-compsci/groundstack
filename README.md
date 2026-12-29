@@ -68,6 +68,8 @@ npx groundstack agents --profile .groundstack/profile.json
 npx groundstack doctor
 ```
 
+Fresh fullstack starters already include matching agent files; `agents --profile` reports them up to date and succeeds without `--force`. Differing agent files still require `--force`.
+
 Existing repo:
 
 ```sh
