@@ -80,7 +80,7 @@ Commands:
 Flags:
   --dry-run              Show actions without changing files
   --yes                  Accept defaults
-  --force                Overwrite an existing target
+  --force                Overwrite an existing target or differing agent files
   --merge                Merge into an existing target
   --copy                 Use copy mode for the skills engine
   --pin <tag>            Pin a tag or commit
