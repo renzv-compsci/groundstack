@@ -122,7 +122,7 @@ export async function addCommand(ctx) {
       flow.engineFailure({
         title: `Skills engine failed during add (exit ${captured.status}).`,
         output: sanitizeTerminalOutput(rawOutput),
-        hint: `Fix the engine error above, then retry your groundstack add command. If the engine could not fetch ${REPO}@${ctx.flags.pin ?? DEFAULT_PIN}, check your network connection.`,
+        hint: `Fix the engine error above, then retry your groundstack add command. If the engine could not fetch ${REPO}@${ctx.flags.pin ?? DEFAULT_PIN}, verify the ref and network access.`,
       });
       process.exitCode = captured.status || 1;
       return;
@@ -163,7 +163,7 @@ export async function addCommand(ctx) {
   const rows = [];
   if (selection.profile) rows.push(["Profile", ctx.flags.profile]);
   rows.push(
-    ["Selected", `${selectedNames.length} selected · ${selectedNames.join(", ")}`],
+    ["Selected", selection.all ? `${selectedNames.length} selected · all skills` : `${selectedNames.length} selected · ${selectedNames.join(", ")}`],
     ["Skills", `${installedNames.length} installed · ${installedNames.join(", ")}`],
     ["Source", sourceLabel],
     ["Lockfile", lockfile],
