@@ -21,7 +21,8 @@ export async function agentsCommand(ctx) {
     console.log(`[dry-run] frontend=${paths.frontend} tests=${paths.tests} docs=${paths.docs}`);
     return;
   }
-  copyAgents(ctx.root, ctx.cwd, selected, paths, { force: Boolean(ctx.flags.force) });
-  console.log(`Copied agents: ${selected.join(", ")}`);
+  const result = copyAgents(ctx.root, ctx.cwd, selected, paths, { force: Boolean(ctx.flags.force) });
+  if (result.copied.length > 0) console.log(`Copied agents: ${result.copied.join(", ")}`);
+  if (result.upToDate.length > 0) console.log(`Agents up to date: ${result.upToDate.join(", ")}`);
   console.log(`Paths: frontend=${paths.frontend} tests=${paths.tests} docs=${paths.docs}`);
 }
