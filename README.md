@@ -50,7 +50,7 @@ npx groundstack init base my-idea
 cd my-idea
 ```
 
-The default `init` installs only `groundstack`, `fit`, and `doctor`. Then open your agent:
+The default `init` installs only `groundstack`, `fit`, and `doctor`. `init` and `add` show a Groundstack-branded flow (wordmark header, progress, clean summary, and security audit warnings) instead of the raw `skills` engine output; use `--no-banner`, `--no-animation`, or `--quiet` for quieter output. Then open your agent:
 
 ```text
 @fit
